@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PostgreSQL Assessment Study Guide — Questions, Hints & Multiple Solutions</title>
+    <title>Assessment Study Guide — PostgreSQL &amp; Java</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -23,7 +23,7 @@
             color: var(--text);
             line-height: 1.6;
             margin: 0;
-            padding: 2rem 1rem;
+            padding: 2rem 1rem 4rem;
         }
         .container {
             max-width: 1050px;
@@ -31,11 +31,11 @@
         }
         header {
             border-bottom: 1px solid var(--border);
-            padding-bottom: 1.5rem;
-            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
         }
         h1 {
-            margin: 0 0 0.5rem;
+            margin: 0 0 0.4rem;
             color: var(--accent);
             font-size: 1.9rem;
         }
@@ -43,12 +43,101 @@
             color: var(--muted);
             margin: 0;
         }
+        /* Top Subject Tabs */
+        .tabs-bar {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+        .tab-btn {
+            background: var(--card);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.65rem 1.35rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .tab-btn:hover {
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .tab-btn.active {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+        }
+        .tab-section {
+            display: none;
+        }
+        .tab-section.active {
+            display: block;
+        }
+
+        /* Pagination Controls */
+        .pagination-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .pagination-bar.bottom {
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .page-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+        .page-btn {
+            background: var(--code-bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .page-btn:hover:not(:disabled) {
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .page-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+        }
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .page-status {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Problem Card Styling */
         .problem-card {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1.75rem;
-            margin-bottom: 2.25rem;
+            margin-bottom: 1.5rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
         }
         .problem-card h2 {
@@ -68,6 +157,10 @@
             font-weight: 600;
             margin-right: 0.5rem;
             vertical-align: middle;
+        }
+        .badge.java {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-2);
         }
         h3 {
             color: var(--accent-2);
@@ -114,46 +207,60 @@
             border-radius: 4px;
             color: var(--accent);
         }
+        .java-page {
+            display: none;
+        }
+        .java-page.active {
+            display: block;
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>PostgreSQL Assessment Study Guide</h1>
-        <p class="subtitle">Complete breakdown of all 5 SQL problems with schemas, hints, multiple PostgreSQL approaches, and edge-case notes.</p>
+        <h1>Technical Assessment Study Guide</h1>
+        <p class="subtitle">Complete breakdown of PostgreSQL &amp; Java algorithmic problems with schemas, hints, multiple approaches, and edge-case notes.</p>
     </header>
 
+    <!-- Main Section Tabs -->
+    <nav class="tabs-bar" aria-label="Subject Sections">
+        <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5 Problems)</button>
+        <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5 Problems)</button>
+    </nav>
+
     <!-- ========================================================= -->
-    <!-- QUESTION 1 -->
+    <!-- TAB 1: POSTGRESQL SECTION                                 -->
     <!-- ========================================================= -->
-    <section class="problem-card">
-        <h2><span class="badge">Problem 1</span>SQL: Accounting Software Debit and Credit Report</h2>
-        <p>
-            Return a list of the totals of positive (<code>credit</code>) and negative (<code>debit</code>) transactions for each account. Negative transaction amounts are stored as unsigned numbers enclosed in parentheses, e.g. <code>(8898.66)</code>.
-        </p>
+    <div id="sql-tab" class="tab-section active">
+        <!-- QUESTION 1 -->
+        <section class="problem-card">
+            <h2><span class="badge">Problem 1</span>SQL: Accounting Software Debit and Credit Report</h2>
+            <p>
+                Return a list of the totals of positive (<code>credit</code>) and negative (<code>debit</code>) transactions for each account. Negative transaction amounts are stored as unsigned numbers enclosed in parentheses, e.g. <code>(8898.66)</code>.
+            </p>
 
-        <div class="schema-box">
-            <strong>Schema &amp; Output Requirements:</strong>
-            <ul>
-                <li><code>accounts(id INT PK, iban VARCHAR(255))</code></li>
-                <li><code>transactions(account_id INT FK, amount VARCHAR(255))</code></li>
-                <li><strong>Output Columns:</strong> <code>iban | debit | credit</code> (formatted to 2 decimal places without thousands commas, sorted by <code>iban ASC</code>).</li>
-            </ul>
-        </div>
+            <div class="schema-box">
+                <strong>Schema &amp; Output Requirements:</strong>
+                <ul>
+                    <li><code>accounts(id INT PK, iban VARCHAR(255))</code></li>
+                    <li><code>transactions(account_id INT FK, amount VARCHAR(255))</code></li>
+                    <li><strong>Output Columns:</strong> <code>iban | debit | credit</code> (formatted to 2 decimal places without thousands commas, sorted by <code>iban ASC</code>).</li>
+                </ul>
+            </div>
 
-        <h3>Hints</h3>
-        <div class="hint-box">
-            <ul>
-                <li>Use <code>LEFT JOIN</code> from <code>accounts</code> so accounts with zero transactions still appear with <code>0.00</code>.</li>
-                <li>Identify debits using pattern matching (<code>LIKE '(%)'</code> or regex <code>~ '^\(.*\)$'</code>) before stripping parentheses.</li>
-                <li>Wrap conditional sums in <code>COALESCE(..., 0.00)</code> so one-sided accounts don't return <code>NULL</code>.</li>
-            </ul>
-        </div>
+            <h3>Hints</h3>
+            <div class="hint-box">
+                <ul>
+                    <li>Use <code>LEFT JOIN</code> from <code>accounts</code> so accounts with zero transactions still appear with <code>0.00</code>.</li>
+                    <li>Identify debits using pattern matching (<code>LIKE '(%)'</code> or regex <code>~ '^\(.*\)$'</code>) before stripping parentheses.</li>
+                    <li>Wrap conditional sums in <code>COALESCE(..., 0.00)</code> so one-sided accounts don't return <code>NULL</code>.</li>
+                </ul>
+            </div>
 
-        <h3>Different Ways to Solve in PostgreSQL</h3>
+            <h3>Different Ways to Solve in PostgreSQL</h3>
 
-        <div class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code> (Most Idiomatic PostgreSQL)</div>
-        <pre><code>SELECT 
+            <div class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code> (Most Idiomatic PostgreSQL)</div>
+            <pre><code>SELECT 
     a.iban,
     COALESCE(
         SUM(TRIM(BOTH '()' FROM t.amount)::NUMERIC(15, 2)) 
@@ -170,8 +277,8 @@ LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-        <div class="approach-title">Approach 2: Standard ANSI SQL <code>CASE WHEN</code> + <code>REPLACE()</code> (Portable Across Databases)</div>
-        <pre><code>SELECT 
+            <div class="approach-title">Approach 2: Standard ANSI SQL <code>CASE WHEN</code> + <code>REPLACE()</code> (Portable Across Databases)</div>
+            <pre><code>SELECT 
     a.iban,
     CAST(COALESCE(SUM(
         CASE WHEN t.amount LIKE '(%)' 
@@ -190,8 +297,8 @@ LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-        <div class="approach-title">Approach 3: Regex Extraction (<code>REGEXP_REPLACE</code>)</div>
-        <pre><code>SELECT 
+            <div class="approach-title">Approach 3: Regex Extraction (<code>REGEXP_REPLACE</code>)</div>
+            <pre><code>SELECT 
     a.iban,
     COALESCE(
         SUM(REGEXP_REPLACE(t.amount, '[()]', '', 'g')::NUMERIC(15, 2)) 
@@ -208,46 +315,44 @@ LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-        <h3>Important Points</h3>
-        <div class="points-box">
-            <ul>
-                <li><strong>Avoid <code>TO_CHAR(..., '999,999.00')</code> with commas:</strong> Expected output expects plain decimals like <code>13912.05</code> without thousands separators. Casting to <code>NUMERIC(15, 2)</code> preserves trailing zeros cleanly.</li>
-                <li><strong><code>COALESCE</code> is mandatory:</strong> An aggregate with a <code>FILTER</code> clause or <code>LEFT JOIN</code> returns <code>NULL</code> when no rows match.</li>
-            </ul>
-        </div>
-    </section>
+            <h3>Important Points</h3>
+            <div class="points-box">
+                <ul>
+                    <li><strong>Avoid <code>TO_CHAR(..., '999,999.00')</code> with commas:</strong> Expected output expects plain decimals like <code>13912.05</code> without thousands separators. Casting to <code>NUMERIC(15, 2)</code> preserves trailing zeros cleanly.</li>
+                    <li><strong><code>COALESCE</code> is mandatory:</strong> An aggregate with a <code>FILTER</code> clause or <code>LEFT JOIN</code> returns <code>NULL</code> when no rows match.</li>
+                </ul>
+            </div>
+        </section>
 
-    <!-- ========================================================= -->
-    <!-- QUESTION 2 -->
-    <!-- ========================================================= -->
-    <section class="problem-card">
-        <h2><span class="badge">Problem 2</span>Warehouse Stock &amp; Returns Report</h2>
-        <p>
-            Display the current stock count and July 2023 return count for each product, sorted by product <code>id</code> ascending.
-        </p>
+        <!-- QUESTION 2 -->
+        <section class="problem-card">
+            <h2><span class="badge">Problem 2</span>Warehouse Stock &amp; Returns Report</h2>
+            <p>
+                Display the current stock count and July 2023 return count for each product, sorted by product <code>id</code> ascending.
+            </p>
 
-        <div class="schema-box">
-            <strong>Schema &amp; Output Requirements:</strong>
-            <ul>
-                <li><code>products(id INT PK, title VARCHAR(255))</code></li>
-                <li><code>stocks(product_id INT FK, quantity INT)</code></li>
-                <li><code>returns(product_id INT FK, dt VARCHAR(19))</code></li>
-                <li><strong>Output Columns:</strong> <code>id | title | total_stock | total_returns</code> (only returns in July 2023; sorted by <code>id ASC</code>).</li>
-            </ul>
-        </div>
+            <div class="schema-box">
+                <strong>Schema &amp; Output Requirements:</strong>
+                <ul>
+                    <li><code>products(id INT PK, title VARCHAR(255))</code></li>
+                    <li><code>stocks(product_id INT FK, quantity INT)</code></li>
+                    <li><code>returns(product_id INT FK, dt VARCHAR(19))</code></li>
+                    <li><strong>Output Columns:</strong> <code>id | title | total_stock | total_returns</code> (only returns in July 2023; sorted by <code>id ASC</code>).</li>
+                </ul>
+            </div>
 
-        <h3>Hints</h3>
-        <div class="hint-box">
-            <ul>
-                <li><strong>Never join two 1-to-many tables directly before aggregating:</strong> Joining <code>products</code> to both <code>stocks</code> and <code>returns</code> creates a Cartesian product that multiplies stock quantities and return counts.</li>
-                <li>Pre-aggregate <code>stocks</code> and July <code>returns</code> separately before joining back to <code>products</code>.</li>
-            </ul>
-        </div>
+            <h3>Hints</h3>
+            <div class="hint-box">
+                <ul>
+                    <li><strong>Never join two 1-to-many tables directly before aggregating:</strong> Joining <code>products</code> to both <code>stocks</code> and <code>returns</code> creates a Cartesian product that multiplies stock quantities and return counts.</li>
+                    <li>Pre-aggregate <code>stocks</code> and July <code>returns</code> separately before joining back to <code>products</code>.</li>
+                </ul>
+            </div>
 
-        <h3>Different Ways to Solve in PostgreSQL</h3>
+            <h3>Different Ways to Solve in PostgreSQL</h3>
 
-        <div class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code> (Cleanest &amp; Most Readable)</div>
-        <pre><code>WITH stock_totals AS (
+            <div class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code> (Cleanest &amp; Most Readable)</div>
+            <pre><code>WITH stock_totals AS (
     SELECT product_id, SUM(quantity) AS total_stock
     FROM stocks
     GROUP BY product_id
@@ -268,8 +373,8 @@ LEFT JOIN stock_totals s ON p.id = s.product_id
 LEFT JOIN july_returns r ON p.id = r.product_id
 ORDER BY p.id ASC;</code></pre>
 
-        <div class="approach-title">Approach 2: <code>LATERAL</code> Joins (Evaluates Per Product Row)</div>
-        <pre><code>SELECT 
+            <div class="approach-title">Approach 2: <code>LATERAL</code> Joins (Evaluates Per Product Row)</div>
+            <pre><code>SELECT 
     p.id,
     p.title,
     COALESCE(s.total_stock, 0) AS total_stock,
@@ -288,8 +393,8 @@ LEFT JOIN LATERAL (
 ) r ON TRUE
 ORDER BY p.id ASC;</code></pre>
 
-        <div class="approach-title">Approach 3: Scalar Correlated Subqueries in <code>SELECT</code></div>
-        <pre><code>SELECT 
+            <div class="approach-title">Approach 3: Scalar Correlated Subqueries in <code>SELECT</code></div>
+            <pre><code>SELECT 
     p.id,
     p.title,
     COALESCE((SELECT SUM(quantity) FROM stocks s WHERE s.product_id = p.id), 0) AS total_stock,
@@ -297,46 +402,44 @@ ORDER BY p.id ASC;</code></pre>
 FROM products p
 ORDER BY p.id ASC;</code></pre>
 
-        <h3>Important Points</h3>
-        <div class="points-box">
-            <ul>
-                <li><strong>String vs. Timestamp Date Filtering:</strong> Since <code>dt</code> is <code>VARCHAR(19)</code> in <code>YYYY-MM-DD HH:MM:SS</code> format, <code>dt LIKE '2023-07%'</code> avoids casting overhead and handles string timestamps directly.</li>
-                <li><strong>Watch Out for Table vs. CTE Names:</strong> Ensure your <code>LEFT JOIN</code> references your aggregated CTE aliases (<code>stock_totals</code>, <code>july_returns</code>) rather than the raw tables.</li>
-            </ul>
-        </div>
-    </section>
+            <h3>Important Points</h3>
+            <div class="points-box">
+                <ul>
+                    <li><strong>String vs. Timestamp Date Filtering:</strong> Since <code>dt</code> is <code>VARCHAR(19)</code> in <code>YYYY-MM-DD HH:MM:SS</code> format, <code>dt LIKE '2023-07%'</code> avoids casting overhead and handles string timestamps directly.</li>
+                    <li><strong>Watch Out for Table vs. CTE Names:</strong> Ensure your <code>LEFT JOIN</code> references your aggregated CTE aliases (<code>stock_totals</code>, <code>july_returns</code>) rather than the raw tables.</li>
+                </ul>
+            </div>
+        </section>
 
-    <!-- ========================================================= -->
-    <!-- QUESTION 3 -->
-    <!-- ========================================================= -->
-    <section class="problem-card">
-        <h2><span class="badge">Problem 3</span>SQL: Customer Ranking Report</h2>
-        <p>
-            Return the top 3 nominees in the <code>sell</code> and <code>buy</code> categories for June 2022. Only merchants with 2 or more deals in June 2022 are eligible.
-        </p>
+        <!-- QUESTION 3 -->
+        <section class="problem-card">
+            <h2><span class="badge">Problem 3</span>SQL: Customer Ranking Report</h2>
+            <p>
+                Return the top 3 nominees in the <code>sell</code> and <code>buy</code> categories for June 2022. Only merchants with 2 or more deals in June 2022 are eligible.
+            </p>
 
-        <div class="schema-box">
-            <strong>Schema &amp; Output Requirements:</strong>
-            <ul>
-                <li><code>profiles(id SMALLINT PK, first_name VARCHAR(255), last_name VARCHAR(255), email VARCHAR(255))</code></li>
-                <li><code>deals(profile_id SMALLINT FK, type VARCHAR(4), dt VARCHAR(19), amount DECIMAL(5,2))</code></li>
-                <li><strong>Output Columns:</strong> <code>type | name | deals | total</code></li>
-                <li><strong>Format &amp; Order:</strong> <code>name</code> as <code>First Last &lt;email&gt;</code>; top 3 per <code>type</code>; sorted by <code>type DESC, total DESC</code>.</li>
-            </ul>
-        </div>
+            <div class="schema-box">
+                <strong>Schema &amp; Output Requirements:</strong>
+                <ul>
+                    <li><code>profiles(id SMALLINT PK, first_name VARCHAR(255), last_name VARCHAR(255), email VARCHAR(255))</code></li>
+                    <li><code>deals(profile_id SMALLINT FK, type VARCHAR(4), dt VARCHAR(19), amount DECIMAL(5,2))</code></li>
+                    <li><strong>Output Columns:</strong> <code>type | name | deals | total</code></li>
+                    <li><strong>Format &amp; Order:</strong> <code>name</code> as <code>First Last &lt;email&gt;</code>; top 3 per <code>type</code>; sorted by <code>type DESC, total DESC</code>.</li>
+                </ul>
+            </div>
 
-        <h3>Hints</h3>
-        <div class="hint-box">
-            <ul>
-                <li>Filter the month in <code>WHERE</code> (<code>d.dt LIKE '2022-06%'</code>) before grouping, and filter the minimum deal count in <code>HAVING COUNT(*) &gt;= 2</code>.</li>
-                <li>Window functions execute <em>after</em> <code>GROUP BY</code> and <code>HAVING</code>, so you can rank directly on <code>SUM(d.amount)</code> inside the same query block.</li>
-            </ul>
-        </div>
+            <h3>Hints</h3>
+            <div class="hint-box">
+                <ul>
+                    <li>Filter the month in <code>WHERE</code> (<code>d.dt LIKE '2022-06%'</code>) before grouping, and filter the minimum deal count in <code>HAVING COUNT(*) &gt;= 2</code>.</li>
+                    <li>Window functions execute <em>after</em> <code>GROUP BY</code> and <code>HAVING</code>, so you can rank directly on <code>SUM(d.amount)</code> inside the same query block.</li>
+                </ul>
+            </div>
 
-        <h3>Different Ways to Solve in PostgreSQL</h3>
+            <h3>Different Ways to Solve in PostgreSQL</h3>
 
-        <div class="approach-title">Approach 1: Window Function <code>ROW_NUMBER()</code> in a CTE (Standard Top-N Per Group)</div>
-        <pre><code>WITH ranked_deals AS (
+            <div class="approach-title">Approach 1: Window Function <code>ROW_NUMBER()</code> in a CTE (Standard Top-N Per Group)</div>
+            <pre><code>WITH ranked_deals AS (
     SELECT 
         d.type,
         CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
@@ -357,8 +460,8 @@ FROM ranked_deals
 WHERE rn &lt;= 3
 ORDER BY type DESC, total DESC;</code></pre>
 
-        <div class="approach-title">Approach 2: <code>UNION ALL</code> with Per-Category <code>LIMIT 3</code></div>
-        <pre><code>(
+            <div class="approach-title">Approach 2: <code>UNION ALL</code> with Per-Category <code>LIMIT 3</code></div>
+            <pre><code>(
     SELECT 
         d.type,
         p.first_name || ' ' || p.last_name || ' &lt;' || p.email || '&gt;' AS name,
@@ -389,8 +492,8 @@ UNION ALL
 )
 ORDER BY type DESC, total DESC;</code></pre>
 
-        <div class="approach-title">Approach 3: <code>LATERAL</code> Top-3 Per Distinct Type</div>
-        <pre><code>SELECT sub.type, sub.name, sub.deals, sub.total
+            <div class="approach-title">Approach 3: <code>LATERAL</code> Top-3 Per Distinct Type</div>
+            <pre><code>SELECT sub.type, sub.name, sub.deals, sub.total
 FROM (VALUES ('sell'), ('buy')) AS cats(type)
 CROSS JOIN LATERAL (
     SELECT 
@@ -408,46 +511,44 @@ CROSS JOIN LATERAL (
 ) sub
 ORDER BY sub.type DESC, sub.total DESC;</code></pre>
 
-        <h3>Important Points</h3>
-        <div class="points-box">
-            <ul>
-                <li><strong><code>ROW_NUMBER()</code> vs. <code>RANK()</code>:</strong> The prompt states <em>"limited to the first three entries of each award category"</em>—always use <code>ROW_NUMBER()</code> rather than <code>RANK()</code> so ties don't return more than 3 rows.</li>
-                <li><strong>Group by <code>p.id</code>:</strong> Always include <code>p.id</code> in <code>GROUP BY</code> in case two different users share the exact same first and last name.</li>
-            </ul>
-        </div>
-    </section>
+            <h3>Important Points</h3>
+            <div class="points-box">
+                <ul>
+                    <li><strong><code>ROW_NUMBER()</code> vs. <code>RANK()</code>:</strong> The prompt states <em>"limited to the first three entries of each award category"</em>—always use <code>ROW_NUMBER()</code> rather than <code>RANK()</code> so ties don't return more than 3 rows.</li>
+                    <li><strong>Group by <code>p.id</code>:</strong> Always include <code>p.id</code> in <code>GROUP BY</code> in case two different users share the exact same first and last name.</li>
+                </ul>
+            </div>
+        </section>
 
-    <!-- ========================================================= -->
-    <!-- QUESTION 4 -->
-    <!-- ========================================================= -->
-    <section class="problem-card">
-        <h2><span class="badge">Problem 4</span>SQL: E-commerce Sales and Purchases Analysis</h2>
-        <p>
-            Aggregate February 2024 orders from separate <code>buy_orders</code> and <code>sell_orders</code> tables to report total orders and average order price for the top 3 products in each category.
-        </p>
+        <!-- QUESTION 4 -->
+        <section class="problem-card">
+            <h2><span class="badge">Problem 4</span>SQL: E-commerce Sales and Purchases Analysis</h2>
+            <p>
+                Aggregate February 2024 orders from separate <code>buy_orders</code> and <code>sell_orders</code> tables to report total orders and average order price for the top 3 products in each category.
+            </p>
 
-        <div class="schema-box">
-            <strong>Schema &amp; Output Requirements:</strong>
-            <ul>
-                <li><code>buy_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
-                <li><code>sell_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
-                <li><strong>Output Columns:</strong> <code>order_type | product_name | total_orders | average_order_price</code></li>
-                <li><strong>Format &amp; Order:</strong> <code>order_type</code> as <code>'Buy'</code> or <code>'Sell'</code>; top 3 per <code>order_type</code>; sorted by <code>order_type ASC, average_order_price DESC</code>.</li>
-            </ul>
-        </div>
+            <div class="schema-box">
+                <strong>Schema &amp; Output Requirements:</strong>
+                <ul>
+                    <li><code>buy_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
+                    <li><code>sell_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
+                    <li><strong>Output Columns:</strong> <code>order_type | product_name | total_orders | average_order_price</code></li>
+                    <li><strong>Format &amp; Order:</strong> <code>order_type</code> as <code>'Buy'</code> or <code>'Sell'</code>; top 3 per <code>order_type</code>; sorted by <code>order_type ASC, average_order_price DESC</code>.</li>
+                </ul>
+            </div>
 
-        <h3>Hints</h3>
-        <div class="hint-box">
-            <ul>
-                <li>Use <code>UNION ALL</code> (not <code>UNION</code>) so orders of the same product with the exact same price are not accidentally deduplicated.</li>
-                <li>Order the window function by <code>ROUND(AVG(price), 2) DESC</code> so ranking matches the displayed rounded price.</li>
-            </ul>
-        </div>
+            <h3>Hints</h3>
+            <div class="hint-box">
+                <ul>
+                    <li>Use <code>UNION ALL</code> (not <code>UNION</code>) so orders of the same product with the exact same price are not accidentally deduplicated.</li>
+                    <li>Order the window function by <code>ROUND(AVG(price), 2) DESC</code> so ranking matches the displayed rounded price.</li>
+                </ul>
+            </div>
 
-        <h3>Different Ways to Solve in PostgreSQL</h3>
+            <h3>Different Ways to Solve in PostgreSQL</h3>
 
-        <div class="approach-title">Approach 1: <code>UNION ALL</code> + Window Function CTE (Single Aggregation Pass)</div>
-        <pre><code>WITH combined_orders AS (
+            <div class="approach-title">Approach 1: <code>UNION ALL</code> + Window Function CTE (Single Aggregation Pass)</div>
+            <pre><code>WITH combined_orders AS (
     SELECT 'Buy' AS order_type, product_name, price
     FROM buy_orders
     WHERE dt LIKE '2024-02%'
@@ -474,8 +575,8 @@ FROM ranked_products
 WHERE rn &lt;= 3
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-        <div class="approach-title">Approach 2: Independent Subqueries Combined with <code>UNION ALL</code></div>
-        <pre><code>(
+            <div class="approach-title">Approach 2: Independent Subqueries Combined with <code>UNION ALL</code></div>
+            <pre><code>(
     SELECT 
         'Buy' AS order_type,
         product_name,
@@ -502,45 +603,43 @@ UNION ALL
 )
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-        <h3>Important Points</h3>
-        <div class="points-box">
-            <ul>
-                <li><strong><code>UNION</code> vs. <code>UNION ALL</code>:</strong> Using <code>UNION</code> removes duplicate rows before counting, which silently corrupts <code>COUNT(*)</code> and <code>AVG(price)</code> when identical purchases occur.</li>
-                <li><strong>Case Sensitivity:</strong> Notice the derived labels require title case (<code>'Buy'</code> and <code>'Sell'</code>), unlike Problem 3 which used lowercase (<code>'buy'</code> and <code>'sell'</code>).</li>
-            </ul>
-        </div>
-    </section>
+            <h3>Important Points</h3>
+            <div class="points-box">
+                <ul>
+                    <li><strong><code>UNION</code> vs. <code>UNION ALL</code>:</strong> Using <code>UNION</code> removes duplicate rows before counting, which silently corrupts <code>COUNT(*)</code> and <code>AVG(price)</code> when identical purchases occur.</li>
+                    <li><strong>Case Sensitivity:</strong> Notice the derived labels require title case (<code>'Buy'</code> and <code>'Sell'</code>), unlike Problem 3 which used lowercase (<code>'buy'</code> and <code>'sell'</code>).</li>
+                </ul>
+            </div>
+        </section>
 
-    <!-- ========================================================= -->
-    <!-- QUESTION 5 -->
-    <!-- ========================================================= -->
-    <section class="problem-card">
-        <h2><span class="badge">Problem 5</span>SQL: Dialer Application Top Calls</h2>
-        <p>
-            Return the 3 longest <code>incoming</code> and 3 longest <code>outgoing</code> individual calls, formatting contact names as <code>Last First</code> and call durations as <code>HH:MM:SS</code>.
-        </p>
+        <!-- QUESTION 5 -->
+        <section class="problem-card">
+            <h2><span class="badge">Problem 5</span>SQL: Dialer Application Top Calls</h2>
+            <p>
+                Return the 3 longest <code>incoming</code> and 3 longest <code>outgoing</code> individual calls, formatting contact names as <code>Last First</code> and call durations as <code>HH:MM:SS</code>.
+            </p>
 
-        <div class="schema-box">
-            <strong>Schema &amp; Output Requirements:</strong>
-            <ul>
-                <li><code>contacts(id INT PK, first_name VARCHAR(255), last_name VARCHAR(255), phone VARCHAR(255))</code></li>
-                <li><code>calls(contact_id INT FK, type ENUM('incoming','outgoing'), duration SMALLINT)</code></li>
-                <li><strong>Output Columns:</strong> <code>type | full_name | phone | duration</code> (sorted by <code>type ASC, duration DESC</code>).</li>
-            </ul>
-        </div>
+            <div class="schema-box">
+                <strong>Schema &amp; Output Requirements:</strong>
+                <ul>
+                    <li><code>contacts(id INT PK, first_name VARCHAR(255), last_name VARCHAR(255), phone VARCHAR(255))</code></li>
+                    <li><code>calls(contact_id INT FK, type ENUM('incoming','outgoing'), duration SMALLINT)</code></li>
+                    <li><strong>Output Columns:</strong> <code>type | full_name | phone | duration</code> (sorted by <code>type ASC, duration DESC</code>).</li>
+                </ul>
+            </div>
 
-        <h3>Hints</h3>
-        <div class="hint-box">
-            <ul>
-                <li>Do <strong>not</strong> <code>GROUP BY</code> contact—the prompt asks for the 3 longest individual calls, so the same contact can appear multiple times if they have multiple long calls.</li>
-                <li><code>duration</code> is stored as an integer number of seconds; convert it using integer division and modulo (<code>3600</code> and <code>60</code>) or PostgreSQL's <code>MAKE_INTERVAL</code> + <code>TO_CHAR</code>.</li>
-            </ul>
-        </div>
+            <h3>Hints</h3>
+            <div class="hint-box">
+                <ul>
+                    <li>Do <strong>not</strong> <code>GROUP BY</code> contact—the prompt asks for the 3 longest individual calls, so the same contact can appear multiple times if they have multiple long calls.</li>
+                    <li><code>duration</code> is stored as an integer number of seconds; convert it using integer division and modulo (<code>3600</code> and <code>60</code>) or PostgreSQL's <code>MAKE_INTERVAL</code> + <code>TO_CHAR</code>.</li>
+                </ul>
+            </div>
 
-        <h3>Different Ways to Solve in PostgreSQL</h3>
+            <h3>Different Ways to Solve in PostgreSQL</h3>
 
-        <div class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code> (Safest for Any Duration <code>00..n</code>)</div>
-        <pre><code>WITH ranked_calls AS (
+            <div class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code> (Safest for Any Duration <code>00..n</code>)</div>
+            <pre><code>WITH ranked_calls AS (
     SELECT 
         ca.type,
         CONCAT(co.last_name, ' ', co.first_name) AS full_name,
@@ -563,8 +662,8 @@ FROM ranked_calls
 WHERE rn &lt;= 3
 ORDER BY type ASC, raw_duration DESC;</code></pre>
 
-        <div class="approach-title">Approach 2: PostgreSQL <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></div>
-        <pre><code>WITH ranked_calls AS (
+            <div class="approach-title">Approach 2: PostgreSQL <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></div>
+            <pre><code>WITH ranked_calls AS (
     SELECT 
         ca.type,
         co.last_name || ' ' || co.first_name AS full_name,
@@ -583,8 +682,8 @@ FROM ranked_calls
 WHERE rn &lt;= 3
 ORDER BY type ASC, raw_duration DESC;</code></pre>
 
-        <div class="approach-title">Approach 3: <code>UNION ALL</code> with Per-Type <code>LIMIT 3</code></div>
-        <pre><code>(
+            <div class="approach-title">Approach 3: <code>UNION ALL</code> with Per-Type <code>LIMIT 3</code></div>
+            <pre><code>(
     SELECT 
         ca.type,
         CONCAT(co.last_name, ' ', co.first_name) AS full_name,
@@ -611,14 +710,420 @@ UNION ALL
 )
 ORDER BY type ASC, duration DESC;</code></pre>
 
-        <h3>Important Points</h3>
-        <div class="points-box">
-            <ul>
-                <li><strong>Why Approach 1 beats <code>HH24:MI:SS</code> for 24+ hour calls:</strong> The specification defines hours as <code>numeric (00..n)</code>. While <code>SMALLINT</code> caps at 32,767 seconds (~9.1 hours), using <code>LPAD((duration / 3600)::TEXT, 2, '0')</code> never wraps around at 24 hours like <code>HH24</code> does.</li>
-                <li><strong>Name Order Trap:</strong> Unlike Problem 3 (<code>First Last</code>), this problem explicitly requires <code>Last First</code> (e.g., <code>Roberds Sam</code>).</li>
-            </ul>
+            <h3>Important Points</h3>
+            <div class="points-box">
+                <ul>
+                    <li><strong>Why Approach 1 beats <code>HH24:MI:SS</code> for 24+ hour calls:</strong> The specification defines hours as <code>numeric (00..n)</code>. While <code>SMALLINT</code> caps at 32,767 seconds (~9.1 hours), using <code>LPAD((duration / 3600)::TEXT, 2, '0')</code> never wraps around at 24 hours like <code>HH24</code> does.</li>
+                    <li><strong>Name Order Trap:</strong> Unlike Problem 3 (<code>First Last</code>), this problem explicitly requires <code>Last First</code> (e.g., <code>Roberds Sam</code>).</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: JAVA ALGORITHMS SECTION (PAGINATED)                -->
+    <!-- ========================================================= -->
+    <div id="java-tab" class="tab-section">
+        <!-- Top Pagination Bar -->
+        <div class="pagination-bar" id="java-pagination-top">
+            <div class="page-numbers">
+                <button class="page-btn" id="prev-btn-top" onclick="changeJavaPage(currentJavaPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changeJavaPage(1)">1. Minimum Amount</button>
+                <button class="page-btn" data-page="2" onclick="changeJavaPage(2)">2. Count Binary Substrings</button>
+                <button class="page-btn" data-page="3" onclick="changeJavaPage(3)">3. Subarray Sum</button>
+                <button class="page-btn" data-page="4" onclick="changeJavaPage(4)">4. Group Anagrams</button>
+                <button class="page-btn" data-page="5" onclick="changeJavaPage(5)">5. Diverse Groups</button>
+                <button class="page-btn" id="next-btn-top" onclick="changeJavaPage(currentJavaPage + 1)">Next &rarr;</button>
+            </div>
+            <span class="page-status" id="page-status-top">Page 1 of 5</span>
         </div>
-    </section>
+
+        <!-- JAVA PROBLEM 1 -->
+        <div class="java-page active" id="java-page-1">
+            <section class="problem-card">
+                <h2><span class="badge java">Java Problem 1</span>Minimum Amount (Running Discount)</h2>
+                <p>
+                    Given a list of item prices purchased in order, the first item is bought at full price. Every subsequent item receives a discount equal to the lowest price among all previously purchased items, with the final price of any item floored at <code>0</code>. Calculate the total cost.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Signature &amp; Constraints:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static long calculateAmount(List&lt;Integer&gt; prices)</code></li>
+                        <li><strong>Example 1:</strong> <code>prices = [2, 5, 1, 4]</code> &rarr; <code>2 + (5 - 2) + max(1 - 2, 0) + (4 - 1) = 8</code></li>
+                        <li><strong>Example 2:</strong> <code>prices = [4, 9, 2, 3]</code> &rarr; <code>4 + (9 - 4) + max(2 - 4, 0) + (3 - 2) = 10</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Do not use a nested loop to scan backwards for the previous minimum—track a single <code>minPrice</code> variable in one $O(n)$ pass.</li>
+                        <li>Notice that <code>max(currentPrice - minPrice, 0)</code> is mathematically identical to <code>currentPrice - Math.min(currentPrice, minPrice)</code>, which also gives you the updated <code>minPrice</code> for the next iteration.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java</h3>
+
+                <div class="approach-title">Approach 1: Single-Pass Running Minimum with <code>Math.min()</code> (Optimal $O(n)$ Time, $O(1)$ Space)</div>
+                <pre><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
+    long totalAmount = 0;
+    long minPrice = 0;
+
+    for (int i = 0; i &lt; prices.size(); i++) {
+        int currentPrice = prices.get(i);
+        if (i == 0) {
+            totalAmount += currentPrice;
+            minPrice = currentPrice;
+        } else {
+            long discount = Math.min(currentPrice, minPrice);
+            totalAmount += (currentPrice - discount);
+            minPrice = discount;
+        }
+    }
+
+    return totalAmount;
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Explicit <code>Math.max(0, ...)</code> Floor Before Loop</div>
+                <pre><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
+    if (prices == null || prices.isEmpty()) return 0L;
+
+    long totalAmount = prices.get(0);
+    long minSoFar = prices.get(0);
+
+    for (int i = 1; i &lt; prices.size(); i++) {
+        long current = prices.get(i);
+        totalAmount += Math.max(0L, current - minSoFar);
+        if (current &lt; minSoFar) {
+            minSoFar = current;
+        }
+    }
+
+    return totalAmount;
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Use <code>.get(i)</code> on <code>List&lt;Integer&gt;</code>:</strong> Java does not support operator overloading (<code>prices[i]</code> won't compile on a <code>List</code> interface).</li>
+                        <li><strong>Return Type <code>long</code>:</strong> Large test cases with $10^5$ items can exceed <code>Integer.MAX_VALUE</code> ($2.14 	imes 10^9$), so always accumulate into a 64-bit <code>long</code>.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- JAVA PROBLEM 2 -->
+        <div class="java-page" id="java-page-2">
+            <section class="problem-card">
+                <h2><span class="badge java">Java Problem 2</span>Count Binary Substrings</h2>
+                <p>
+                    Given a binary string <code>s</code> containing only <code>'0'</code> and <code>'1'</code>, count the number of non-empty contiguous substrings that have an equal number of <code>'0'</code>s and <code>'1'</code>s where all <code>'0'</code>s and all <code>'1'</code>s are grouped consecutively (e.g., <code>"0011"</code> or <code>"1100"</code>, but not <code>"0110"</code>).
+                </p>
+
+                <div class="schema-box">
+                    <strong>Signature &amp; Constraints:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static int getSubstringCount(String s)</code></li>
+                        <li><strong>Constraints:</strong> $1 \le 	ext{length of } s \le 10^5$</li>
+                        <li><strong>Example 1:</strong> <code>s = "011001"</code> &rarr; <code>4</code> (<code>"01"</code>, <code>"10"</code>, <code>"1100"</code>, <code>"01"</code>)</li>
+                        <li><strong>Example 2:</strong> <code>s = "001100011"</code> &rarr; <code>6</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Extracting substrings with <code>.substring()</code> is $O(n^2)$ and will time out when $n = 10^5$.</li>
+                        <li>Group consecutive identical characters into run lengths: for <code>"001100011"</code>, the run lengths are <code>[2, 2, 3, 2]</code>.</li>
+                        <li>Any two adjacent groups of lengths $A$ and $B$ contribute exactly <code>Math.min(A, B)</code> valid substrings.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java</h3>
+
+                <div class="approach-title">Approach 1: Two-Pointer Run-Length Tracking ($O(n)$ Time, $O(1)$ Space)</div>
+                <pre><code>public static int getSubstringCount(String s) {
+    int ans = 0;
+    int previous = 0;
+    int current = 1; // Starts at 1 to include s.charAt(0)
+
+    for (int i = 1; i &lt; s.length(); i++) {
+        if (s.charAt(i) == s.charAt(i - 1)) {
+            current++;
+        } else {
+            ans += Math.min(previous, current);
+            previous = current;
+            current = 1;
+        }
+    }
+
+    ans += Math.min(previous, current);
+    return ans;
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Group Lengths Array ($O(n)$ Time, $O(n)$ Space — Easier to Visualize)</div>
+                <pre><code>public static int getSubstringCount(String s) {
+    int[] groups = new int[s.length()];
+    int groupIdx = 0;
+    groups[0] = 1;
+
+    for (int i = 1; i &lt; s.length(); i++) {
+        if (s.charAt(i) == s.charAt(i - 1)) {
+            groups[groupIdx]++;
+        } else {
+            groups[++groupIdx] = 1;
+        }
+    }
+
+    int ans = 0;
+    for (int i = 1; i &lt;= groupIdx; i++) {
+        ans += Math.min(groups[i - 1], groups[i]);
+    }
+    return ans;
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Initialize <code>current = 1</code>, not <code>0</code>:</strong> Since the loop starts at <code>i = 1</code>, index <code>0</code> has already been seen as the first character of the first group.</li>
+                        <li><strong>Use <code>s.charAt(i)</code> in Java:</strong> Unlike C++ <code>std::string</code> where <code>s[i]</code> works, Java <code>String</code> requires <code>.charAt(i)</code>.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- JAVA PROBLEM 3 -->
+        <div class="java-page" id="java-page-3">
+            <section class="problem-card">
+                <h2><span class="badge java">Java Problem 3</span>Subarray Sum (Contribution Technique)</h2>
+                <p>
+                    Given an array of $n$ integers, determine the sum of all elements across every contiguous subarray of that array.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Signature &amp; Constraints:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static long subarraySum(List&lt;Integer&gt; arr)</code></li>
+                        <li><strong>Constraints:</strong> $1 \le n \le 2 	imes 10^5$, $1 \le 	ext{arr}[i] \le 10^3$</li>
+                        <li><strong>Example 1:</strong> <code>arr = [4, 5, 6]</code> &rarr; <code>4 + 5 + 6 + (4+5) + (5+6) + (4+5+6) = 50</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Instead of generating all $rac{n(n+1)}{2}$ subarrays, count how many subarrays include the element at index $i$.</li>
+                        <li>A subarray containing index $i$ has $(i + 1)$ choices for its start index ($0 \dots i$) and $(n - i)$ choices for its end index ($i \dots n - 1$).</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java</h3>
+
+                <div class="approach-title">Approach 1: Combinatorial Contribution Formula ($O(n)$ Time, $O(1)$ Space)</div>
+                <pre><code>public static long subarraySum(List&lt;Integer&gt; arr) {
+    long totalSum = 0;
+    long n = arr.size();
+
+    for (int i = 0; i &lt; n; i++) {
+        // Cast to long BEFORE multiplying to prevent 32-bit int overflow
+        totalSum += (long) arr.get(i) * (i + 1) * (n - i);
+    }
+
+    return totalSum;
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Java Streams <code>IntStream.range</code></div>
+                <pre><code>public static long subarraySum(List&lt;Integer&gt; arr) {
+    long n = arr.size();
+    return java.util.stream.IntStream.range(0, arr.size())
+            .mapToLong(i -&gt; (long) arr.get(i) * (i + 1) * (n - i))
+            .sum();
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Intermediate Overflow Trap:</strong> When $n = 2 	imes 10^5$, $(i + 1) 	imes (n - i)$ reaches $10^{10}$, overflowing a 32-bit <code>int</code>. Always cast <code>(long) arr.get(i)</code> as the very first operand in the multiplication.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- JAVA PROBLEM 4 -->
+        <div class="java-page" id="java-page-4">
+            <section class="problem-card">
+                <h2><span class="badge java">Java Problem 4</span>Group Anagrams (Count Unique Groups)</h2>
+                <p>
+                    Given a list of lowercase English words, group the strings that are anagrams of each other and return the total number of distinct anagram groups.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Signature &amp; Constraints:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static int getGroupedAnagrams(List&lt;String&gt; words)</code></li>
+                        <li><strong>Constraints:</strong> $1 \le n \le 10^4$, $1 \le 	ext{length of words}[i] \le 50$</li>
+                        <li><strong>Example:</strong> <code>["cat", "listen", "silent", "kitten", "salient"]</code> &rarr; <code>4</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Because only the <strong>count</strong> of groups is required (not the grouped lists themselves), a <code>HashSet&lt;String&gt;</code> of canonical anagram keys is sufficient.</li>
+                        <li>Two words are anagrams if and only if their sorted characters match—or their 26-letter frequency counts match.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java</h3>
+
+                <div class="approach-title">Approach 1: Sorted Character Key + <code>HashSet</code> ($O(n \cdot K \log K)$ Time)</div>
+                <pre><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
+    Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
+
+    for (String word : words) {
+        char[] chars = word.toCharArray();
+        Arrays.sort(chars);
+        uniqueGroups.add(new String(chars));
+    }
+
+    return uniqueGroups.size();
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Linear $O(n \cdot K)$ Character Frequency Key (No Sorting)</div>
+                <pre><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
+    Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
+
+    for (String word : words) {
+        // char holds values up to 65,535, easily storing counts up to K = 50
+        char[] freq = new char[26];
+        for (int i = 0; i &lt; word.length(); i++) {
+            freq[word.charAt(i) - 'a']++;
+        }
+        uniqueGroups.add(new String(freq));
+    }
+
+    return uniqueGroups.size();
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Avoid Prime-Product Hashing:</strong> Multiplying primes assigned to <code>'a'..'z'</code> overflows even a 64-bit <code>long</code> when word length is 50 ($101^{50}  pprox 10^{100}$). Use sorted strings or <code>char[26]</code> frequency keys instead.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- JAVA PROBLEM 5 -->
+        <div class="java-page" id="java-page-5">
+            <section class="problem-card">
+                <h2><span class="badge java">Java Problem 5</span>Diverse Groups (Combinatorics)</h2>
+                <p>
+                    Given $m$ eligible men and $w$ eligible women, compute the total number of distinct groups of 3 people that include at least 1 man and at least 1 woman.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Signature &amp; Constraints:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static int diverseGroups(int m, int w)</code></li>
+                        <li><strong>Constraints:</strong> $0 \le m, w \le 1000$</li>
+                        <li><strong>Example:</strong> <code>m = 1, w = 3</code> &rarr; <code>3</code> (<code>(m1, w1, w2)</code>, <code>(m1, w1, w3)</code>, <code>(m1, w2, w3)</code>)</li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Group membership is unordered (<code>(m1, w1, w2)</code> is the same group as <code>(w1, m1, w2)</code>), so this is a combination ($nCr$) problem.</li>
+                        <li>Only two valid compositions exist: <strong>(2 men &amp; 1 woman)</strong> OR <strong>(1 man &amp; 2 women)</strong>.</li>
+                        <li>No <code>if (m &gt;= 2)</code> guard is needed because $rac{m(m - 1)}{2}$ naturally evaluates to <code>0</code> when $m &lt; 2$.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java</h3>
+
+                <div class="approach-title">Approach 1: Direct Case Addition $ inom{m}{2} inom{w}{1} +  inom{m}{1} inom{w}{2}$ ($O(1)$ Time)</div>
+                <pre><code>public static int diverseGroups(int m, int w) {
+    int twoMenOneWoman = (m * (m - 1) / 2) * w;
+    int oneManTwoWomen = m * (w * (w - 1) / 2);
+    return twoMenOneWoman + oneManTwoWomen;
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Factored Algebraic Form with Bit-Shift ($O(1)$ Time)</div>
+                <pre><code>public static int diverseGroups(int m, int w) {
+    // Factored: (m * w * (m + w - 2)) / 2
+    return (int) (((long) m * w * (m + w - 2)) &gt;&gt; 1);
+}</code></pre>
+
+                <div class="approach-title">Approach 3: Complement Principle $ inom{m + w}{3} -  inom{m}{3} -  inom{w}{3}$ ($O(1)$ Time)</div>
+                <pre><code>public static int diverseGroups(int m, int w) {
+    long totalPeople = (long) m + w;
+    long allGroups = totalPeople * (totalPeople - 1) * (totalPeople - 2) / 6;
+    long allMen = (long) m * (m - 1) * (m - 2) / 6;
+    long allWomen = (long) w * (w - 1) * (w - 2) / 6;
+    return (int) (allGroups - allMen - allWomen);
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Why Approach 3 Needs <code>long</code>:</strong> When $m = 1000, w = 1000$, $(m + w)^3  pprox 8 	imes 10^9$, which overflows 32-bit <code>int</code> before dividing by <code>6</code>—whereas Approaches 1 &amp; 2 stay below $2 	imes 10^9$.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Pagination Bar -->
+        <div class="pagination-bar bottom" id="java-pagination-bottom">
+            <div class="page-numbers">
+                <button class="page-btn" id="prev-btn-bottom" onclick="changeJavaPage(currentJavaPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changeJavaPage(1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changeJavaPage(2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changeJavaPage(3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changeJavaPage(4)">4</button>
+                <button class="page-btn" data-page="5" onclick="changeJavaPage(5)">5</button>
+                <button class="page-btn" id="next-btn-bottom" onclick="changeJavaPage(currentJavaPage + 1)">Next &rarr;</button>
+            </div>
+            <span class="page-status" id="page-status-bottom">Page 1 of 5</span>
+        </div>
+    </div>
 </div>
+
+<script>
+    let currentJavaPage = 1;
+    const totalJavaPages = 5;
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+    }
+
+    function changeJavaPage(page) {
+        if (page < 1 || page > totalJavaPages) return;
+        currentJavaPage = page;
+
+        document.querySelectorAll('.java-page').forEach(p => p.classList.remove('active'));
+        document.getElementById(`java-page-${page}`).classList.add('active');
+
+        document.querySelectorAll('#java-tab .page-btn[data-page]').forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.page) === page);
+        });
+
+        document.getElementById('prev-btn-top').disabled = (page === 1);
+        document.getElementById('prev-btn-bottom').disabled = (page === 1);
+        document.getElementById('next-btn-top').disabled = (page === totalJavaPages);
+        document.getElementById('next-btn-bottom').disabled = (page === totalJavaPages);
+
+        document.getElementById('page-status-top').textContent = `Page ${page} of ${totalJavaPages}`;
+        document.getElementById('page-status-bottom').textContent = `Page ${page} of ${totalJavaPages}`;
+    }
+
+    // Initialize button states on load
+    changeJavaPage(1);
+</script>
 </body>
 </html>
