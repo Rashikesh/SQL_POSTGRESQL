@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assessment Study Guide — PostgreSQL &amp; Java</title>
+    <title>Assessment Study Guide — PostgreSQL, Java Algorithms &amp; Java REST APIs</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -13,6 +13,7 @@
             --muted: #94a3b8;
             --accent: #38bdf8;
             --accent-2: #34d399;
+            --accent-3: #c084fc;
             --warn: #fbbf24;
             --border: #334155;
         }
@@ -46,6 +47,7 @@
         /* Top Subject Tabs */
         .tabs-bar {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.75rem;
             margin-bottom: 1.5rem;
             border-bottom: 1px solid var(--border);
@@ -71,6 +73,18 @@
             color: var(--accent);
             border-color: var(--accent);
             box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+        }
+        .tab-btn[data-tab="java-tab"].active {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-2);
+            border-color: var(--accent-2);
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.12);
+        }
+        .tab-btn[data-tab="api-tab"].active {
+            background: rgba(192, 132, 252, 0.15);
+            color: var(--accent-3);
+            border-color: var(--accent-3);
+            box-shadow: 0 4px 12px rgba(192, 132, 252, 0.12);
         }
         .tab-section {
             display: none;
@@ -121,6 +135,10 @@
             color: #0f172a;
             border-color: var(--accent);
         }
+        #api-tab .page-btn.active {
+            background: var(--accent-3);
+            border-color: var(--accent-3);
+        }
         .page-btn:disabled {
             opacity: 0.4;
             cursor: not-allowed;
@@ -161,6 +179,10 @@
         .badge.java {
             background: rgba(52, 211, 153, 0.15);
             color: var(--accent-2);
+        }
+        .badge.api {
+            background: rgba(192, 132, 252, 0.15);
+            color: var(--accent-3);
         }
         h3 {
             color: var(--accent-2);
@@ -207,10 +229,10 @@
             border-radius: 4px;
             color: var(--accent);
         }
-        .java-page {
+        .java-page, .api-page {
             display: none;
         }
-        .java-page.active {
+        .java-page.active, .api-page.active {
             display: block;
         }
     </style>
@@ -219,13 +241,14 @@
 <div class="container">
     <header>
         <h1>Technical Assessment Study Guide</h1>
-        <p class="subtitle">Complete breakdown of PostgreSQL &amp; Java algorithmic problems with schemas, hints, multiple approaches, and edge-case notes.</p>
+        <p class="subtitle">Complete breakdown of PostgreSQL, Java Algorithms, and Java REST API problems with schemas, hints, multiple approaches, and edge-case notes.</p>
     </header>
 
     <!-- Main Section Tabs -->
     <nav class="tabs-bar" aria-label="Subject Sections">
         <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5 Problems)</button>
         <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5 Problems)</button>
+        <button class="tab-btn" data-tab="api-tab" onclick="switchTab('api-tab')">Java REST APIs (4 Problems)</button>
     </nav>
 
     <!-- ========================================================= -->
@@ -727,15 +750,15 @@ ORDER BY type ASC, duration DESC;</code></pre>
         <!-- Top Pagination Bar -->
         <div class="pagination-bar" id="java-pagination-top">
             <div class="page-numbers">
-                <button class="page-btn" id="prev-btn-top" onclick="changeJavaPage(currentJavaPage - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changeJavaPage(1)">1. Minimum Amount</button>
-                <button class="page-btn" data-page="2" onclick="changeJavaPage(2)">2. Count Binary Substrings</button>
-                <button class="page-btn" data-page="3" onclick="changeJavaPage(3)">3. Subarray Sum</button>
-                <button class="page-btn" data-page="4" onclick="changeJavaPage(4)">4. Group Anagrams</button>
-                <button class="page-btn" data-page="5" onclick="changeJavaPage(5)">5. Diverse Groups</button>
-                <button class="page-btn" id="next-btn-top" onclick="changeJavaPage(currentJavaPage + 1)">Next &rarr;</button>
+                <button class="page-btn" id="java-prev-top" onclick="changePage('java', currentJavaPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1. Minimum Amount</button>
+                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2. Count Binary Substrings</button>
+                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3. Subarray Sum</button>
+                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4. Group Anagrams</button>
+                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5. Diverse Groups</button>
+                <button class="page-btn" id="java-next-top" onclick="changePage('java', currentJavaPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="page-status-top">Page 1 of 5</span>
+            <span class="page-status" id="java-status-top">Page 1 of 5</span>
         </div>
 
         <!-- JAVA PROBLEM 1 -->
@@ -1077,15 +1100,488 @@ ORDER BY type ASC, duration DESC;</code></pre>
         <!-- Bottom Pagination Bar -->
         <div class="pagination-bar bottom" id="java-pagination-bottom">
             <div class="page-numbers">
-                <button class="page-btn" id="prev-btn-bottom" onclick="changeJavaPage(currentJavaPage - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changeJavaPage(1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changeJavaPage(2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changeJavaPage(3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changeJavaPage(4)">4</button>
-                <button class="page-btn" data-page="5" onclick="changeJavaPage(5)">5</button>
-                <button class="page-btn" id="next-btn-bottom" onclick="changeJavaPage(currentJavaPage + 1)">Next &rarr;</button>
+                <button class="page-btn" id="java-prev-bottom" onclick="changePage('java', currentJavaPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
+                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
+                <button class="page-btn" id="java-next-bottom" onclick="changePage('java', currentJavaPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="page-status-bottom">Page 1 of 5</span>
+            <span class="page-status" id="java-status-bottom">Page 1 of 5</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: JAVA REST API SECTION (PAGINATED)                  -->
+    <!-- ========================================================= -->
+    <div id="api-tab" class="tab-section">
+        <!-- Top Pagination Bar -->
+        <div class="pagination-bar" id="api-pagination-top">
+            <div class="page-numbers">
+                <button class="page-btn" id="api-prev-top" onclick="changePage('api', currentApiPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1. Find Country</button>
+                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2. Future Events</button>
+                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3. Maximum Transfer</button>
+                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4. Relevant Food Outlets</button>
+                <button class="page-btn" id="api-next-top" onclick="changePage('api', currentApiPage + 1)">Next &rarr;</button>
+            </div>
+            <span class="page-status" id="api-status-top">Page 1 of 4</span>
+        </div>
+
+        <!-- API PROBLEM 1: FIND COUNTRY -->
+        <div class="api-page active" id="api-page-1">
+            <section class="problem-card">
+                <h2><span class="badge api">REST API Problem 1</span>Find Country (Paginated Search &amp; Multi-Key Sort)</h2>
+                <p>
+                    Query a paginated countries REST endpoint filtered by <code>region</code> and partial country <code>name</code> keyword. Collect all matching countries across every page, sort them by <code>population</code> ascending (breaking ties by <code>name</code> ascending), and return formatted strings as <code>"name,population"</code>.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception</code></li>
+                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/countries/search?region={region}&amp;name={keyword}&amp;page={page}</code></li>
+                        <li><strong>JSON Response:</strong> <code>{ "page": 1, "per_page": 10, "total": 13, "total_pages": 2, "data": [ { "name": "...", "population": 12345, ... } ] }</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Always URL-encode <code>region</code> and <code>keyword</code> with <code>URLEncoder.encode(..., StandardCharsets.UTF_8)</code> so multi-word regions like <code>"South America"</code> don't throw <code>URISyntaxException</code>.</li>
+                        <li>Gson parses JSON numbers into <code>Map&lt;String, Object&gt;</code> as <code>Double</code> by default—cast <code>((Number) record.get("population")).longValue()</code> before sorting and formatting so large populations don't print in scientific notation (e.g., <code>1.23E8</code>).</li>
+                        <li>Use Java's <code>Comparator.comparingLong(...).thenComparing(...)</code> to handle population sorting and alphabetical tie-breaking cleanly.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java 21</h3>
+
+                <div class="approach-title">Approach 1: Java 11+ <code>HttpClient</code> + Gson + <code>Comparator</code> Chaining (Cleanest)</div>
+                <pre><code>import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
+
+class Result {
+    private static final HttpClient CLIENT = HttpClient.newHttpClient();
+    private static final Gson GSON = new Gson();
+    private static final Type MAP_TYPE = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
+
+    private static Map&lt;String, Object&gt; fetchPage(String uri) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
+        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+        return GSON.fromJson(response.body(), MAP_TYPE);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception {
+        String encodedRegion = URLEncoder.encode(region, StandardCharsets.UTF_8);
+        String encodedKeyword = URLEncoder.encode(keyword, StandardCharsets.UTF_8);
+        String baseUrl = "https://jsonmock.hackerrank.com/api/countries/search?region="
+                + encodedRegion + "&amp;name=" + encodedKeyword;
+
+        Map&lt;String, Object&gt; firstPage = fetchPage(baseUrl + "&amp;page=1");
+        int totalPages = ((Number) firstPage.get("total_pages")).intValue();
+
+        List&lt;Map&lt;String, Object&gt;&gt; allRecords = new ArrayList&lt;&gt;(
+            (List&lt;Map&lt;String, Object&gt;&gt;) firstPage.get("data")
+        );
+
+        for (int page = 2; page &lt;= totalPages; page++) {
+            Map&lt;String, Object&gt; pageData = fetchPage(baseUrl + "&amp;page=" + page);
+            allRecords.addAll((List&lt;Map&lt;String, Object&gt;&gt;) pageData.get("data"));
+        }
+
+        allRecords.sort(
+            Comparator.comparingLong((Map&lt;String, Object&gt; m) -&gt; ((Number) m.get("population")).longValue())
+                      .thenComparing(m -&gt; m.get("name").toString())
+        );
+
+        List&lt;String&gt; result = new ArrayList&lt;&gt;();
+        for (Map&lt;String, Object&gt; record : allRecords) {
+            long pop = ((Number) record.get("population")).longValue();
+            result.add(record.get("name").toString() + "," + pop);
+        }
+        return result;
+    }
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Strongly-Typed POJO Deserialization with Gson (Zero Map Casting)</div>
+                <pre><code>class CountryResponse {
+    int total_pages;
+    List&lt;Country&gt; data;
+}
+
+class Country {
+    String name;
+    long population;
+}
+
+public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception {
+    String baseUrl = "https://jsonmock.hackerrank.com/api/countries/search?region="
+            + URLEncoder.encode(region, StandardCharsets.UTF_8)
+            + "&amp;name=" + URLEncoder.encode(keyword, StandardCharsets.UTF_8);
+
+    HttpClient client = HttpClient.newHttpClient();
+    Gson gson = new Gson();
+
+    CountryResponse first = gson.fromJson(
+        client.send(HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=1")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString()).body(),
+        CountryResponse.class
+    );
+
+    List&lt;Country&gt; countries = new ArrayList&lt;&gt;(first.data);
+    for (int p = 2; p &lt;= first.total_pages; p++) {
+        CountryResponse next = gson.fromJson(
+            client.send(HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=" + p)).GET().build(),
+                        HttpResponse.BodyHandlers.ofString()).body(),
+            CountryResponse.class
+        );
+        countries.addAll(next.data);
+    }
+
+    countries.sort(Comparator.comparingLong((Country c) -&gt; c.population)
+                             .thenComparing(c -&gt; c.name));
+
+    List&lt;String&gt; result = new ArrayList&lt;&gt;();
+    for (Country c : countries) {
+        result.add(c.name + "," + c.population);
+    }
+    return result;
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Reuse Page 1 Data:</strong> Fetching <code>page=1</code> already returns both <code>total_pages</code> and the first page's <code>data</code> array—looping from <code>page = 2</code> avoids a redundant network round-trip.</li>
+                        <li><strong>Population Overflow &amp; Formatting:</strong> Countries like China or India exceed 1.4 billion; using <code>longValue()</code> prevents any integer issues and avoids <code>Double.toString()</code> scientific notation.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- API PROBLEM 2: FUTURE EVENTS -->
+        <div class="api-page" id="api-page-2">
+            <section class="problem-card">
+                <h2><span class="badge api">REST API Problem 2</span>Future Events (Epoch Timestamp Filtering &amp; Min/Max Event Dates)</h2>
+                <p>
+                    Query a paginated events REST endpoint for a given <code>country</code>. Filter for events whose ISO-8601 timestamp occurs strictly after <code>plannedDate</code> (provided in epoch milliseconds), and return a 2-element list containing <code>[earliestFutureEventName, latestFutureEventName]</code>.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception</code></li>
+                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/events?country={country}&amp;page={page}</code></li>
+                        <li><strong>JSON Record Fields:</strong> <code>{ "name": "Tech Summit", "date": "2026-08-15T10:30:00Z", "country": "..." }</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Convert ISO-8601 date strings directly into epoch milliseconds using <code>java.time.Instant.parse(dateStr).toEpochMilli()</code>.</li>
+                        <li>Track <code>minDate = Long.MAX_VALUE</code> (for the earliest upcoming event) and <code>maxDate = Long.MIN_VALUE</code> (for the furthest upcoming event) in a single pass across all pages.</li>
+                        <li>Encode spaces in <code>country</code> using <code>URLEncoder.encode(country, StandardCharsets.UTF_8)</code> (or <code>country.replace(" ", "%20")</code>).</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java 21</h3>
+
+                <div class="approach-title">Approach 1: Single-Pass Min/Max Tracking with <code>Instant.parse()</code></div>
+                <pre><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
+    String encodedCountry = URLEncoder.encode(country, StandardCharsets.UTF_8);
+    String baseUrl = "https://jsonmock.hackerrank.com/api/events?country=" + encodedCountry;
+
+    int totalPages = getPages(baseUrl);
+    String earliestEvent = "";
+    String latestEvent = "";
+    long minDate = Long.MAX_VALUE;
+    long maxDate = Long.MIN_VALUE;
+
+    for (int page = 1; page &lt;= totalPages; page++) {
+        List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "&amp;page=" + page);
+        for (Map&lt;String, Object&gt; record : records) {
+            long eventDate = java.time.Instant.parse(record.get("date").toString()).toEpochMilli();
+            if (eventDate &gt; plannedDate) {
+                String name = record.get("name").toString();
+                if (eventDate &lt; minDate) {
+                    minDate = eventDate;
+                    earliestEvent = name;
+                }
+                if (eventDate &gt; maxDate) {
+                    maxDate = eventDate;
+                    latestEvent = name;
+                }
+            }
+        }
+    }
+
+    return Arrays.asList(earliestEvent, latestEvent);
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Collect &amp; Sort Valid Future Events</div>
+                <pre><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
+    String encodedCountry = URLEncoder.encode(country, StandardCharsets.UTF_8);
+    String baseUrl = "https://jsonmock.hackerrank.com/api/events?country=" + encodedCountry;
+
+    int totalPages = getPages(baseUrl);
+    List&lt;Map.Entry&lt;Long, String&gt;&gt; validEvents = new ArrayList&lt;&gt;();
+
+    for (int page = 1; page &lt;= totalPages; page++) {
+        for (Map&lt;String, Object&gt; record : getData(baseUrl + "&amp;page=" + page)) {
+            long eventDate = java.time.Instant.parse(record.get("date").toString()).toEpochMilli();
+            if (eventDate &gt; plannedDate) {
+                validEvents.add(Map.entry(eventDate, record.get("name").toString()));
+            }
+        }
+    }
+
+    if (validEvents.isEmpty()) return Arrays.asList("", "");
+    validEvents.sort(Map.Entry.comparingByKey());
+
+    return Arrays.asList(
+        validEvents.get(0).getValue(),
+        validEvents.get(validEvents.size() - 1).getValue()
+    );
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Independent <code>if</code> Statements (Not <code>else if</code>):</strong> When only one future event exists, it is simultaneously the earliest (<code>eventDate &lt; minDate</code>) and the latest (<code>eventDate &gt; maxDate</code>)—using independent <code>if</code> blocks ensures both variables get populated.</li>
+                        <li><strong>Remove Debug Prints Before Submitting:</strong> Avoid leaving <code>System.out.println(...)</code> calls in production HackerRank submissions, as extra stdout can slow down I/O on large payloads.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- API PROBLEM 3: MAXIMUM TRANSFER -->
+        <div class="api-page" id="api-page-3">
+            <section class="problem-card">
+                <h2><span class="badge api">REST API Problem 3</span>Maximum Transfer (Nested JSON &amp; Currency String Parsing)</h2>
+                <p>
+                    Fetch all pages from the transactions API, filter records matching both <code>userName</code> and nested <code>location.city</code> (case-insensitive), parse formatted currency strings like <code>"$3,412.50"</code>, and return the original formatted strings for the highest <code>credit</code> and highest <code>debit</code> transactions: <code>[maxCreditStr, maxDebitStr]</code>.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; maximumTransfer(String name, String city) throws Exception</code></li>
+                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/transactions?page={page}</code></li>
+                        <li><strong>JSON Record Fields:</strong> <code>{ "userName": "Bob", "txnType": "credit"|"debit", "amount": "$1,250.75", "location": { "city": "Miami", ... } }</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>Notice the first query parameter uses <code>?page=1</code> (not <code>&amp;page=1</code>) because there are no preceding query parameters on the base URL.</li>
+                        <li>Access nested JSON objects in Gson by casting <code>record.get("location")</code> to <code>Map&lt;String, Object&gt;</code>, then calling <code>.get("city")</code>.</li>
+                        <li>Strip <code>"$"</code> and <code>","</code> before calling <code>Double.parseDouble(...)</code> for numerical comparison, while preserving the original <code>amount</code> string for the return list.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java 21</h3>
+
+                <div class="approach-title">Approach 1: Single-Pass Tracking with <code>NumberFormat</code> / Regex Cleanup</div>
+                <pre><code>@SuppressWarnings("unchecked")
+public static List&lt;String&gt; maximumTransfer(String name, String city) throws Exception {
+    String baseUrl = "https://jsonmock.hackerrank.com/api/transactions";
+    int totalPages = getPages(baseUrl);
+
+    double maxCredit = -1.0;
+    double maxDebit = -1.0;
+    String creditStr = "$0.00";
+    String debitStr = "$0.00";
+
+    for (int page = 1; page &lt;= totalPages; page++) {
+        List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "?page=" + page);
+        for (Map&lt;String, Object&gt; record : records) {
+            String userName = record.get("userName").toString();
+            Map&lt;String, Object&gt; location = (Map&lt;String, Object&gt;) record.get("location");
+            String userCity = location.get("city").toString();
+
+            if (userName.equalsIgnoreCase(name) &amp;&amp; userCity.equalsIgnoreCase(city)) {
+                String txnType = record.get("txnType").toString();
+                String rawAmount = record.get("amount").toString();
+                double numericValue = Double.parseDouble(rawAmount.replaceAll("[$,]", ""));
+
+                if ("credit".equalsIgnoreCase(txnType) &amp;&amp; numericValue &gt; maxCredit) {
+                    maxCredit = numericValue;
+                    creditStr = rawAmount;
+                } else if ("debit".equalsIgnoreCase(txnType) &amp;&amp; numericValue &gt; maxDebit) {
+                    maxDebit = numericValue;
+                    debitStr = rawAmount;
+                }
+            }
+        }
+    }
+
+    return Arrays.asList(creditStr, debitStr);
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Locale-Aware <code>NumberFormat.getCurrencyInstance(Locale.US)</code></div>
+                <pre><code>import java.text.NumberFormat;
+import java.util.Locale;
+
+// Inside the loop when parsing rawAmount (e.g. "$3,412.50"):
+NumberFormat currencyParser = NumberFormat.getCurrencyInstance(Locale.US);
+double numericValue = currencyParser.parse(rawAmount).doubleValue();</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Initialize Sentinel to <code>-1.0</code> (Not <code>Double.MIN_VALUE</code>):</strong> In Java, <code>Double.MIN_VALUE</code> is the smallest <em>positive</em> non-zero double ($4.9 	imes 10^{-324}$), not negative infinity! Initializing to <code>-1.0</code> safely handles <code>$0.00</code> transactions.</li>
+                        <li><strong>Preserve Original String Formatting:</strong> Return the exact raw string from JSON (e.g., <code>"$3,412.50"</code>) rather than reformatting the parsed <code>double</code>, which would drop commas and the <code>$</code> sign.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- API PROBLEM 4: RELEVANT FOOD OUTLETS -->
+        <div class="api-page" id="api-page-4">
+            <section class="problem-card">
+                <h2><span class="badge api">REST API Problem 4</span>Relevant Food Outlets (Paginated Cost Filter)</h2>
+                <p>
+                    Query a paginated food outlets REST endpoint for a given <code>city</code>, and return the names of all outlets whose <code>estimated_cost</code> is less than or equal to <code>maxCost</code>, preserving their API order across pages.
+                </p>
+
+                <div class="schema-box">
+                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
+                    <ul>
+                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception</code></li>
+                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/food_outlets?city={city}&amp;page={page}</code></li>
+                        <li><strong>JSON Record Fields:</strong> <code>{ "city": "Seattle", "name": "Cafe Nordo", "estimated_cost": 30, ... }</code></li>
+                    </ul>
+                </div>
+
+                <h3>Hints</h3>
+                <div class="hint-box">
+                    <ul>
+                        <li>URL-encode <code>city</code> (e.g., <code>"New York"</code> &rarr; <code>"New+York"</code> or <code>"New%20York"</code>) before building the <code>URI</code>.</li>
+                        <li>In Gson, integer JSON fields like <code>"estimated_cost": 30</code> are deserialized into <code>Map&lt;String, Object&gt;</code> as <code>Double</code> (<code>30.0</code>). Cast via <code>((Number) r.get("estimated_cost")).intValue()</code> rather than direct <code>(Integer)</code> casting to avoid <code>ClassCastException</code>.</li>
+                    </ul>
+                </div>
+
+                <h3>Different Ways to Solve in Java 21</h3>
+
+                <div class="approach-title">Approach 1: Reusable <code>HttpClient</code> + Gson Helper Pattern (Standard Template)</div>
+                <pre><code>import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
+
+class Result {
+    private static final HttpClient CLIENT = HttpClient.newHttpClient();
+    private static final Gson GSON = new Gson();
+    private static final Type MAP_TYPE = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
+
+    public static int getPages(String uri) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
+        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+        Map&lt;String, Object&gt; map = GSON.fromJson(response.body(), MAP_TYPE);
+        return ((Number) map.get("total_pages")).intValue();
+    }
+
+    @SuppressWarnings("unchecked")
+    public static List&lt;Map&lt;String, Object&gt;&gt; getData(String uri) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
+        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+        Map&lt;String, Object&gt; map = GSON.fromJson(response.body(), MAP_TYPE);
+        return (List&lt;Map&lt;String, Object&gt;&gt;) map.get("data");
+    }
+
+    public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
+        String encodedCity = URLEncoder.encode(city, StandardCharsets.UTF_8);
+        String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city=" + encodedCity;
+
+        int pages = getPages(baseUrl);
+        List&lt;String&gt; result = new ArrayList&lt;&gt;();
+
+        for (int i = 1; i &lt;= pages; i++) {
+            List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "&amp;page=" + i);
+            for (Map&lt;String, Object&gt; r : records) {
+                int estimatedCost = ((Number) r.get("estimated_cost")).intValue();
+                if (estimatedCost &lt;= maxCost) {
+                    result.add(r.get("name").toString());
+                }
+            }
+        }
+
+        return result;
+    }
+}</code></pre>
+
+                <div class="approach-title">Approach 2: Zero-External-Dependency <code>org.json.simple</code> Parser</div>
+                <pre><code>import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+
+public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
+    String encodedCity = URLEncoder.encode(city, StandardCharsets.UTF_8);
+    String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city=" + encodedCity;
+
+    HttpClient client = HttpClient.newHttpClient();
+    JSONParser parser = new JSONParser();
+    List&lt;String&gt; result = new ArrayList&lt;&gt;();
+
+    int page = 1;
+    long totalPages = 1;
+    while (page &lt;= totalPages) {
+        HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=" + page)).GET().build();
+        String body = client.send(req, HttpResponse.BodyHandlers.ofString()).body();
+        JSONObject json = (JSONObject) parser.parse(body);
+
+        totalPages = (Long) json.get("total_pages");
+        JSONArray data = (JSONArray) json.get("data");
+        for (Object item : data) {
+            JSONObject outlet = (JSONObject) item;
+            long cost = (Long) outlet.get("estimated_cost");
+            if (cost &lt;= maxCost) {
+                result.add((String) outlet.get("name"));
+            }
+        }
+        page++;
+    }
+    return result;
+}</code></pre>
+
+                <h3>Important Points</h3>
+                <div class="points-box">
+                    <ul>
+                        <li><strong>Gson vs. <code>json-simple</code> Number Types:</strong> Gson parses untyped JSON numbers as <code>Double</code>, whereas <code>org.json.simple</code> parses integer JSON numbers as <code>Long</code>. Casting via <code>((Number) val).intValue()</code> works safely with both!</li>
+                        <li><strong>Single <code>HttpClient</code> Instance:</strong> Declare <code>HttpClient</code> as a <code>static final</code> field so HTTP/2 connection pooling is reused across all paginated requests.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Pagination Bar -->
+        <div class="pagination-bar bottom" id="api-pagination-bottom">
+            <div class="page-numbers">
+                <button class="page-btn" id="api-prev-bottom" onclick="changePage('api', currentApiPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
+                <button class="page-btn" id="api-next-bottom" onclick="changePage('api', currentApiPage + 1)">Next &rarr;</button>
+            </div>
+            <span class="page-status" id="api-status-bottom">Page 1 of 4</span>
         </div>
     </div>
 </div>
@@ -1093,6 +1589,9 @@ ORDER BY type ASC, duration DESC;</code></pre>
 <script>
     let currentJavaPage = 1;
     const totalJavaPages = 5;
+
+    let currentApiPage = 1;
+    const totalApiPages = 4;
 
     function switchTab(tabId) {
         document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
@@ -1102,28 +1601,32 @@ ORDER BY type ASC, duration DESC;</code></pre>
         document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
     }
 
-    function changeJavaPage(page) {
-        if (page < 1 || page > totalJavaPages) return;
-        currentJavaPage = page;
+    function changePage(section, page) {
+        const total = section === 'java' ? totalJavaPages : totalApiPages;
+        if (page < 1 || page > total) return;
 
-        document.querySelectorAll('.java-page').forEach(p => p.classList.remove('active'));
-        document.getElementById(`java-page-${page}`).classList.add('active');
+        if (section === 'java') currentJavaPage = page;
+        else currentApiPage = page;
 
-        document.querySelectorAll('#java-tab .page-btn[data-page]').forEach(btn => {
+        document.querySelectorAll(`.${section}-page`).forEach(p => p.classList.remove('active'));
+        document.getElementById(`${section}-page-${page}`).classList.add('active');
+
+        document.querySelectorAll(`#${section}-tab .page-btn[data-page]`).forEach(btn => {
             btn.classList.toggle('active', Number(btn.dataset.page) === page);
         });
 
-        document.getElementById('prev-btn-top').disabled = (page === 1);
-        document.getElementById('prev-btn-bottom').disabled = (page === 1);
-        document.getElementById('next-btn-top').disabled = (page === totalJavaPages);
-        document.getElementById('next-btn-bottom').disabled = (page === totalJavaPages);
+        document.getElementById(`${section}-prev-top`).disabled = (page === 1);
+        document.getElementById(`${section}-prev-bottom`).disabled = (page === 1);
+        document.getElementById(`${section}-next-top`).disabled = (page === total);
+        document.getElementById(`${section}-next-bottom`).disabled = (page === total);
 
-        document.getElementById('page-status-top').textContent = `Page ${page} of ${totalJavaPages}`;
-        document.getElementById('page-status-bottom').textContent = `Page ${page} of ${totalJavaPages}`;
+        document.getElementById(`${section}-status-top`).textContent = `Page ${page} of ${total}`;
+        document.getElementById(`${section}-status-bottom`).textContent = `Page ${page} of ${total}`;
     }
 
     // Initialize button states on load
-    changeJavaPage(1);
+    changePage('java', 1);
+    changePage('api', 1);
 </script>
 </body>
 </html>
