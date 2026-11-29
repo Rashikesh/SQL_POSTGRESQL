@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL Assessment Study Guide — Questions, Hints & Multiple Solutions</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --code-bg: #0b1120;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #34d399;
+            --warn: #fbbf24;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            margin: 0 0 0.5rem;
+            color: var(--accent);
+            font-size: 1.9rem;
+        }
+        .subtitle {
+            color: var(--muted);
+            margin: 0;
+        }
+        .problem-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+        .problem-card h2 {
+            margin-top: 0;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 0.15rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+        h3 {
+            color: var(--accent-2);
+            font-size: 1.05rem;
+            margin: 1.4rem 0 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .schema-box, .hint-box, .points-box {
+            background: rgba(15, 23, 42, 0.65);
+            border-left: 4px solid var(--accent);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0;
+        }
+        .hint-box { border-left-color: var(--warn); }
+        .points-box { border-left-color: var(--accent-2); }
+        ul {
+            margin: 0.4rem 0;
+            padding-left: 1.3rem;
+        }
+        li { margin-bottom: 0.35rem; }
+        .approach-title {
+            font-weight: 600;
+            color: #f8fafc;
+            margin: 1rem 0 0.35rem;
+        }
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 0.35rem 0 1rem;
+        }
+        code {
+            font-family: "Fira Code", Consolas, Monaco, monospace;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        p code, li code {
+            background: rgba(15, 23, 42, 0.85);
+            padding: 0.12rem 0.38rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>PostgreSQL Assessment Study Guide</h1>
+        <p class="subtitle">Complete breakdown of all 5 SQL problems with schemas, hints, multiple PostgreSQL approaches, and edge-case notes.</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 1 -->
+    <!-- ========================================================= -->
+    <section class="problem-card">
+        <h2><span class="badge">Problem 1</span>SQL: Accounting Software Debit and Credit Report</h2>
+        <p>
+            Return a list of the totals of positive (<code>credit</code>) and negative (<code>debit</code>) transactions for each account. Negative transaction amounts are stored as unsigned numbers enclosed in parentheses, e.g. <code>(8898.66)</code>.
+        </p>
+
+        <div class="schema-box">
+            <strong>Schema &amp; Output Requirements:</strong>
+            <ul>
+                <li><code>accounts(id INT PK, iban VARCHAR(255))</code></li>
+                <li><code>transactions(account_id INT FK, amount VARCHAR(255))</code></li>
+                <li><strong>Output Columns:</strong> <code>iban | debit | credit</code> (formatted to 2 decimal places without thousands commas, sorted by <code>iban ASC</code>).</li>
+            </ul>
+        </div>
+
+        <h3>Hints</h3>
+        <div class="hint-box">
+            <ul>
+                <li>Use <code>LEFT JOIN</code> from <code>accounts</code> so accounts with zero transactions still appear with <code>0.00</code>.</li>
+                <li>Identify debits using pattern matching (<code>LIKE '(%)'</code> or regex <code>~ '^\(.*\)$'</code>) before stripping parentheses.</li>
+                <li>Wrap conditional sums in <code>COALESCE(..., 0.00)</code> so one-sided accounts don't return <code>NULL</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Different Ways to Solve in PostgreSQL</h3>
+
+        <div class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code> (Most Idiomatic PostgreSQL)</div>
+        <pre><code>SELECT 
+    a.iban,
+    COALESCE(
+        SUM(TRIM(BOTH '()' FROM t.amount)::NUMERIC(15, 2)) 
+        FILTER (WHERE t.amount LIKE '(%)'), 
+        0.00
+    )::NUMERIC(15, 2) AS debit,
+    COALESCE(
+        SUM(t.amount::NUMERIC(15, 2)) 
+        FILTER (WHERE t.amount NOT LIKE '(%)'), 
+        0.00
+    )::NUMERIC(15, 2) AS credit
+FROM accounts a
+LEFT JOIN transactions t ON a.id = t.account_id
+GROUP BY a.id, a.iban
+ORDER BY a.iban ASC;</code></pre>
+
+        <div class="approach-title">Approach 2: Standard ANSI SQL <code>CASE WHEN</code> + <code>REPLACE()</code> (Portable Across Databases)</div>
+        <pre><code>SELECT 
+    a.iban,
+    CAST(COALESCE(SUM(
+        CASE WHEN t.amount LIKE '(%)' 
+             THEN CAST(REPLACE(REPLACE(t.amount, '(', ''), ')', '') AS NUMERIC(15, 2))
+             ELSE 0 
+        END
+    ), 0) AS NUMERIC(15, 2)) AS debit,
+    CAST(COALESCE(SUM(
+        CASE WHEN t.amount NOT LIKE '(%)' 
+             THEN CAST(t.amount AS NUMERIC(15, 2))
+             ELSE 0 
+        END
+    ), 0) AS NUMERIC(15, 2)) AS credit
+FROM accounts a
+LEFT JOIN transactions t ON a.id = t.account_id
+GROUP BY a.id, a.iban
+ORDER BY a.iban ASC;</code></pre>
+
+        <div class="approach-title">Approach 3: Regex Extraction (<code>REGEXP_REPLACE</code>)</div>
+        <pre><code>SELECT 
+    a.iban,
+    COALESCE(
+        SUM(REGEXP_REPLACE(t.amount, '[()]', '', 'g')::NUMERIC(15, 2)) 
+        FILTER (WHERE t.amount ~ '^\(.*\)$'), 
+        0.00
+    )::NUMERIC(15, 2) AS debit,
+    COALESCE(
+        SUM(t.amount::NUMERIC(15, 2)) 
+        FILTER (WHERE t.amount !~ '^\(.*\)$'), 
+        0.00
+    )::NUMERIC(15, 2) AS credit
+FROM accounts a
+LEFT JOIN transactions t ON a.id = t.account_id
+GROUP BY a.id, a.iban
+ORDER BY a.iban ASC;</code></pre>
+
+        <h3>Important Points</h3>
+        <div class="points-box">
+            <ul>
+                <li><strong>Avoid <code>TO_CHAR(..., '999,999.00')</code> with commas:</strong> Expected output expects plain decimals like <code>13912.05</code> without thousands separators. Casting to <code>NUMERIC(15, 2)</code> preserves trailing zeros cleanly.</li>
+                <li><strong><code>COALESCE</code> is mandatory:</strong> An aggregate with a <code>FILTER</code> clause or <code>LEFT JOIN</code> returns <code>NULL</code> when no rows match.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 2 -->
+    <!-- ========================================================= -->
+    <section class="problem-card">
+        <h2><span class="badge">Problem 2</span>Warehouse Stock &amp; Returns Report</h2>
+        <p>
+            Display the current stock count and July 2023 return count for each product, sorted by product <code>id</code> ascending.
+        </p>
+
+        <div class="schema-box">
+            <strong>Schema &amp; Output Requirements:</strong>
+            <ul>
+                <li><code>products(id INT PK, title VARCHAR(255))</code></li>
+                <li><code>stocks(product_id INT FK, quantity INT)</code></li>
+                <li><code>returns(product_id INT FK, dt VARCHAR(19))</code></li>
+                <li><strong>Output Columns:</strong> <code>id | title | total_stock | total_returns</code> (only returns in July 2023; sorted by <code>id ASC</code>).</li>
+            </ul>
+        </div>
+
+        <h3>Hints</h3>
+        <div class="hint-box">
+            <ul>
+                <li><strong>Never join two 1-to-many tables directly before aggregating:</strong> Joining <code>products</code> to both <code>stocks</code> and <code>returns</code> creates a Cartesian product that multiplies stock quantities and return counts.</li>
+                <li>Pre-aggregate <code>stocks</code> and July <code>returns</code> separately before joining back to <code>products</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Different Ways to Solve in PostgreSQL</h3>
+
+        <div class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code> (Cleanest &amp; Most Readable)</div>
+        <pre><code>WITH stock_totals AS (
+    SELECT product_id, SUM(quantity) AS total_stock
+    FROM stocks
+    GROUP BY product_id
+),
+july_returns AS (
+    SELECT product_id, COUNT(*) AS total_returns
+    FROM returns
+    WHERE dt LIKE '2023-07%'
+    GROUP BY product_id
+)
+SELECT 
+    p.id,
+    p.title,
+    COALESCE(s.total_stock, 0) AS total_stock,
+    COALESCE(r.total_returns, 0) AS total_returns
+FROM products p
+LEFT JOIN stock_totals s ON p.id = s.product_id
+LEFT JOIN july_returns r ON p.id = r.product_id
+ORDER BY p.id ASC;</code></pre>
+
+        <div class="approach-title">Approach 2: <code>LATERAL</code> Joins (Evaluates Per Product Row)</div>
+        <pre><code>SELECT 
+    p.id,
+    p.title,
+    COALESCE(s.total_stock, 0) AS total_stock,
+    COALESCE(r.total_returns, 0) AS total_returns
+FROM products p
+LEFT JOIN LATERAL (
+    SELECT SUM(quantity) AS total_stock
+    FROM stocks
+    WHERE product_id = p.id
+) s ON TRUE
+LEFT JOIN LATERAL (
+    SELECT COUNT(*) AS total_returns
+    FROM returns
+    WHERE product_id = p.id
+      AND dt LIKE '2023-07%'
+) r ON TRUE
+ORDER BY p.id ASC;</code></pre>
+
+        <div class="approach-title">Approach 3: Scalar Correlated Subqueries in <code>SELECT</code></div>
+        <pre><code>SELECT 
+    p.id,
+    p.title,
+    COALESCE((SELECT SUM(quantity) FROM stocks s WHERE s.product_id = p.id), 0) AS total_stock,
+    COALESCE((SELECT COUNT(*) FROM returns r WHERE r.product_id = p.id AND r.dt LIKE '2023-07%'), 0) AS total_returns
+FROM products p
+ORDER BY p.id ASC;</code></pre>
+
+        <h3>Important Points</h3>
+        <div class="points-box">
+            <ul>
+                <li><strong>String vs. Timestamp Date Filtering:</strong> Since <code>dt</code> is <code>VARCHAR(19)</code> in <code>YYYY-MM-DD HH:MM:SS</code> format, <code>dt LIKE '2023-07%'</code> avoids casting overhead and handles string timestamps directly.</li>
+                <li><strong>Watch Out for Table vs. CTE Names:</strong> Ensure your <code>LEFT JOIN</code> references your aggregated CTE aliases (<code>stock_totals</code>, <code>july_returns</code>) rather than the raw tables.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 3 -->
+    <!-- ========================================================= -->
+    <section class="problem-card">
+        <h2><span class="badge">Problem 3</span>SQL: Customer Ranking Report</h2>
+        <p>
+            Return the top 3 nominees in the <code>sell</code> and <code>buy</code> categories for June 2022. Only merchants with 2 or more deals in June 2022 are eligible.
+        </p>
+
+        <div class="schema-box">
+            <strong>Schema &amp; Output Requirements:</strong>
+            <ul>
+                <li><code>profiles(id SMALLINT PK, first_name VARCHAR(255), last_name VARCHAR(255), email VARCHAR(255))</code></li>
+                <li><code>deals(profile_id SMALLINT FK, type VARCHAR(4), dt VARCHAR(19), amount DECIMAL(5,2))</code></li>
+                <li><strong>Output Columns:</strong> <code>type | name | deals | total</code></li>
+                <li><strong>Format &amp; Order:</strong> <code>name</code> as <code>First Last &lt;email&gt;</code>; top 3 per <code>type</code>; sorted by <code>type DESC, total DESC</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Hints</h3>
+        <div class="hint-box">
+            <ul>
+                <li>Filter the month in <code>WHERE</code> (<code>d.dt LIKE '2022-06%'</code>) before grouping, and filter the minimum deal count in <code>HAVING COUNT(*) &gt;= 2</code>.</li>
+                <li>Window functions execute <em>after</em> <code>GROUP BY</code> and <code>HAVING</code>, so you can rank directly on <code>SUM(d.amount)</code> inside the same query block.</li>
+            </ul>
+        </div>
+
+        <h3>Different Ways to Solve in PostgreSQL</h3>
+
+        <div class="approach-title">Approach 1: Window Function <code>ROW_NUMBER()</code> in a CTE (Standard Top-N Per Group)</div>
+        <pre><code>WITH ranked_deals AS (
+    SELECT 
+        d.type,
+        CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
+        COUNT(*) AS deals,
+        SUM(d.amount)::NUMERIC(15, 2) AS total,
+        ROW_NUMBER() OVER (
+            PARTITION BY d.type 
+            ORDER BY SUM(d.amount) DESC
+        ) AS rn
+    FROM profiles p
+    JOIN deals d ON p.id = d.profile_id
+    WHERE d.dt LIKE '2022-06%'
+    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
+    HAVING COUNT(*) &gt;= 2
+)
+SELECT type, name, deals, total
+FROM ranked_deals
+WHERE rn &lt;= 3
+ORDER BY type DESC, total DESC;</code></pre>
+
+        <div class="approach-title">Approach 2: <code>UNION ALL</code> with Per-Category <code>LIMIT 3</code></div>
+        <pre><code>(
+    SELECT 
+        d.type,
+        p.first_name || ' ' || p.last_name || ' &lt;' || p.email || '&gt;' AS name,
+        COUNT(*) AS deals,
+        SUM(d.amount)::NUMERIC(15, 2) AS total
+    FROM profiles p
+    JOIN deals d ON p.id = d.profile_id
+    WHERE d.dt LIKE '2022-06%' AND d.type = 'sell'
+    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
+    HAVING COUNT(*) &gt;= 2
+    ORDER BY total DESC
+    LIMIT 3
+)
+UNION ALL
+(
+    SELECT 
+        d.type,
+        p.first_name || ' ' || p.last_name || ' &lt;' || p.email || '&gt;' AS name,
+        COUNT(*) AS deals,
+        SUM(d.amount)::NUMERIC(15, 2) AS total
+    FROM profiles p
+    JOIN deals d ON p.id = d.profile_id
+    WHERE d.dt LIKE '2022-06%' AND d.type = 'buy'
+    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
+    HAVING COUNT(*) &gt;= 2
+    ORDER BY total DESC
+    LIMIT 3
+)
+ORDER BY type DESC, total DESC;</code></pre>
+
+        <div class="approach-title">Approach 3: <code>LATERAL</code> Top-3 Per Distinct Type</div>
+        <pre><code>SELECT sub.type, sub.name, sub.deals, sub.total
+FROM (VALUES ('sell'), ('buy')) AS cats(type)
+CROSS JOIN LATERAL (
+    SELECT 
+        d.type,
+        CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
+        COUNT(*) AS deals,
+        SUM(d.amount)::NUMERIC(15, 2) AS total
+    FROM profiles p
+    JOIN deals d ON p.id = d.profile_id
+    WHERE d.dt LIKE '2022-06%' AND d.type = cats.type
+    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
+    HAVING COUNT(*) &gt;= 2
+    ORDER BY total DESC
+    LIMIT 3
+) sub
+ORDER BY sub.type DESC, sub.total DESC;</code></pre>
+
+        <h3>Important Points</h3>
+        <div class="points-box">
+            <ul>
+                <li><strong><code>ROW_NUMBER()</code> vs. <code>RANK()</code>:</strong> The prompt states <em>"limited to the first three entries of each award category"</em>—always use <code>ROW_NUMBER()</code> rather than <code>RANK()</code> so ties don't return more than 3 rows.</li>
+                <li><strong>Group by <code>p.id</code>:</strong> Always include <code>p.id</code> in <code>GROUP BY</code> in case two different users share the exact same first and last name.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 4 -->
+    <!-- ========================================================= -->
+    <section class="problem-card">
+        <h2><span class="badge">Problem 4</span>SQL: E-commerce Sales and Purchases Analysis</h2>
+        <p>
+            Aggregate February 2024 orders from separate <code>buy_orders</code> and <code>sell_orders</code> tables to report total orders and average order price for the top 3 products in each category.
+        </p>
+
+        <div class="schema-box">
+            <strong>Schema &amp; Output Requirements:</strong>
+            <ul>
+                <li><code>buy_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
+                <li><code>sell_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
+                <li><strong>Output Columns:</strong> <code>order_type | product_name | total_orders | average_order_price</code></li>
+                <li><strong>Format &amp; Order:</strong> <code>order_type</code> as <code>'Buy'</code> or <code>'Sell'</code>; top 3 per <code>order_type</code>; sorted by <code>order_type ASC, average_order_price DESC</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Hints</h3>
+        <div class="hint-box">
+            <ul>
+                <li>Use <code>UNION ALL</code> (not <code>UNION</code>) so orders of the same product with the exact same price are not accidentally deduplicated.</li>
+                <li>Order the window function by <code>ROUND(AVG(price), 2) DESC</code> so ranking matches the displayed rounded price.</li>
+            </ul>
+        </div>
+
+        <h3>Different Ways to Solve in PostgreSQL</h3>
+
+        <div class="approach-title">Approach 1: <code>UNION ALL</code> + Window Function CTE (Single Aggregation Pass)</div>
+        <pre><code>WITH combined_orders AS (
+    SELECT 'Buy' AS order_type, product_name, price
+    FROM buy_orders
+    WHERE dt LIKE '2024-02%'
+    UNION ALL
+    SELECT 'Sell' AS order_type, product_name, price
+    FROM sell_orders
+    WHERE dt LIKE '2024-02%'
+),
+ranked_products AS (
+    SELECT 
+        order_type,
+        product_name,
+        COUNT(*) AS total_orders,
+        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price,
+        ROW_NUMBER() OVER (
+            PARTITION BY order_type 
+            ORDER BY ROUND(AVG(price), 2) DESC
+        ) AS rn
+    FROM combined_orders
+    GROUP BY order_type, product_name
+)
+SELECT order_type, product_name, total_orders, average_order_price
+FROM ranked_products
+WHERE rn &lt;= 3
+ORDER BY order_type ASC, average_order_price DESC;</code></pre>
+
+        <div class="approach-title">Approach 2: Independent Subqueries Combined with <code>UNION ALL</code></div>
+        <pre><code>(
+    SELECT 
+        'Buy' AS order_type,
+        product_name,
+        COUNT(*) AS total_orders,
+        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price
+    FROM buy_orders
+    WHERE dt LIKE '2024-02%'
+    GROUP BY product_name
+    ORDER BY average_order_price DESC
+    LIMIT 3
+)
+UNION ALL
+(
+    SELECT 
+        'Sell' AS order_type,
+        product_name,
+        COUNT(*) AS total_orders,
+        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price
+    FROM sell_orders
+    WHERE dt LIKE '2024-02%'
+    GROUP BY product_name
+    ORDER BY average_order_price DESC
+    LIMIT 3
+)
+ORDER BY order_type ASC, average_order_price DESC;</code></pre>
+
+        <h3>Important Points</h3>
+        <div class="points-box">
+            <ul>
+                <li><strong><code>UNION</code> vs. <code>UNION ALL</code>:</strong> Using <code>UNION</code> removes duplicate rows before counting, which silently corrupts <code>COUNT(*)</code> and <code>AVG(price)</code> when identical purchases occur.</li>
+                <li><strong>Case Sensitivity:</strong> Notice the derived labels require title case (<code>'Buy'</code> and <code>'Sell'</code>), unlike Problem 3 which used lowercase (<code>'buy'</code> and <code>'sell'</code>).</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 5 -->
+    <!-- ========================================================= -->
+    <section class="problem-card">
+        <h2><span class="badge">Problem 5</span>SQL: Dialer Application Top Calls</h2>
+        <p>
+            Return the 3 longest <code>incoming</code> and 3 longest <code>outgoing</code> individual calls, formatting contact names as <code>Last First</code> and call durations as <code>HH:MM:SS</code>.
+        </p>
+
+        <div class="schema-box">
+            <strong>Schema &amp; Output Requirements:</strong>
+            <ul>
+                <li><code>contacts(id INT PK, first_name VARCHAR(255), last_name VARCHAR(255), phone VARCHAR(255))</code></li>
+                <li><code>calls(contact_id INT FK, type ENUM('incoming','outgoing'), duration SMALLINT)</code></li>
+                <li><strong>Output Columns:</strong> <code>type | full_name | phone | duration</code> (sorted by <code>type ASC, duration DESC</code>).</li>
+            </ul>
+        </div>
+
+        <h3>Hints</h3>
+        <div class="hint-box">
+            <ul>
+                <li>Do <strong>not</strong> <code>GROUP BY</code> contact—the prompt asks for the 3 longest individual calls, so the same contact can appear multiple times if they have multiple long calls.</li>
+                <li><code>duration</code> is stored as an integer number of seconds; convert it using integer division and modulo (<code>3600</code> and <code>60</code>) or PostgreSQL's <code>MAKE_INTERVAL</code> + <code>TO_CHAR</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Different Ways to Solve in PostgreSQL</h3>
+
+        <div class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code> (Safest for Any Duration <code>00..n</code>)</div>
+        <pre><code>WITH ranked_calls AS (
+    SELECT 
+        ca.type,
+        CONCAT(co.last_name, ' ', co.first_name) AS full_name,
+        co.phone,
+        CONCAT(
+            LPAD((ca.duration / 3600)::TEXT, 2, '0'), ':',
+            LPAD(((ca.duration % 3600) / 60)::TEXT, 2, '0'), ':',
+            LPAD((ca.duration % 60)::TEXT, 2, '0')
+        ) AS duration,
+        ca.duration AS raw_duration,
+        ROW_NUMBER() OVER (
+            PARTITION BY ca.type 
+            ORDER BY ca.duration DESC
+        ) AS rn
+    FROM calls ca
+    JOIN contacts co ON ca.contact_id = co.id
+)
+SELECT type, full_name, phone, duration
+FROM ranked_calls
+WHERE rn &lt;= 3
+ORDER BY type ASC, raw_duration DESC;</code></pre>
+
+        <div class="approach-title">Approach 2: PostgreSQL <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></div>
+        <pre><code>WITH ranked_calls AS (
+    SELECT 
+        ca.type,
+        co.last_name || ' ' || co.first_name AS full_name,
+        co.phone,
+        TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration,
+        ca.duration AS raw_duration,
+        ROW_NUMBER() OVER (
+            PARTITION BY ca.type 
+            ORDER BY ca.duration DESC
+        ) AS rn
+    FROM calls ca
+    JOIN contacts co ON ca.contact_id = co.id
+)
+SELECT type, full_name, phone, duration
+FROM ranked_calls
+WHERE rn &lt;= 3
+ORDER BY type ASC, raw_duration DESC;</code></pre>
+
+        <div class="approach-title">Approach 3: <code>UNION ALL</code> with Per-Type <code>LIMIT 3</code></div>
+        <pre><code>(
+    SELECT 
+        ca.type,
+        CONCAT(co.last_name, ' ', co.first_name) AS full_name,
+        co.phone,
+        TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration
+    FROM calls ca
+    JOIN contacts co ON ca.contact_id = co.id
+    WHERE ca.type = 'incoming'
+    ORDER BY ca.duration DESC
+    LIMIT 3
+)
+UNION ALL
+(
+    SELECT 
+        ca.type,
+        CONCAT(co.last_name, ' ', co.first_name) AS full_name,
+        co.phone,
+        TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration
+    FROM calls ca
+    JOIN contacts co ON ca.contact_id = co.id
+    WHERE ca.type = 'outgoing'
+    ORDER BY ca.duration DESC
+    LIMIT 3
+)
+ORDER BY type ASC, duration DESC;</code></pre>
+
+        <h3>Important Points</h3>
+        <div class="points-box">
+            <ul>
+                <li><strong>Why Approach 1 beats <code>HH24:MI:SS</code> for 24+ hour calls:</strong> The specification defines hours as <code>numeric (00..n)</code>. While <code>SMALLINT</code> caps at 32,767 seconds (~9.1 hours), using <code>LPAD((duration / 3600)::TEXT, 2, '0')</code> never wraps around at 24 hours like <code>HH24</code> does.</li>
+                <li><strong>Name Order Trap:</strong> Unlike Problem 3 (<code>First Last</code>), this problem explicitly requires <code>Last First</code> (e.g., <code>Roberds Sam</code>).</li>
+            </ul>
+        </div>
+    </section>
+</div>
+</body>
+</html>
