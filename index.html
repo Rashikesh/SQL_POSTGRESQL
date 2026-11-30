@@ -3,237 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assessment Study Guide — PostgreSQL, Java Algorithms &amp; Java REST APIs</title>
+    <title>Assessment Study Guide — SQL, Java &amp; REST APIs</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --code-bg: #0b1120;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-2: #34d399;
-            --accent-3: #c084fc;
-            --warn: #fbbf24;
-            --border: #334155;
+            --bg: #0d1117;
+            --surface: #161b22;
+            --code-bg: #090d13;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --border: #30363d;
         }
         * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.55;
             margin: 0;
-            padding: 2rem 1rem 4rem;
+            padding: 1.25rem 0.85rem 3rem;
+            -webkit-text-size-adjust: 100%;
         }
         .container {
-            max-width: 1050px;
+            max-width: 920px;
             margin: 0 auto;
         }
         header {
             border-bottom: 1px solid var(--border);
-            padding-bottom: 1.25rem;
-            margin-bottom: 1.5rem;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.1rem;
         }
         h1 {
-            margin: 0 0 0.4rem;
-            color: var(--accent);
-            font-size: 1.9rem;
+            margin: 0 0 0.25rem;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text);
         }
         .subtitle {
             color: var(--muted);
+            font-size: 0.9rem;
             margin: 0;
         }
-        /* Top Subject Tabs */
+
+        /* Subject Tabs */
         .tabs-bar {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
+        .tabs-bar::-webkit-scrollbar { display: none; }
         .tab-btn {
-            background: var(--card);
+            flex: 1 0 auto;
+            background: var(--surface);
             color: var(--muted);
             border: 1px solid var(--border);
-            padding: 0.65rem 1.35rem;
+            padding: 0.6rem 1rem;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.18s ease;
+            text-align: center;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
         }
         .tab-btn:hover {
-            color: #fff;
-            border-color: var(--accent);
+            color: var(--text);
+            border-color: var(--muted);
         }
         .tab-btn.active {
-            background: rgba(56, 189, 248, 0.15);
+            background: rgba(88, 166, 255, 0.12);
             color: var(--accent);
             border-color: var(--accent);
-            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
         }
-        .tab-btn[data-tab="java-tab"].active {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--accent-2);
-            border-color: var(--accent-2);
-            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.12);
-        }
-        .tab-btn[data-tab="api-tab"].active {
-            background: rgba(192, 132, 252, 0.15);
-            color: var(--accent-3);
-            border-color: var(--accent-3);
-            box-shadow: 0 4px 12px rgba(192, 132, 252, 0.12);
-        }
-        .tab-section {
-            display: none;
-        }
-        .tab-section.active {
-            display: block;
-        }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
 
-        /* Pagination Controls */
+        /* Pagination Bar */
         .pagination-bar {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
-            background: var(--card);
+            gap: 0.5rem;
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            margin-bottom: 1rem;
         }
         .pagination-bar.bottom {
-            margin-top: 1.5rem;
+            margin-top: 1rem;
             margin-bottom: 0;
         }
         .page-numbers {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
+            align-items: center;
+            gap: 0.35rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
+        .page-numbers::-webkit-scrollbar { display: none; }
         .page-btn {
-            background: var(--code-bg);
+            background: var(--bg);
             color: var(--muted);
             border: 1px solid var(--border);
-            padding: 0.4rem 0.85rem;
+            padding: 0.42rem 0.75rem;
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s ease;
+            white-space: nowrap;
+            min-height: 34px;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
         }
         .page-btn:hover:not(:disabled) {
-            color: #fff;
-            border-color: var(--accent);
+            color: var(--text);
+            border-color: var(--muted);
         }
         .page-btn.active {
             background: var(--accent);
-            color: #0f172a;
+            color: #0d1117;
             border-color: var(--accent);
         }
-        #api-tab .page-btn.active {
-            background: var(--accent-3);
-            border-color: var(--accent-3);
-        }
         .page-btn:disabled {
-            opacity: 0.4;
+            opacity: 0.38;
             cursor: not-allowed;
         }
         .page-status {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--muted);
+            white-space: nowrap;
             font-weight: 500;
         }
 
-        /* Problem Card Styling */
+        /* Problem Card */
         .problem-card {
-            background: var(--card);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            border-radius: 10px;
+            padding: 1.25rem;
         }
         .problem-card h2 {
-            margin-top: 0;
-            color: #fff;
+            margin: 0 0 0.65rem;
+            padding-bottom: 0.65rem;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
-            font-size: 1.4rem;
+            font-size: 1.18rem;
+            color: var(--text);
+            line-height: 1.35;
         }
         .badge {
             display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
+            background: rgba(88, 166, 255, 0.14);
             color: var(--accent);
-            padding: 0.15rem 0.6rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
+            padding: 0.12rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.75rem;
             font-weight: 600;
-            margin-right: 0.5rem;
+            margin-right: 0.45rem;
             vertical-align: middle;
         }
-        .badge.java {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--accent-2);
-        }
-        .badge.api {
-            background: rgba(192, 132, 252, 0.15);
-            color: var(--accent-3);
-        }
+        p { margin: 0 0 0.75rem; font-size: 0.94rem; }
         h3 {
-            color: var(--accent-2);
-            font-size: 1.05rem;
-            margin: 1.4rem 0 0.5rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin: 1.15rem 0 0.45rem;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.06em;
         }
-        .schema-box, .hint-box, .points-box {
-            background: rgba(15, 23, 42, 0.65);
-            border-left: 4px solid var(--accent);
-            padding: 0.9rem 1.1rem;
-            border-radius: 0 8px 8px 0;
-            margin: 0.75rem 0;
+        .info-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 0.7rem 0.9rem;
+            border-radius: 6px;
+            margin: 0.65rem 0;
+            font-size: 0.9rem;
         }
-        .hint-box { border-left-color: var(--warn); }
-        .points-box { border-left-color: var(--accent-2); }
+        .info-box.muted-border {
+            border-left-color: var(--muted);
+        }
         ul {
-            margin: 0.4rem 0;
-            padding-left: 1.3rem;
+            margin: 0.25rem 0;
+            padding-left: 1.15rem;
         }
-        li { margin-bottom: 0.35rem; }
+        li { margin-bottom: 0.3rem; }
         .approach-title {
             font-weight: 600;
-            color: #f8fafc;
-            margin: 1rem 0 0.35rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin: 0.85rem 0 0.3rem;
         }
         pre {
             background: var(--code-bg);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
+            border-radius: 7px;
+            padding: 0.85rem;
             overflow-x: auto;
-            margin: 0.35rem 0 1rem;
+            -webkit-overflow-scrolling: touch;
+            margin: 0.25rem 0 0.85rem;
         }
         code {
-            font-family: "Fira Code", Consolas, Monaco, monospace;
-            font-size: 0.88rem;
-            color: #cbd5e1;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            line-height: 1.48;
+            color: #c9d1d9;
         }
-        p code, li code {
-            background: rgba(15, 23, 42, 0.85);
-            padding: 0.12rem 0.38rem;
+        p code, li code, .approach-title code {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.08rem 0.32rem;
             border-radius: 4px;
             color: var(--accent);
+            font-size: 0.82rem;
         }
-        .java-page, .api-page {
-            display: none;
-        }
-        .java-page.active, .api-page.active {
-            display: block;
+        .sql-page, .java-page, .api-page { display: none; }
+        .sql-page.active, .java-page.active, .api-page.active { display: block; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            body { padding: 0.85rem 0.6rem 2.25rem; }
+            h1 { font-size: 1.25rem; }
+            .subtitle { font-size: 0.82rem; }
+            .tab-btn { padding: 0.55rem 0.75rem; font-size: 0.84rem; }
+            .problem-card { padding: 0.95rem; }
+            .problem-card h2 { font-size: 1.05rem; }
+            .pagination-bar { padding: 0.5rem 0.6rem; }
+            .page-btn { padding: 0.45rem 0.7rem; font-size: 0.8rem; min-height: 36px; }
+            pre { padding: 0.7rem; }
+            code { font-size: 0.78rem; }
         }
     </style>
 </head>
@@ -241,154 +240,89 @@
 <div class="container">
     <header>
         <h1>Technical Assessment Study Guide</h1>
-        <p class="subtitle">Complete breakdown of PostgreSQL, Java Algorithms, and Java REST API problems with schemas, hints, multiple approaches, and edge-case notes.</p>
+        <p class="subtitle">PostgreSQL, Java Algorithms, and Java REST APIs — concise solutions &amp; key notes.</p>
     </header>
 
-    <!-- Main Section Tabs -->
+    <!-- Main Subject Tabs -->
     <nav class="tabs-bar" aria-label="Subject Sections">
-        <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5 Problems)</button>
-        <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5 Problems)</button>
-        <button class="tab-btn" data-tab="api-tab" onclick="switchTab('api-tab')">Java REST APIs (4 Problems)</button>
+        <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5)</button>
+        <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5)</button>
+        <button class="tab-btn" data-tab="api-tab" onclick="switchTab('api-tab')">Java REST APIs (4)</button>
     </nav>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: POSTGRESQL SECTION                                 -->
+    <!-- TAB 1: POSTGRESQL SECTION (COMPACT & PAGINATED)           -->
     <!-- ========================================================= -->
     <div id="sql-tab" class="tab-section active">
-        <!-- QUESTION 1 -->
-        <section class="problem-card">
-            <h2><span class="badge">Problem 1</span>SQL: Accounting Software Debit and Credit Report</h2>
-            <p>
-                Return a list of the totals of positive (<code>credit</code>) and negative (<code>debit</code>) transactions for each account. Negative transaction amounts are stored as unsigned numbers enclosed in parentheses, e.g. <code>(8898.66)</code>.
-            </p>
-
-            <div class="schema-box">
-                <strong>Schema &amp; Output Requirements:</strong>
-                <ul>
-                    <li><code>accounts(id INT PK, iban VARCHAR(255))</code></li>
-                    <li><code>transactions(account_id INT FK, amount VARCHAR(255))</code></li>
-                    <li><strong>Output Columns:</strong> <code>iban | debit | credit</code> (formatted to 2 decimal places without thousands commas, sorted by <code>iban ASC</code>).</li>
-                </ul>
+        <div class="pagination-bar">
+            <div class="page-numbers">
+                <button class="page-btn" id="sql-prev-top" onclick="changePage('sql', currentSqlPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
+                <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
+                <button class="page-btn" id="sql-next-top" onclick="changePage('sql', currentSqlPage + 1)">Next &rarr;</button>
             </div>
+            <span class="page-status" id="sql-status-top">1 / 5</span>
+        </div>
 
-            <h3>Hints</h3>
-            <div class="hint-box">
-                <ul>
-                    <li>Use <code>LEFT JOIN</code> from <code>accounts</code> so accounts with zero transactions still appear with <code>0.00</code>.</li>
-                    <li>Identify debits using pattern matching (<code>LIKE '(%)'</code> or regex <code>~ '^\(.*\)$'</code>) before stripping parentheses.</li>
-                    <li>Wrap conditional sums in <code>COALESCE(..., 0.00)</code> so one-sided accounts don't return <code>NULL</code>.</li>
-                </ul>
-            </div>
+        <!-- SQL 1 -->
+        <div class="sql-page active" id="sql-page-1">
+            <section class="problem-card">
+                <h2><span class="badge">SQL 1</span>Debit &amp; Credit Report</h2>
+                <p>Sum positive (<code>credit</code>) and parenthesized negative (<code>debit</code>, e.g. <code>(8898.66)</code>) transactions per account.</p>
+                <div class="info-box">
+                    <strong>Tables:</strong> <code>accounts(id, iban)</code>, <code>transactions(account_id, amount)</code><br>
+                    <strong>Output:</strong> <code>iban | debit | credit</code> (2 decimals, no commas, <code>ORDER BY iban ASC</code>)
+                </div>
 
-            <h3>Different Ways to Solve in PostgreSQL</h3>
-
-            <div class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code> (Most Idiomatic PostgreSQL)</div>
-            <pre><code>SELECT 
+                <div class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code></div>
+                <pre><code>SELECT 
     a.iban,
-    COALESCE(
-        SUM(TRIM(BOTH '()' FROM t.amount)::NUMERIC(15, 2)) 
-        FILTER (WHERE t.amount LIKE '(%)'), 
-        0.00
-    )::NUMERIC(15, 2) AS debit,
-    COALESCE(
-        SUM(t.amount::NUMERIC(15, 2)) 
-        FILTER (WHERE t.amount NOT LIKE '(%)'), 
-        0.00
-    )::NUMERIC(15, 2) AS credit
+    COALESCE(SUM(TRIM(BOTH '()' FROM t.amount)::NUMERIC(15,2)) FILTER (WHERE t.amount LIKE '(%)'), 0.00)::NUMERIC(15,2) AS debit,
+    COALESCE(SUM(t.amount::NUMERIC(15,2)) FILTER (WHERE t.amount NOT LIKE '(%)'), 0.00)::NUMERIC(15,2) AS credit
 FROM accounts a
 LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-            <div class="approach-title">Approach 2: Standard ANSI SQL <code>CASE WHEN</code> + <code>REPLACE()</code> (Portable Across Databases)</div>
-            <pre><code>SELECT 
+                <div class="approach-title">Approach 2: Standard <code>CASE WHEN</code> + <code>REPLACE()</code></div>
+                <pre><code>SELECT 
     a.iban,
-    CAST(COALESCE(SUM(
-        CASE WHEN t.amount LIKE '(%)' 
-             THEN CAST(REPLACE(REPLACE(t.amount, '(', ''), ')', '') AS NUMERIC(15, 2))
-             ELSE 0 
-        END
-    ), 0) AS NUMERIC(15, 2)) AS debit,
-    CAST(COALESCE(SUM(
-        CASE WHEN t.amount NOT LIKE '(%)' 
-             THEN CAST(t.amount AS NUMERIC(15, 2))
-             ELSE 0 
-        END
-    ), 0) AS NUMERIC(15, 2)) AS credit
+    COALESCE(SUM(CASE WHEN t.amount LIKE '(%)' THEN REPLACE(REPLACE(t.amount,'(',''),')','')::NUMERIC(15,2) ELSE 0 END), 0.00)::NUMERIC(15,2) AS debit,
+    COALESCE(SUM(CASE WHEN t.amount NOT LIKE '(%)' THEN t.amount::NUMERIC(15,2) ELSE 0 END), 0.00)::NUMERIC(15,2) AS credit
 FROM accounts a
 LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-            <div class="approach-title">Approach 3: Regex Extraction (<code>REGEXP_REPLACE</code>)</div>
-            <pre><code>SELECT 
-    a.iban,
-    COALESCE(
-        SUM(REGEXP_REPLACE(t.amount, '[()]', '', 'g')::NUMERIC(15, 2)) 
-        FILTER (WHERE t.amount ~ '^\(.*\)$'), 
-        0.00
-    )::NUMERIC(15, 2) AS debit,
-    COALESCE(
-        SUM(t.amount::NUMERIC(15, 2)) 
-        FILTER (WHERE t.amount !~ '^\(.*\)$'), 
-        0.00
-    )::NUMERIC(15, 2) AS credit
-FROM accounts a
-LEFT JOIN transactions t ON a.id = t.account_id
-GROUP BY a.id, a.iban
-ORDER BY a.iban ASC;</code></pre>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Use <code>LEFT JOIN</code> + <code>COALESCE(..., 0.00)</code> for accounts with zero transactions, and cast to <code>NUMERIC(15,2)</code> instead of <code>TO_CHAR</code> to avoid thousands commas.
+                </div>
+            </section>
+        </div>
 
-            <h3>Important Points</h3>
-            <div class="points-box">
-                <ul>
-                    <li><strong>Avoid <code>TO_CHAR(..., '999,999.00')</code> with commas:</strong> Expected output expects plain decimals like <code>13912.05</code> without thousands separators. Casting to <code>NUMERIC(15, 2)</code> preserves trailing zeros cleanly.</li>
-                    <li><strong><code>COALESCE</code> is mandatory:</strong> An aggregate with a <code>FILTER</code> clause or <code>LEFT JOIN</code> returns <code>NULL</code> when no rows match.</li>
-                </ul>
-            </div>
-        </section>
+        <!-- SQL 2 -->
+        <div class="sql-page" id="sql-page-2">
+            <section class="problem-card">
+                <h2><span class="badge">SQL 2</span>Warehouse Stock &amp; Returns</h2>
+                <p>Report total stock and July 2023 return count for every product.</p>
+                <div class="info-box">
+                    <strong>Tables:</strong> <code>products(id, title)</code>, <code>stocks(product_id, quantity)</code>, <code>returns(product_id, dt)</code><br>
+                    <strong>Output:</strong> <code>id | title | total_stock | total_returns</code> (<code>ORDER BY id ASC</code>)
+                </div>
 
-        <!-- QUESTION 2 -->
-        <section class="problem-card">
-            <h2><span class="badge">Problem 2</span>Warehouse Stock &amp; Returns Report</h2>
-            <p>
-                Display the current stock count and July 2023 return count for each product, sorted by product <code>id</code> ascending.
-            </p>
-
-            <div class="schema-box">
-                <strong>Schema &amp; Output Requirements:</strong>
-                <ul>
-                    <li><code>products(id INT PK, title VARCHAR(255))</code></li>
-                    <li><code>stocks(product_id INT FK, quantity INT)</code></li>
-                    <li><code>returns(product_id INT FK, dt VARCHAR(19))</code></li>
-                    <li><strong>Output Columns:</strong> <code>id | title | total_stock | total_returns</code> (only returns in July 2023; sorted by <code>id ASC</code>).</li>
-                </ul>
-            </div>
-
-            <h3>Hints</h3>
-            <div class="hint-box">
-                <ul>
-                    <li><strong>Never join two 1-to-many tables directly before aggregating:</strong> Joining <code>products</code> to both <code>stocks</code> and <code>returns</code> creates a Cartesian product that multiplies stock quantities and return counts.</li>
-                    <li>Pre-aggregate <code>stocks</code> and July <code>returns</code> separately before joining back to <code>products</code>.</li>
-                </ul>
-            </div>
-
-            <h3>Different Ways to Solve in PostgreSQL</h3>
-
-            <div class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code> (Cleanest &amp; Most Readable)</div>
-            <pre><code>WITH stock_totals AS (
+                <div class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code></div>
+                <pre><code>WITH stock_totals AS (
     SELECT product_id, SUM(quantity) AS total_stock
-    FROM stocks
-    GROUP BY product_id
+    FROM stocks GROUP BY product_id
 ),
 july_returns AS (
     SELECT product_id, COUNT(*) AS total_returns
-    FROM returns
-    WHERE dt LIKE '2023-07%'
-    GROUP BY product_id
+    FROM returns WHERE dt LIKE '2023-07%' GROUP BY product_id
 )
-SELECT 
-    p.id,
-    p.title,
+SELECT p.id, p.title,
     COALESCE(s.total_stock, 0) AS total_stock,
     COALESCE(r.total_returns, 0) AS total_returns
 FROM products p
@@ -396,82 +330,36 @@ LEFT JOIN stock_totals s ON p.id = s.product_id
 LEFT JOIN july_returns r ON p.id = r.product_id
 ORDER BY p.id ASC;</code></pre>
 
-            <div class="approach-title">Approach 2: <code>LATERAL</code> Joins (Evaluates Per Product Row)</div>
-            <pre><code>SELECT 
-    p.id,
-    p.title,
-    COALESCE(s.total_stock, 0) AS total_stock,
-    COALESCE(r.total_returns, 0) AS total_returns
+                <div class="approach-title">Approach 2: <code>LATERAL</code> Joins</div>
+                <pre><code>SELECT p.id, p.title, COALESCE(s.total_stock, 0) AS total_stock, COALESCE(r.total_returns, 0) AS total_returns
 FROM products p
-LEFT JOIN LATERAL (
-    SELECT SUM(quantity) AS total_stock
-    FROM stocks
-    WHERE product_id = p.id
-) s ON TRUE
-LEFT JOIN LATERAL (
-    SELECT COUNT(*) AS total_returns
-    FROM returns
-    WHERE product_id = p.id
-      AND dt LIKE '2023-07%'
-) r ON TRUE
+LEFT JOIN LATERAL (SELECT SUM(quantity) AS total_stock FROM stocks WHERE product_id = p.id) s ON TRUE
+LEFT JOIN LATERAL (SELECT COUNT(*) AS total_returns FROM returns WHERE product_id = p.id AND dt LIKE '2023-07%') r ON TRUE
 ORDER BY p.id ASC;</code></pre>
 
-            <div class="approach-title">Approach 3: Scalar Correlated Subqueries in <code>SELECT</code></div>
-            <pre><code>SELECT 
-    p.id,
-    p.title,
-    COALESCE((SELECT SUM(quantity) FROM stocks s WHERE s.product_id = p.id), 0) AS total_stock,
-    COALESCE((SELECT COUNT(*) FROM returns r WHERE r.product_id = p.id AND r.dt LIKE '2023-07%'), 0) AS total_returns
-FROM products p
-ORDER BY p.id ASC;</code></pre>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Never join <code>stocks</code> and <code>returns</code> directly before aggregating—that creates a Cartesian product that inflates sums and counts.
+                </div>
+            </section>
+        </div>
 
-            <h3>Important Points</h3>
-            <div class="points-box">
-                <ul>
-                    <li><strong>String vs. Timestamp Date Filtering:</strong> Since <code>dt</code> is <code>VARCHAR(19)</code> in <code>YYYY-MM-DD HH:MM:SS</code> format, <code>dt LIKE '2023-07%'</code> avoids casting overhead and handles string timestamps directly.</li>
-                    <li><strong>Watch Out for Table vs. CTE Names:</strong> Ensure your <code>LEFT JOIN</code> references your aggregated CTE aliases (<code>stock_totals</code>, <code>july_returns</code>) rather than the raw tables.</li>
-                </ul>
-            </div>
-        </section>
+        <!-- SQL 3 -->
+        <div class="sql-page" id="sql-page-3">
+            <section class="problem-card">
+                <h2><span class="badge">SQL 3</span>Customer Ranking Report</h2>
+                <p>Top 3 merchants in <code>sell</code> and <code>buy</code> for June 2022 with at least 2 deals.</p>
+                <div class="info-box">
+                    <strong>Tables:</strong> <code>profiles(id, first_name, last_name, email)</code>, <code>deals(profile_id, type, dt, amount)</code><br>
+                    <strong>Output:</strong> <code>type | name | deals | total</code> (<code>First Last &lt;email&gt;</code>, <code>ORDER BY type DESC, total DESC</code>)
+                </div>
 
-        <!-- QUESTION 3 -->
-        <section class="problem-card">
-            <h2><span class="badge">Problem 3</span>SQL: Customer Ranking Report</h2>
-            <p>
-                Return the top 3 nominees in the <code>sell</code> and <code>buy</code> categories for June 2022. Only merchants with 2 or more deals in June 2022 are eligible.
-            </p>
-
-            <div class="schema-box">
-                <strong>Schema &amp; Output Requirements:</strong>
-                <ul>
-                    <li><code>profiles(id SMALLINT PK, first_name VARCHAR(255), last_name VARCHAR(255), email VARCHAR(255))</code></li>
-                    <li><code>deals(profile_id SMALLINT FK, type VARCHAR(4), dt VARCHAR(19), amount DECIMAL(5,2))</code></li>
-                    <li><strong>Output Columns:</strong> <code>type | name | deals | total</code></li>
-                    <li><strong>Format &amp; Order:</strong> <code>name</code> as <code>First Last &lt;email&gt;</code>; top 3 per <code>type</code>; sorted by <code>type DESC, total DESC</code>.</li>
-                </ul>
-            </div>
-
-            <h3>Hints</h3>
-            <div class="hint-box">
-                <ul>
-                    <li>Filter the month in <code>WHERE</code> (<code>d.dt LIKE '2022-06%'</code>) before grouping, and filter the minimum deal count in <code>HAVING COUNT(*) &gt;= 2</code>.</li>
-                    <li>Window functions execute <em>after</em> <code>GROUP BY</code> and <code>HAVING</code>, so you can rank directly on <code>SUM(d.amount)</code> inside the same query block.</li>
-                </ul>
-            </div>
-
-            <h3>Different Ways to Solve in PostgreSQL</h3>
-
-            <div class="approach-title">Approach 1: Window Function <code>ROW_NUMBER()</code> in a CTE (Standard Top-N Per Group)</div>
-            <pre><code>WITH ranked_deals AS (
-    SELECT 
-        d.type,
+                <div class="approach-title">Approach 1: <code>ROW_NUMBER()</code> Window Function</div>
+                <pre><code>WITH ranked AS (
+    SELECT d.type,
         CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
         COUNT(*) AS deals,
-        SUM(d.amount)::NUMERIC(15, 2) AS total,
-        ROW_NUMBER() OVER (
-            PARTITION BY d.type 
-            ORDER BY SUM(d.amount) DESC
-        ) AS rn
+        SUM(d.amount)::NUMERIC(15,2) AS total,
+        ROW_NUMBER() OVER (PARTITION BY d.type ORDER BY SUM(d.amount) DESC) AS rn
     FROM profiles p
     JOIN deals d ON p.id = d.profile_id
     WHERE d.dt LIKE '2022-06%'
@@ -479,192 +367,82 @@ ORDER BY p.id ASC;</code></pre>
     HAVING COUNT(*) &gt;= 2
 )
 SELECT type, name, deals, total
-FROM ranked_deals
-WHERE rn &lt;= 3
+FROM ranked WHERE rn &lt;= 3
 ORDER BY type DESC, total DESC;</code></pre>
 
-            <div class="approach-title">Approach 2: <code>UNION ALL</code> with Per-Category <code>LIMIT 3</code></div>
-            <pre><code>(
-    SELECT 
-        d.type,
-        p.first_name || ' ' || p.last_name || ' &lt;' || p.email || '&gt;' AS name,
-        COUNT(*) AS deals,
-        SUM(d.amount)::NUMERIC(15, 2) AS total
-    FROM profiles p
-    JOIN deals d ON p.id = d.profile_id
-    WHERE d.dt LIKE '2022-06%' AND d.type = 'sell'
-    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
-    HAVING COUNT(*) &gt;= 2
-    ORDER BY total DESC
-    LIMIT 3
-)
+                <div class="approach-title">Approach 2: <code>UNION ALL</code> + <code>LIMIT 3</code></div>
+                <pre><code>(SELECT d.type, CONCAT(p.first_name,' ',p.last_name,' &lt;',p.email,'&gt;') AS name, COUNT(*) AS deals, SUM(d.amount)::NUMERIC(15,2) AS total
+ FROM profiles p JOIN deals d ON p.id = d.profile_id
+ WHERE d.dt LIKE '2022-06%' AND d.type = 'sell'
+ GROUP BY d.type, p.id, p.first_name, p.last_name, p.email HAVING COUNT(*) &gt;= 2
+ ORDER BY total DESC LIMIT 3)
 UNION ALL
-(
-    SELECT 
-        d.type,
-        p.first_name || ' ' || p.last_name || ' &lt;' || p.email || '&gt;' AS name,
-        COUNT(*) AS deals,
-        SUM(d.amount)::NUMERIC(15, 2) AS total
-    FROM profiles p
-    JOIN deals d ON p.id = d.profile_id
-    WHERE d.dt LIKE '2022-06%' AND d.type = 'buy'
-    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
-    HAVING COUNT(*) &gt;= 2
-    ORDER BY total DESC
-    LIMIT 3
-)
+(SELECT d.type, CONCAT(p.first_name,' ',p.last_name,' &lt;',p.email,'&gt;') AS name, COUNT(*) AS deals, SUM(d.amount)::NUMERIC(15,2) AS total
+ FROM profiles p JOIN deals d ON p.id = d.profile_id
+ WHERE d.dt LIKE '2022-06%' AND d.type = 'buy'
+ GROUP BY d.type, p.id, p.first_name, p.last_name, p.email HAVING COUNT(*) &gt;= 2
+ ORDER BY total DESC LIMIT 3)
 ORDER BY type DESC, total DESC;</code></pre>
 
-            <div class="approach-title">Approach 3: <code>LATERAL</code> Top-3 Per Distinct Type</div>
-            <pre><code>SELECT sub.type, sub.name, sub.deals, sub.total
-FROM (VALUES ('sell'), ('buy')) AS cats(type)
-CROSS JOIN LATERAL (
-    SELECT 
-        d.type,
-        CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
-        COUNT(*) AS deals,
-        SUM(d.amount)::NUMERIC(15, 2) AS total
-    FROM profiles p
-    JOIN deals d ON p.id = d.profile_id
-    WHERE d.dt LIKE '2022-06%' AND d.type = cats.type
-    GROUP BY d.type, p.id, p.first_name, p.last_name, p.email
-    HAVING COUNT(*) &gt;= 2
-    ORDER BY total DESC
-    LIMIT 3
-) sub
-ORDER BY sub.type DESC, sub.total DESC;</code></pre>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Use <code>ROW_NUMBER()</code> (not <code>RANK()</code>) to strictly cap each category at 3 rows, and include <code>p.id</code> in <code>GROUP BY</code> in case two profiles share a name.
+                </div>
+            </section>
+        </div>
 
-            <h3>Important Points</h3>
-            <div class="points-box">
-                <ul>
-                    <li><strong><code>ROW_NUMBER()</code> vs. <code>RANK()</code>:</strong> The prompt states <em>"limited to the first three entries of each award category"</em>—always use <code>ROW_NUMBER()</code> rather than <code>RANK()</code> so ties don't return more than 3 rows.</li>
-                    <li><strong>Group by <code>p.id</code>:</strong> Always include <code>p.id</code> in <code>GROUP BY</code> in case two different users share the exact same first and last name.</li>
-                </ul>
-            </div>
-        </section>
+        <!-- SQL 4 -->
+        <div class="sql-page" id="sql-page-4">
+            <section class="problem-card">
+                <h2><span class="badge">SQL 4</span>E-commerce Sales &amp; Purchases</h2>
+                <p>Top 3 products by rounded average order price in February 2024 for both <code>Buy</code> and <code>Sell</code> orders.</p>
+                <div class="info-box">
+                    <strong>Tables:</strong> <code>buy_orders(product_name, dt, price)</code>, <code>sell_orders(product_name, dt, price)</code><br>
+                    <strong>Output:</strong> <code>order_type | product_name | total_orders | average_order_price</code> (<code>ORDER BY order_type ASC, average_order_price DESC</code>)
+                </div>
 
-        <!-- QUESTION 4 -->
-        <section class="problem-card">
-            <h2><span class="badge">Problem 4</span>SQL: E-commerce Sales and Purchases Analysis</h2>
-            <p>
-                Aggregate February 2024 orders from separate <code>buy_orders</code> and <code>sell_orders</code> tables to report total orders and average order price for the top 3 products in each category.
-            </p>
-
-            <div class="schema-box">
-                <strong>Schema &amp; Output Requirements:</strong>
-                <ul>
-                    <li><code>buy_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
-                    <li><code>sell_orders(product_name VARCHAR(255), dt VARCHAR(19), price DECIMAL(6,2))</code></li>
-                    <li><strong>Output Columns:</strong> <code>order_type | product_name | total_orders | average_order_price</code></li>
-                    <li><strong>Format &amp; Order:</strong> <code>order_type</code> as <code>'Buy'</code> or <code>'Sell'</code>; top 3 per <code>order_type</code>; sorted by <code>order_type ASC, average_order_price DESC</code>.</li>
-                </ul>
-            </div>
-
-            <h3>Hints</h3>
-            <div class="hint-box">
-                <ul>
-                    <li>Use <code>UNION ALL</code> (not <code>UNION</code>) so orders of the same product with the exact same price are not accidentally deduplicated.</li>
-                    <li>Order the window function by <code>ROUND(AVG(price), 2) DESC</code> so ranking matches the displayed rounded price.</li>
-                </ul>
-            </div>
-
-            <h3>Different Ways to Solve in PostgreSQL</h3>
-
-            <div class="approach-title">Approach 1: <code>UNION ALL</code> + Window Function CTE (Single Aggregation Pass)</div>
-            <pre><code>WITH combined_orders AS (
-    SELECT 'Buy' AS order_type, product_name, price
-    FROM buy_orders
-    WHERE dt LIKE '2024-02%'
+                <div class="approach-title">Approach 1: <code>UNION ALL</code> + <code>ROW_NUMBER()</code></div>
+                <pre><code>WITH all_orders AS (
+    SELECT 'Buy' AS order_type, product_name, price FROM buy_orders WHERE dt LIKE '2024-02%'
     UNION ALL
-    SELECT 'Sell' AS order_type, product_name, price
-    FROM sell_orders
-    WHERE dt LIKE '2024-02%'
+    SELECT 'Sell' AS order_type, product_name, price FROM sell_orders WHERE dt LIKE '2024-02%'
 ),
-ranked_products AS (
-    SELECT 
-        order_type,
-        product_name,
-        COUNT(*) AS total_orders,
-        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price,
-        ROW_NUMBER() OVER (
-            PARTITION BY order_type 
-            ORDER BY ROUND(AVG(price), 2) DESC
-        ) AS rn
-    FROM combined_orders
-    GROUP BY order_type, product_name
+ranked AS (
+    SELECT order_type, product_name, COUNT(*) AS total_orders,
+        ROUND(AVG(price), 2)::NUMERIC(15,2) AS average_order_price,
+        ROW_NUMBER() OVER (PARTITION BY order_type ORDER BY ROUND(AVG(price), 2) DESC) AS rn
+    FROM all_orders GROUP BY order_type, product_name
 )
 SELECT order_type, product_name, total_orders, average_order_price
-FROM ranked_products
-WHERE rn &lt;= 3
+FROM ranked WHERE rn &lt;= 3
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-            <div class="approach-title">Approach 2: Independent Subqueries Combined with <code>UNION ALL</code></div>
-            <pre><code>(
-    SELECT 
-        'Buy' AS order_type,
-        product_name,
-        COUNT(*) AS total_orders,
-        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price
-    FROM buy_orders
-    WHERE dt LIKE '2024-02%'
-    GROUP BY product_name
-    ORDER BY average_order_price DESC
-    LIMIT 3
-)
+                <div class="approach-title">Approach 2: Separate <code>LIMIT 3</code> Queries</div>
+                <pre><code>(SELECT 'Buy' AS order_type, product_name, COUNT(*) AS total_orders, ROUND(AVG(price),2)::NUMERIC(15,2) AS average_order_price
+ FROM buy_orders WHERE dt LIKE '2024-02%' GROUP BY product_name ORDER BY average_order_price DESC LIMIT 3)
 UNION ALL
-(
-    SELECT 
-        'Sell' AS order_type,
-        product_name,
-        COUNT(*) AS total_orders,
-        ROUND(AVG(price), 2)::NUMERIC(15, 2) AS average_order_price
-    FROM sell_orders
-    WHERE dt LIKE '2024-02%'
-    GROUP BY product_name
-    ORDER BY average_order_price DESC
-    LIMIT 3
-)
+(SELECT 'Sell' AS order_type, product_name, COUNT(*) AS total_orders, ROUND(AVG(price),2)::NUMERIC(15,2) AS average_order_price
+ FROM sell_orders WHERE dt LIKE '2024-02%' GROUP BY product_name ORDER BY average_order_price DESC LIMIT 3)
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-            <h3>Important Points</h3>
-            <div class="points-box">
-                <ul>
-                    <li><strong><code>UNION</code> vs. <code>UNION ALL</code>:</strong> Using <code>UNION</code> removes duplicate rows before counting, which silently corrupts <code>COUNT(*)</code> and <code>AVG(price)</code> when identical purchases occur.</li>
-                    <li><strong>Case Sensitivity:</strong> Notice the derived labels require title case (<code>'Buy'</code> and <code>'Sell'</code>), unlike Problem 3 which used lowercase (<code>'buy'</code> and <code>'sell'</code>).</li>
-                </ul>
-            </div>
-        </section>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Always use <code>UNION ALL</code> instead of <code>UNION</code> so identical orders (same product and price) aren't deduplicated before counting.
+                </div>
+            </section>
+        </div>
 
-        <!-- QUESTION 5 -->
-        <section class="problem-card">
-            <h2><span class="badge">Problem 5</span>SQL: Dialer Application Top Calls</h2>
-            <p>
-                Return the 3 longest <code>incoming</code> and 3 longest <code>outgoing</code> individual calls, formatting contact names as <code>Last First</code> and call durations as <code>HH:MM:SS</code>.
-            </p>
+        <!-- SQL 5 -->
+        <div class="sql-page" id="sql-page-5">
+            <section class="problem-card">
+                <h2><span class="badge">SQL 5</span>Dialer Application Top Calls</h2>
+                <p>Return the 3 longest individual <code>incoming</code> and <code>outgoing</code> calls with name as <code>Last First</code> and duration as <code>HH:MM:SS</code>.</p>
+                <div class="info-box">
+                    <strong>Tables:</strong> <code>contacts(id, first_name, last_name, phone)</code>, <code>calls(contact_id, type, duration)</code><br>
+                    <strong>Output:</strong> <code>type | full_name | phone | duration</code> (<code>ORDER BY type ASC, duration DESC</code>)
+                </div>
 
-            <div class="schema-box">
-                <strong>Schema &amp; Output Requirements:</strong>
-                <ul>
-                    <li><code>contacts(id INT PK, first_name VARCHAR(255), last_name VARCHAR(255), phone VARCHAR(255))</code></li>
-                    <li><code>calls(contact_id INT FK, type ENUM('incoming','outgoing'), duration SMALLINT)</code></li>
-                    <li><strong>Output Columns:</strong> <code>type | full_name | phone | duration</code> (sorted by <code>type ASC, duration DESC</code>).</li>
-                </ul>
-            </div>
-
-            <h3>Hints</h3>
-            <div class="hint-box">
-                <ul>
-                    <li>Do <strong>not</strong> <code>GROUP BY</code> contact—the prompt asks for the 3 longest individual calls, so the same contact can appear multiple times if they have multiple long calls.</li>
-                    <li><code>duration</code> is stored as an integer number of seconds; convert it using integer division and modulo (<code>3600</code> and <code>60</code>) or PostgreSQL's <code>MAKE_INTERVAL</code> + <code>TO_CHAR</code>.</li>
-                </ul>
-            </div>
-
-            <h3>Different Ways to Solve in PostgreSQL</h3>
-
-            <div class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code> (Safest for Any Duration <code>00..n</code>)</div>
-            <pre><code>WITH ranked_calls AS (
-    SELECT 
-        ca.type,
+                <div class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code></div>
+                <pre><code>WITH ranked AS (
+    SELECT ca.type,
         CONCAT(co.last_name, ' ', co.first_name) AS full_name,
         co.phone,
         CONCAT(
@@ -672,123 +450,74 @@ ORDER BY order_type ASC, average_order_price DESC;</code></pre>
             LPAD(((ca.duration % 3600) / 60)::TEXT, 2, '0'), ':',
             LPAD((ca.duration % 60)::TEXT, 2, '0')
         ) AS duration,
-        ca.duration AS raw_duration,
-        ROW_NUMBER() OVER (
-            PARTITION BY ca.type 
-            ORDER BY ca.duration DESC
-        ) AS rn
-    FROM calls ca
-    JOIN contacts co ON ca.contact_id = co.id
+        ca.duration AS raw_sec,
+        ROW_NUMBER() OVER (PARTITION BY ca.type ORDER BY ca.duration DESC) AS rn
+    FROM calls ca JOIN contacts co ON ca.contact_id = co.id
 )
 SELECT type, full_name, phone, duration
-FROM ranked_calls
-WHERE rn &lt;= 3
-ORDER BY type ASC, raw_duration DESC;</code></pre>
+FROM ranked WHERE rn &lt;= 3
+ORDER BY type ASC, raw_sec DESC;</code></pre>
 
-            <div class="approach-title">Approach 2: PostgreSQL <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></div>
-            <pre><code>WITH ranked_calls AS (
-    SELECT 
-        ca.type,
-        co.last_name || ' ' || co.first_name AS full_name,
-        co.phone,
+                <div class="approach-title">Approach 2: <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></div>
+                <pre><code>WITH ranked AS (
+    SELECT ca.type, CONCAT(co.last_name, ' ', co.first_name) AS full_name, co.phone,
         TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration,
-        ca.duration AS raw_duration,
-        ROW_NUMBER() OVER (
-            PARTITION BY ca.type 
-            ORDER BY ca.duration DESC
-        ) AS rn
-    FROM calls ca
-    JOIN contacts co ON ca.contact_id = co.id
+        ca.duration AS raw_sec,
+        ROW_NUMBER() OVER (PARTITION BY ca.type ORDER BY ca.duration DESC) AS rn
+    FROM calls ca JOIN contacts co ON ca.contact_id = co.id
 )
 SELECT type, full_name, phone, duration
-FROM ranked_calls
-WHERE rn &lt;= 3
-ORDER BY type ASC, raw_duration DESC;</code></pre>
+FROM ranked WHERE rn &lt;= 3
+ORDER BY type ASC, raw_sec DESC;</code></pre>
 
-            <div class="approach-title">Approach 3: <code>UNION ALL</code> with Per-Type <code>LIMIT 3</code></div>
-            <pre><code>(
-    SELECT 
-        ca.type,
-        CONCAT(co.last_name, ' ', co.first_name) AS full_name,
-        co.phone,
-        TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration
-    FROM calls ca
-    JOIN contacts co ON ca.contact_id = co.id
-    WHERE ca.type = 'incoming'
-    ORDER BY ca.duration DESC
-    LIMIT 3
-)
-UNION ALL
-(
-    SELECT 
-        ca.type,
-        CONCAT(co.last_name, ' ', co.first_name) AS full_name,
-        co.phone,
-        TO_CHAR(MAKE_INTERVAL(secs =&gt; ca.duration), 'HH24:MI:SS') AS duration
-    FROM calls ca
-    JOIN contacts co ON ca.contact_id = co.id
-    WHERE ca.type = 'outgoing'
-    ORDER BY ca.duration DESC
-    LIMIT 3
-)
-ORDER BY type ASC, duration DESC;</code></pre>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Do not <code>GROUP BY</code> contact (one person can have multiple top calls), and note the name format is <code>Last First</code>.
+                </div>
+            </section>
+        </div>
 
-            <h3>Important Points</h3>
-            <div class="points-box">
-                <ul>
-                    <li><strong>Why Approach 1 beats <code>HH24:MI:SS</code> for 24+ hour calls:</strong> The specification defines hours as <code>numeric (00..n)</code>. While <code>SMALLINT</code> caps at 32,767 seconds (~9.1 hours), using <code>LPAD((duration / 3600)::TEXT, 2, '0')</code> never wraps around at 24 hours like <code>HH24</code> does.</li>
-                    <li><strong>Name Order Trap:</strong> Unlike Problem 3 (<code>First Last</code>), this problem explicitly requires <code>Last First</code> (e.g., <code>Roberds Sam</code>).</li>
-                </ul>
+        <div class="pagination-bar bottom">
+            <div class="page-numbers">
+                <button class="page-btn" id="sql-prev-bottom" onclick="changePage('sql', currentSqlPage - 1)">&larr; Prev</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
+                <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
+                <button class="page-btn" id="sql-next-bottom" onclick="changePage('sql', currentSqlPage + 1)">Next &rarr;</button>
             </div>
-        </section>
+            <span class="page-status" id="sql-status-bottom">1 / 5</span>
+        </div>
     </div>
 
     <!-- ========================================================= -->
     <!-- TAB 2: JAVA ALGORITHMS SECTION (PAGINATED)                -->
     <!-- ========================================================= -->
     <div id="java-tab" class="tab-section">
-        <!-- Top Pagination Bar -->
-        <div class="pagination-bar" id="java-pagination-top">
+        <div class="pagination-bar">
             <div class="page-numbers">
                 <button class="page-btn" id="java-prev-top" onclick="changePage('java', currentJavaPage - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1. Minimum Amount</button>
-                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2. Count Binary Substrings</button>
-                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3. Subarray Sum</button>
-                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4. Group Anagrams</button>
-                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5. Diverse Groups</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
+                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
                 <button class="page-btn" id="java-next-top" onclick="changePage('java', currentJavaPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="java-status-top">Page 1 of 5</span>
+            <span class="page-status" id="java-status-top">1 / 5</span>
         </div>
 
-        <!-- JAVA PROBLEM 1 -->
+        <!-- JAVA 1 -->
         <div class="java-page active" id="java-page-1">
             <section class="problem-card">
-                <h2><span class="badge java">Java Problem 1</span>Minimum Amount (Running Discount)</h2>
-                <p>
-                    Given a list of item prices purchased in order, the first item is bought at full price. Every subsequent item receives a discount equal to the lowest price among all previously purchased items, with the final price of any item floored at <code>0</code>. Calculate the total cost.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Signature &amp; Constraints:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static long calculateAmount(List&lt;Integer&gt; prices)</code></li>
-                        <li><strong>Example 1:</strong> <code>prices = [2, 5, 1, 4]</code> &rarr; <code>2 + (5 - 2) + max(1 - 2, 0) + (4 - 1) = 8</code></li>
-                        <li><strong>Example 2:</strong> <code>prices = [4, 9, 2, 3]</code> &rarr; <code>4 + (9 - 4) + max(2 - 4, 0) + (3 - 2) = 10</code></li>
-                    </ul>
+                <h2><span class="badge">Java 1</span>Minimum Amount</h2>
+                <p>First item is full price; every subsequent item gets a discount equal to the lowest previous price (floored at <code>0</code>).</p>
+                <div class="info-box">
+                    <strong>Signature:</strong> <code>public static long calculateAmount(List&lt;Integer&gt; prices)</code><br>
+                    <strong>Example:</strong> <code>[2, 5, 1, 4]</code> &rarr; <code>2 + (5-2) + 0 + (4-1) = 8</code>
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Do not use a nested loop to scan backwards for the previous minimum—track a single <code>minPrice</code> variable in one $O(n)$ pass.</li>
-                        <li>Notice that <code>max(currentPrice - minPrice, 0)</code> is mathematically identical to <code>currentPrice - Math.min(currentPrice, minPrice)</code>, which also gives you the updated <code>minPrice</code> for the next iteration.</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java</h3>
-
-                <div class="approach-title">Approach 1: Single-Pass Running Minimum with <code>Math.min()</code> (Optimal $O(n)$ Time, $O(1)$ Space)</div>
+                <div class="approach-title">Approach 1: Single-Pass Running Minimum ($O(n)$ Time, $O(1)$ Space)</div>
                 <pre><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
     long totalAmount = 0;
     long minPrice = 0;
@@ -804,72 +533,40 @@ ORDER BY type ASC, duration DESC;</code></pre>
             minPrice = discount;
         }
     }
-
     return totalAmount;
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Explicit <code>Math.max(0, ...)</code> Floor Before Loop</div>
+                <div class="approach-title">Approach 2: Explicit <code>Math.max(0L, ...)</code></div>
                 <pre><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
-    if (prices == null || prices.isEmpty()) return 0L;
-
-    long totalAmount = prices.get(0);
+    long total = prices.get(0);
     long minSoFar = prices.get(0);
-
     for (int i = 1; i &lt; prices.size(); i++) {
-        long current = prices.get(i);
-        totalAmount += Math.max(0L, current - minSoFar);
-        if (current &lt; minSoFar) {
-            minSoFar = current;
-        }
+        long cur = prices.get(i);
+        total += Math.max(0L, cur - minSoFar);
+        minSoFar = Math.min(minSoFar, cur);
     }
-
-    return totalAmount;
+    return total;
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Use <code>.get(i)</code> on <code>List&lt;Integer&gt;</code>:</strong> Java does not support operator overloading (<code>prices[i]</code> won't compile on a <code>List</code> interface).</li>
-                        <li><strong>Return Type <code>long</code>:</strong> Large test cases with $10^5$ items can exceed <code>Integer.MAX_VALUE</code> ($2.14 	imes 10^9$), so always accumulate into a 64-bit <code>long</code>.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Use <code>prices.get(i)</code> (Java <code>List</code> doesn't support <code>[]</code>) and accumulate in <code>long</code> to prevent overflow.
                 </div>
             </section>
         </div>
 
-        <!-- JAVA PROBLEM 2 -->
+        <!-- JAVA 2 -->
         <div class="java-page" id="java-page-2">
             <section class="problem-card">
-                <h2><span class="badge java">Java Problem 2</span>Count Binary Substrings</h2>
-                <p>
-                    Given a binary string <code>s</code> containing only <code>'0'</code> and <code>'1'</code>, count the number of non-empty contiguous substrings that have an equal number of <code>'0'</code>s and <code>'1'</code>s where all <code>'0'</code>s and all <code>'1'</code>s are grouped consecutively (e.g., <code>"0011"</code> or <code>"1100"</code>, but not <code>"0110"</code>).
-                </p>
-
-                <div class="schema-box">
-                    <strong>Signature &amp; Constraints:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static int getSubstringCount(String s)</code></li>
-                        <li><strong>Constraints:</strong> $1 \le 	ext{length of } s \le 10^5$</li>
-                        <li><strong>Example 1:</strong> <code>s = "011001"</code> &rarr; <code>4</code> (<code>"01"</code>, <code>"10"</code>, <code>"1100"</code>, <code>"01"</code>)</li>
-                        <li><strong>Example 2:</strong> <code>s = "001100011"</code> &rarr; <code>6</code></li>
-                    </ul>
+                <h2><span class="badge">Java 2</span>Count Binary Substrings</h2>
+                <p>Count contiguous substrings with equal <code>'0'</code>s and <code>'1'</code>s where all <code>'0'</code>s and <code>'1'</code>s are grouped consecutively.</p>
+                <div class="info-box">
+                    <strong>Signature:</strong> <code>public static int getSubstringCount(String s)</code> ($1 \le |s| \le 10^5$)<br>
+                    <strong>Example:</strong> <code>"011001"</code> &rarr; <code>4</code> (<code>"01"</code>, <code>"10"</code>, <code>"1100"</code>, <code>"01"</code>)
                 </div>
-
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Extracting substrings with <code>.substring()</code> is $O(n^2)$ and will time out when $n = 10^5$.</li>
-                        <li>Group consecutive identical characters into run lengths: for <code>"001100011"</code>, the run lengths are <code>[2, 2, 3, 2]</code>.</li>
-                        <li>Any two adjacent groups of lengths $A$ and $B$ contribute exactly <code>Math.min(A, B)</code> valid substrings.</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java</h3>
 
                 <div class="approach-title">Approach 1: Two-Pointer Run-Length Tracking ($O(n)$ Time, $O(1)$ Space)</div>
                 <pre><code>public static int getSubstringCount(String s) {
-    int ans = 0;
-    int previous = 0;
-    int current = 1; // Starts at 1 to include s.charAt(0)
+    int ans = 0, previous = 0, current = 1;
 
     for (int i = 1; i &lt; s.length(); i++) {
         if (s.charAt(i) == s.charAt(i - 1)) {
@@ -880,83 +577,52 @@ ORDER BY type ASC, duration DESC;</code></pre>
             current = 1;
         }
     }
-
     ans += Math.min(previous, current);
     return ans;
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Group Lengths Array ($O(n)$ Time, $O(n)$ Space — Easier to Visualize)</div>
+                <div class="approach-title">Approach 2: Group Lengths Array ($O(n)$ Time, $O(n)$ Space)</div>
                 <pre><code>public static int getSubstringCount(String s) {
     int[] groups = new int[s.length()];
-    int groupIdx = 0;
+    int idx = 0;
     groups[0] = 1;
-
     for (int i = 1; i &lt; s.length(); i++) {
-        if (s.charAt(i) == s.charAt(i - 1)) {
-            groups[groupIdx]++;
-        } else {
-            groups[++groupIdx] = 1;
-        }
+        if (s.charAt(i) == s.charAt(i - 1)) groups[idx]++;
+        else groups[++idx] = 1;
     }
-
     int ans = 0;
-    for (int i = 1; i &lt;= groupIdx; i++) {
-        ans += Math.min(groups[i - 1], groups[i]);
-    }
+    for (int i = 1; i &lt;= idx; i++) ans += Math.min(groups[i - 1], groups[i]);
     return ans;
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Initialize <code>current = 1</code>, not <code>0</code>:</strong> Since the loop starts at <code>i = 1</code>, index <code>0</code> has already been seen as the first character of the first group.</li>
-                        <li><strong>Use <code>s.charAt(i)</code> in Java:</strong> Unlike C++ <code>std::string</code> where <code>s[i]</code> works, Java <code>String</code> requires <code>.charAt(i)</code>.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Start <code>current = 1</code> because index <code>0</code> is already part of the first run, and use <code>s.charAt(i)</code> instead of <code>s[i]</code>.
                 </div>
             </section>
         </div>
 
-        <!-- JAVA PROBLEM 3 -->
+        <!-- JAVA 3 -->
         <div class="java-page" id="java-page-3">
             <section class="problem-card">
-                <h2><span class="badge java">Java Problem 3</span>Subarray Sum (Contribution Technique)</h2>
-                <p>
-                    Given an array of $n$ integers, determine the sum of all elements across every contiguous subarray of that array.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Signature &amp; Constraints:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static long subarraySum(List&lt;Integer&gt; arr)</code></li>
-                        <li><strong>Constraints:</strong> $1 \le n \le 2 	imes 10^5$, $1 \le 	ext{arr}[i] \le 10^3$</li>
-                        <li><strong>Example 1:</strong> <code>arr = [4, 5, 6]</code> &rarr; <code>4 + 5 + 6 + (4+5) + (5+6) + (4+5+6) = 50</code></li>
-                    </ul>
+                <h2><span class="badge">Java 3</span>Subarray Sum</h2>
+                <p>Compute the total sum of elements across every contiguous subarray of <code>arr</code>.</p>
+                <div class="info-box">
+                    <strong>Signature:</strong> <code>public static long subarraySum(List&lt;Integer&gt; arr)</code> ($n \le 2 	imes 10^5$)<br>
+                    <strong>Formula:</strong> Each <code>arr[i]</code> appears in <code>(i + 1) * (n - i)</code> subarrays.
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Instead of generating all $rac{n(n+1)}{2}$ subarrays, count how many subarrays include the element at index $i$.</li>
-                        <li>A subarray containing index $i$ has $(i + 1)$ choices for its start index ($0 \dots i$) and $(n - i)$ choices for its end index ($i \dots n - 1$).</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java</h3>
-
-                <div class="approach-title">Approach 1: Combinatorial Contribution Formula ($O(n)$ Time, $O(1)$ Space)</div>
+                <div class="approach-title">Approach 1: Combinatorial Contribution ($O(n)$ Time, $O(1)$ Space)</div>
                 <pre><code>public static long subarraySum(List&lt;Integer&gt; arr) {
     long totalSum = 0;
     long n = arr.size();
 
     for (int i = 0; i &lt; n; i++) {
-        // Cast to long BEFORE multiplying to prevent 32-bit int overflow
         totalSum += (long) arr.get(i) * (i + 1) * (n - i);
     }
-
     return totalSum;
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Java Streams <code>IntStream.range</code></div>
+                <div class="approach-title">Approach 2: <code>IntStream</code></div>
                 <pre><code>public static long subarraySum(List&lt;Integer&gt; arr) {
     long n = arr.size();
     return java.util.stream.IntStream.range(0, arr.size())
@@ -964,141 +630,88 @@ ORDER BY type ASC, duration DESC;</code></pre>
             .sum();
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Intermediate Overflow Trap:</strong> When $n = 2 	imes 10^5$, $(i + 1) 	imes (n - i)$ reaches $10^{10}$, overflowing a 32-bit <code>int</code>. Always cast <code>(long) arr.get(i)</code> as the very first operand in the multiplication.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Cast <code>(long) arr.get(i)</code> <em>first</em> so <code>(i + 1) * (n - i)</code> evaluates in 64-bit arithmetic without overflowing <code>int</code>.
                 </div>
             </section>
         </div>
 
-        <!-- JAVA PROBLEM 4 -->
+        <!-- JAVA 4 -->
         <div class="java-page" id="java-page-4">
             <section class="problem-card">
-                <h2><span class="badge java">Java Problem 4</span>Group Anagrams (Count Unique Groups)</h2>
-                <p>
-                    Given a list of lowercase English words, group the strings that are anagrams of each other and return the total number of distinct anagram groups.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Signature &amp; Constraints:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static int getGroupedAnagrams(List&lt;String&gt; words)</code></li>
-                        <li><strong>Constraints:</strong> $1 \le n \le 10^4$, $1 \le 	ext{length of words}[i] \le 50$</li>
-                        <li><strong>Example:</strong> <code>["cat", "listen", "silent", "kitten", "salient"]</code> &rarr; <code>4</code></li>
-                    </ul>
+                <h2><span class="badge">Java 4</span>Group Anagrams</h2>
+                <p>Return the number of distinct anagram groups in a list of lowercase words.</p>
+                <div class="info-box">
+                    <strong>Signature:</strong> <code>public static int getGroupedAnagrams(List&lt;String&gt; words)</code><br>
+                    <strong>Example:</strong> <code>["cat", "listen", "silent", "kitten", "salient"]</code> &rarr; <code>4</code>
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Because only the <strong>count</strong> of groups is required (not the grouped lists themselves), a <code>HashSet&lt;String&gt;</code> of canonical anagram keys is sufficient.</li>
-                        <li>Two words are anagrams if and only if their sorted characters match—or their 26-letter frequency counts match.</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java</h3>
-
-                <div class="approach-title">Approach 1: Sorted Character Key + <code>HashSet</code> ($O(n \cdot K \log K)$ Time)</div>
+                <div class="approach-title">Approach 1: Sorted Character Key + <code>HashSet</code> ($O(n \cdot K \log K)$)</div>
                 <pre><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
     Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
-
     for (String word : words) {
         char[] chars = word.toCharArray();
         Arrays.sort(chars);
         uniqueGroups.add(new String(chars));
     }
-
     return uniqueGroups.size();
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Linear $O(n \cdot K)$ Character Frequency Key (No Sorting)</div>
+                <div class="approach-title">Approach 2: Linear Frequency Signature ($O(n \cdot K)$)</div>
                 <pre><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
     Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
-
     for (String word : words) {
-        // char holds values up to 65,535, easily storing counts up to K = 50
         char[] freq = new char[26];
         for (int i = 0; i &lt; word.length(); i++) {
             freq[word.charAt(i) - 'a']++;
         }
         uniqueGroups.add(new String(freq));
     }
-
     return uniqueGroups.size();
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Avoid Prime-Product Hashing:</strong> Multiplying primes assigned to <code>'a'..'z'</code> overflows even a 64-bit <code>long</code> when word length is 50 ($101^{50}  pprox 10^{100}$). Use sorted strings or <code>char[26]</code> frequency keys instead.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Avoid prime multiplication (overflows <code>long</code> at word length 50); sorted strings or <code>char[26]</code> keys have zero collision risk.
                 </div>
             </section>
         </div>
 
-        <!-- JAVA PROBLEM 5 -->
+        <!-- JAVA 5 -->
         <div class="java-page" id="java-page-5">
             <section class="problem-card">
-                <h2><span class="badge java">Java Problem 5</span>Diverse Groups (Combinatorics)</h2>
-                <p>
-                    Given $m$ eligible men and $w$ eligible women, compute the total number of distinct groups of 3 people that include at least 1 man and at least 1 woman.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Signature &amp; Constraints:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static int diverseGroups(int m, int w)</code></li>
-                        <li><strong>Constraints:</strong> $0 \le m, w \le 1000$</li>
-                        <li><strong>Example:</strong> <code>m = 1, w = 3</code> &rarr; <code>3</code> (<code>(m1, w1, w2)</code>, <code>(m1, w1, w3)</code>, <code>(m1, w2, w3)</code>)</li>
-                    </ul>
+                <h2><span class="badge">Java 5</span>Diverse Groups (Combinatorics)</h2>
+                <p>Count distinct 3-person groups from <code>m</code> men and <code>w</code> women containing at least 1 man and 1 woman.</p>
+                <div class="info-box">
+                    <strong>Signature:</strong> <code>public static int diverseGroups(int m, int w)</code> ($0 \le m, w \le 1000$)<br>
+                    <strong>Formula:</strong> $ inom{m}{2} inom{w}{1} +  inom{m}{1} inom{w}{2} = rac{m \cdot w \cdot (m + w - 2)}{2}$
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Group membership is unordered (<code>(m1, w1, w2)</code> is the same group as <code>(w1, m1, w2)</code>), so this is a combination ($nCr$) problem.</li>
-                        <li>Only two valid compositions exist: <strong>(2 men &amp; 1 woman)</strong> OR <strong>(1 man &amp; 2 women)</strong>.</li>
-                        <li>No <code>if (m &gt;= 2)</code> guard is needed because $rac{m(m - 1)}{2}$ naturally evaluates to <code>0</code> when $m &lt; 2$.</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java</h3>
-
-                <div class="approach-title">Approach 1: Direct Case Addition $ inom{m}{2} inom{w}{1} +  inom{m}{1} inom{w}{2}$ ($O(1)$ Time)</div>
+                <div class="approach-title">Approach 1: Direct Case Addition ($O(1)$)</div>
                 <pre><code>public static int diverseGroups(int m, int w) {
-    int twoMenOneWoman = (m * (m - 1) / 2) * w;
-    int oneManTwoWomen = m * (w * (w - 1) / 2);
-    return twoMenOneWoman + oneManTwoWomen;
+    return ((m * (m - 1) / 2) * w) + (m * (w * (w - 1) / 2));
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Factored Algebraic Form with Bit-Shift ($O(1)$ Time)</div>
+                <div class="approach-title">Approach 2: Factored Form with Bit-Shift ($O(1)$)</div>
                 <pre><code>public static int diverseGroups(int m, int w) {
-    // Factored: (m * w * (m + w - 2)) / 2
     return (int) (((long) m * w * (m + w - 2)) &gt;&gt; 1);
 }</code></pre>
 
-                <div class="approach-title">Approach 3: Complement Principle $ inom{m + w}{3} -  inom{m}{3} -  inom{w}{3}$ ($O(1)$ Time)</div>
+                <div class="approach-title">Approach 3: Complement Principle $ inom{m+w}{3} -  inom{m}{3} -  inom{w}{3}$</div>
                 <pre><code>public static int diverseGroups(int m, int w) {
-    long totalPeople = (long) m + w;
-    long allGroups = totalPeople * (totalPeople - 1) * (totalPeople - 2) / 6;
-    long allMen = (long) m * (m - 1) * (m - 2) / 6;
-    long allWomen = (long) w * (w - 1) * (w - 2) / 6;
-    return (int) (allGroups - allMen - allWomen);
+    long t = (long) m + w;
+    long total = t * (t - 1) * (t - 2) / 6;
+    long men = (long) m * (m - 1) * (m - 2) / 6;
+    long women = (long) w * (w - 1) * (w - 2) / 6;
+    return (int) (total - men - women);
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Why Approach 3 Needs <code>long</code>:</strong> When $m = 1000, w = 1000$, $(m + w)^3  pprox 8 	imes 10^9$, which overflows 32-bit <code>int</code> before dividing by <code>6</code>—whereas Approaches 1 &amp; 2 stay below $2 	imes 10^9$.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Order doesn't matter (combination), and no <code>if (m &gt;= 2)</code> check is needed because <code>m * (m - 1)</code> automatically evaluates to <code>0</code> when <code>m &lt; 2</code>.
                 </div>
             </section>
         </div>
 
-        <!-- Bottom Pagination Bar -->
-        <div class="pagination-bar bottom" id="java-pagination-bottom">
+        <div class="pagination-bar bottom">
             <div class="page-numbers">
                 <button class="page-btn" id="java-prev-bottom" onclick="changePage('java', currentJavaPage - 1)">&larr; Prev</button>
                 <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
@@ -1108,7 +721,7 @@ ORDER BY type ASC, duration DESC;</code></pre>
                 <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
                 <button class="page-btn" id="java-next-bottom" onclick="changePage('java', currentJavaPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="java-status-bottom">Page 1 of 5</span>
+            <span class="page-status" id="java-status-bottom">1 / 5</span>
         </div>
     </div>
 
@@ -1116,463 +729,200 @@ ORDER BY type ASC, duration DESC;</code></pre>
     <!-- TAB 3: JAVA REST API SECTION (PAGINATED)                  -->
     <!-- ========================================================= -->
     <div id="api-tab" class="tab-section">
-        <!-- Top Pagination Bar -->
-        <div class="pagination-bar" id="api-pagination-top">
+        <div class="pagination-bar">
             <div class="page-numbers">
                 <button class="page-btn" id="api-prev-top" onclick="changePage('api', currentApiPage - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1. Find Country</button>
-                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2. Future Events</button>
-                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3. Maximum Transfer</button>
-                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4. Relevant Food Outlets</button>
+                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
+                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
+                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
+                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
                 <button class="page-btn" id="api-next-top" onclick="changePage('api', currentApiPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="api-status-top">Page 1 of 4</span>
+            <span class="page-status" id="api-status-top">1 / 4</span>
         </div>
 
-        <!-- API PROBLEM 1: FIND COUNTRY -->
+        <!-- API 1 -->
         <div class="api-page active" id="api-page-1">
             <section class="problem-card">
-                <h2><span class="badge api">REST API Problem 1</span>Find Country (Paginated Search &amp; Multi-Key Sort)</h2>
-                <p>
-                    Query a paginated countries REST endpoint filtered by <code>region</code> and partial country <code>name</code> keyword. Collect all matching countries across every page, sort them by <code>population</code> ascending (breaking ties by <code>name</code> ascending), and return formatted strings as <code>"name,population"</code>.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception</code></li>
-                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/countries/search?region={region}&amp;name={keyword}&amp;page={page}</code></li>
-                        <li><strong>JSON Response:</strong> <code>{ "page": 1, "per_page": 10, "total": 13, "total_pages": 2, "data": [ { "name": "...", "population": 12345, ... } ] }</code></li>
-                    </ul>
+                <h2><span class="badge">API 1</span>Find Country</h2>
+                <p>Fetch all pages matching <code>region</code> and <code>keyword</code>, sort by <code>population ASC</code> then <code>name ASC</code>, and return <code>"name,population"</code>.</p>
+                <div class="info-box">
+                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/countries/search?region={region}&amp;name={keyword}&amp;page={page}</code><br>
+                    <strong>Note:</strong> Base URL already has <code>?</code>, so append pagination with <code>&amp;page=</code>.
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Always URL-encode <code>region</code> and <code>keyword</code> with <code>URLEncoder.encode(..., StandardCharsets.UTF_8)</code> so multi-word regions like <code>"South America"</code> don't throw <code>URISyntaxException</code>.</li>
-                        <li>Gson parses JSON numbers into <code>Map&lt;String, Object&gt;</code> as <code>Double</code> by default—cast <code>((Number) record.get("population")).longValue()</code> before sorting and formatting so large populations don't print in scientific notation (e.g., <code>1.23E8</code>).</li>
-                        <li>Use Java's <code>Comparator.comparingLong(...).thenComparing(...)</code> to handle population sorting and alphabetical tie-breaking cleanly.</li>
-                    </ul>
-                </div>
+                <div class="approach-title">Java 21 Solution (<code>HttpClient</code> + Gson)</div>
+                <pre><code>static HttpClient client = HttpClient.newHttpClient();
+static Gson gson = new Gson();
+static Type mapType = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
 
-                <h3>Different Ways to Solve in Java 21</h3>
-
-                <div class="approach-title">Approach 1: Java 11+ <code>HttpClient</code> + Gson + <code>Comparator</code> Chaining (Cleanest)</div>
-                <pre><code>import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-import java.lang.reflect.Type;
-
-class Result {
-    private static final HttpClient CLIENT = HttpClient.newHttpClient();
-    private static final Gson GSON = new Gson();
-    private static final Type MAP_TYPE = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
-
-    private static Map&lt;String, Object&gt; fetchPage(String uri) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
-        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
-        return GSON.fromJson(response.body(), MAP_TYPE);
-    }
-
-    @SuppressWarnings("unchecked")
-    public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception {
-        String encodedRegion = URLEncoder.encode(region, StandardCharsets.UTF_8);
-        String encodedKeyword = URLEncoder.encode(keyword, StandardCharsets.UTF_8);
-        String baseUrl = "https://jsonmock.hackerrank.com/api/countries/search?region="
-                + encodedRegion + "&amp;name=" + encodedKeyword;
-
-        Map&lt;String, Object&gt; firstPage = fetchPage(baseUrl + "&amp;page=1");
-        int totalPages = ((Number) firstPage.get("total_pages")).intValue();
-
-        List&lt;Map&lt;String, Object&gt;&gt; allRecords = new ArrayList&lt;&gt;(
-            (List&lt;Map&lt;String, Object&gt;&gt;) firstPage.get("data")
-        );
-
-        for (int page = 2; page &lt;= totalPages; page++) {
-            Map&lt;String, Object&gt; pageData = fetchPage(baseUrl + "&amp;page=" + page);
-            allRecords.addAll((List&lt;Map&lt;String, Object&gt;&gt;) pageData.get("data"));
-        }
-
-        allRecords.sort(
-            Comparator.comparingLong((Map&lt;String, Object&gt; m) -&gt; ((Number) m.get("population")).longValue())
-                      .thenComparing(m -&gt; m.get("name").toString())
-        );
-
-        List&lt;String&gt; result = new ArrayList&lt;&gt;();
-        for (Map&lt;String, Object&gt; record : allRecords) {
-            long pop = ((Number) record.get("population")).longValue();
-            result.add(record.get("name").toString() + "," + pop);
-        }
-        return result;
-    }
-}</code></pre>
-
-                <div class="approach-title">Approach 2: Strongly-Typed POJO Deserialization with Gson (Zero Map Casting)</div>
-                <pre><code>class CountryResponse {
-    int total_pages;
-    List&lt;Country&gt; data;
+public static int getPages(String uri) throws Exception {
+    HttpRequest req = HttpRequest.newBuilder(URI.create(uri)).GET().build();
+    String body = client.send(req, HttpResponse.BodyHandlers.ofString()).body();
+    Map&lt;String, Object&gt; map = gson.fromJson(body, mapType);
+    return ((Number) map.get("total_pages")).intValue();
 }
 
-class Country {
-    String name;
-    long population;
+@SuppressWarnings("unchecked")
+public static List&lt;Map&lt;String, Object&gt;&gt; getData(String uri) throws Exception {
+    HttpRequest req = HttpRequest.newBuilder(URI.create(uri)).GET().build();
+    String body = client.send(req, HttpResponse.BodyHandlers.ofString()).body();
+    Map&lt;String, Object&gt; map = gson.fromJson(body, mapType);
+    return (List&lt;Map&lt;String, Object&gt;&gt;) map.get("data");
 }
 
 public static List&lt;String&gt; findCountry(String region, String keyword) throws Exception {
-    String baseUrl = "https://jsonmock.hackerrank.com/api/countries/search?region="
+    String url = "https://jsonmock.hackerrank.com/api/countries/search?region="
             + URLEncoder.encode(region, StandardCharsets.UTF_8)
             + "&amp;name=" + URLEncoder.encode(keyword, StandardCharsets.UTF_8);
 
-    HttpClient client = HttpClient.newHttpClient();
-    Gson gson = new Gson();
-
-    CountryResponse first = gson.fromJson(
-        client.send(HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=1")).GET().build(),
-                    HttpResponse.BodyHandlers.ofString()).body(),
-        CountryResponse.class
-    );
-
-    List&lt;Country&gt; countries = new ArrayList&lt;&gt;(first.data);
-    for (int p = 2; p &lt;= first.total_pages; p++) {
-        CountryResponse next = gson.fromJson(
-            client.send(HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=" + p)).GET().build(),
-                        HttpResponse.BodyHandlers.ofString()).body(),
-            CountryResponse.class
-        );
-        countries.addAll(next.data);
+    int pages = getPages(url);
+    List&lt;Map&lt;String, Object&gt;&gt; records = new ArrayList&lt;&gt;();
+    for (int i = 1; i &lt;= pages; i++) {
+        records.addAll(getData(url + "&amp;page=" + i));
     }
 
-    countries.sort(Comparator.comparingLong((Country c) -&gt; c.population)
-                             .thenComparing(c -&gt; c.name));
+    records.sort(
+        Comparator.comparingLong((Map&lt;String, Object&gt; m) -&gt; ((Number) m.get("population")).longValue())
+                  .thenComparing(m -&gt; m.get("name").toString())
+    );
 
     List&lt;String&gt; result = new ArrayList&lt;&gt;();
-    for (Country c : countries) {
-        result.add(c.name + "," + c.population);
+    for (Map&lt;String, Object&gt; r : records) {
+        result.add(r.get("name") + "," + ((Number) r.get("population")).longValue());
     }
     return result;
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Reuse Page 1 Data:</strong> Fetching <code>page=1</code> already returns both <code>total_pages</code> and the first page's <code>data</code> array—looping from <code>page = 2</code> avoids a redundant network round-trip.</li>
-                        <li><strong>Population Overflow &amp; Formatting:</strong> Countries like China or India exceed 1.4 billion; using <code>longValue()</code> prevents any integer issues and avoids <code>Double.toString()</code> scientific notation.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Cast numbers via <code>((Number) val).longValue()</code> so Gson <code>Double</code> values don't print in scientific notation.
                 </div>
             </section>
         </div>
 
-        <!-- API PROBLEM 2: FUTURE EVENTS -->
+        <!-- API 2 -->
         <div class="api-page" id="api-page-2">
             <section class="problem-card">
-                <h2><span class="badge api">REST API Problem 2</span>Future Events (Epoch Timestamp Filtering &amp; Min/Max Event Dates)</h2>
-                <p>
-                    Query a paginated events REST endpoint for a given <code>country</code>. Filter for events whose ISO-8601 timestamp occurs strictly after <code>plannedDate</code> (provided in epoch milliseconds), and return a 2-element list containing <code>[earliestFutureEventName, latestFutureEventName]</code>.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception</code></li>
-                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/events?country={country}&amp;page={page}</code></li>
-                        <li><strong>JSON Record Fields:</strong> <code>{ "name": "Tech Summit", "date": "2026-08-15T10:30:00Z", "country": "..." }</code></li>
-                    </ul>
+                <h2><span class="badge">API 2</span>Future Events</h2>
+                <p>Find the earliest and latest event names in <code>country</code> occurring strictly after <code>plannedDate</code> (epoch ms).</p>
+                <div class="info-box">
+                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/events?country={country}&amp;page={page}</code><br>
+                    <strong>Output:</strong> <code>[earliestFutureEventName, latestFutureEventName]</code>
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Convert ISO-8601 date strings directly into epoch milliseconds using <code>java.time.Instant.parse(dateStr).toEpochMilli()</code>.</li>
-                        <li>Track <code>minDate = Long.MAX_VALUE</code> (for the earliest upcoming event) and <code>maxDate = Long.MIN_VALUE</code> (for the furthest upcoming event) in a single pass across all pages.</li>
-                        <li>Encode spaces in <code>country</code> using <code>URLEncoder.encode(country, StandardCharsets.UTF_8)</code> (or <code>country.replace(" ", "%20")</code>).</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java 21</h3>
-
-                <div class="approach-title">Approach 1: Single-Pass Min/Max Tracking with <code>Instant.parse()</code></div>
+                <div class="approach-title">Java 21 Solution (<code>Instant.parse</code> + Min/Max Scan)</div>
                 <pre><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
-    String encodedCountry = URLEncoder.encode(country, StandardCharsets.UTF_8);
-    String baseUrl = "https://jsonmock.hackerrank.com/api/events?country=" + encodedCountry;
+    String url = "https://jsonmock.hackerrank.com/api/events?country="
+            + URLEncoder.encode(country, StandardCharsets.UTF_8);
 
-    int totalPages = getPages(baseUrl);
-    String earliestEvent = "";
-    String latestEvent = "";
-    long minDate = Long.MAX_VALUE;
-    long maxDate = Long.MIN_VALUE;
+    int pages = getPages(url);
+    String first = "", last = "";
+    long minDate = Long.MAX_VALUE, maxDate = Long.MIN_VALUE;
 
-    for (int page = 1; page &lt;= totalPages; page++) {
-        List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "&amp;page=" + page);
-        for (Map&lt;String, Object&gt; record : records) {
+    for (int page = 1; page &lt;= pages; page++) {
+        for (Map&lt;String, Object&gt; record : getData(url + "&amp;page=" + page)) {
             long eventDate = java.time.Instant.parse(record.get("date").toString()).toEpochMilli();
             if (eventDate &gt; plannedDate) {
                 String name = record.get("name").toString();
-                if (eventDate &lt; minDate) {
-                    minDate = eventDate;
-                    earliestEvent = name;
-                }
-                if (eventDate &gt; maxDate) {
-                    maxDate = eventDate;
-                    latestEvent = name;
-                }
+                if (eventDate &lt; minDate) { minDate = eventDate; first = name; }
+                if (eventDate &gt; maxDate) { maxDate = eventDate; last = name; }
             }
         }
     }
-
-    return Arrays.asList(earliestEvent, latestEvent);
+    return Arrays.asList(first, last);
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Collect &amp; Sort Valid Future Events</div>
-                <pre><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
-    String encodedCountry = URLEncoder.encode(country, StandardCharsets.UTF_8);
-    String baseUrl = "https://jsonmock.hackerrank.com/api/events?country=" + encodedCountry;
-
-    int totalPages = getPages(baseUrl);
-    List&lt;Map.Entry&lt;Long, String&gt;&gt; validEvents = new ArrayList&lt;&gt;();
-
-    for (int page = 1; page &lt;= totalPages; page++) {
-        for (Map&lt;String, Object&gt; record : getData(baseUrl + "&amp;page=" + page)) {
-            long eventDate = java.time.Instant.parse(record.get("date").toString()).toEpochMilli();
-            if (eventDate &gt; plannedDate) {
-                validEvents.add(Map.entry(eventDate, record.get("name").toString()));
-            }
-        }
-    }
-
-    if (validEvents.isEmpty()) return Arrays.asList("", "");
-    validEvents.sort(Map.Entry.comparingByKey());
-
-    return Arrays.asList(
-        validEvents.get(0).getValue(),
-        validEvents.get(validEvents.size() - 1).getValue()
-    );
-}</code></pre>
-
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Independent <code>if</code> Statements (Not <code>else if</code>):</strong> When only one future event exists, it is simultaneously the earliest (<code>eventDate &lt; minDate</code>) and the latest (<code>eventDate &gt; maxDate</code>)—using independent <code>if</code> blocks ensures both variables get populated.</li>
-                        <li><strong>Remove Debug Prints Before Submitting:</strong> Avoid leaving <code>System.out.println(...)</code> calls in production HackerRank submissions, as extra stdout can slow down I/O on large payloads.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Keep the two inner <code>if</code> blocks separate (not <code>else if</code>) so a single matching event sets both <code>first</code> and <code>last</code>.
                 </div>
             </section>
         </div>
 
-        <!-- API PROBLEM 3: MAXIMUM TRANSFER -->
+        <!-- API 3 -->
         <div class="api-page" id="api-page-3">
             <section class="problem-card">
-                <h2><span class="badge api">REST API Problem 3</span>Maximum Transfer (Nested JSON &amp; Currency String Parsing)</h2>
-                <p>
-                    Fetch all pages from the transactions API, filter records matching both <code>userName</code> and nested <code>location.city</code> (case-insensitive), parse formatted currency strings like <code>"$3,412.50"</code>, and return the original formatted strings for the highest <code>credit</code> and highest <code>debit</code> transactions: <code>[maxCreditStr, maxDebitStr]</code>.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; maximumTransfer(String name, String city) throws Exception</code></li>
-                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/transactions?page={page}</code></li>
-                        <li><strong>JSON Record Fields:</strong> <code>{ "userName": "Bob", "txnType": "credit"|"debit", "amount": "$1,250.75", "location": { "city": "Miami", ... } }</code></li>
-                    </ul>
+                <h2><span class="badge">API 3</span>Maximum Transfer</h2>
+                <p>Find the highest <code>credit</code> and highest <code>debit</code> currency strings for a matching <code>userName</code> and <code>location.city</code>.</p>
+                <div class="info-box">
+                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/transactions?page={page}</code><br>
+                    <strong>Note:</strong> Base URL has <em>no</em> query parameters yet, so start pagination with <code>?page=</code>.
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>Notice the first query parameter uses <code>?page=1</code> (not <code>&amp;page=1</code>) because there are no preceding query parameters on the base URL.</li>
-                        <li>Access nested JSON objects in Gson by casting <code>record.get("location")</code> to <code>Map&lt;String, Object&gt;</code>, then calling <code>.get("city")</code>.</li>
-                        <li>Strip <code>"$"</code> and <code>","</code> before calling <code>Double.parseDouble(...)</code> for numerical comparison, while preserving the original <code>amount</code> string for the return list.</li>
-                    </ul>
-                </div>
-
-                <h3>Different Ways to Solve in Java 21</h3>
-
-                <div class="approach-title">Approach 1: Single-Pass Tracking with <code>NumberFormat</code> / Regex Cleanup</div>
+                <div class="approach-title">Java 21 Solution (Nested Map + Currency Cleanup)</div>
                 <pre><code>@SuppressWarnings("unchecked")
 public static List&lt;String&gt; maximumTransfer(String name, String city) throws Exception {
-    String baseUrl = "https://jsonmock.hackerrank.com/api/transactions";
-    int totalPages = getPages(baseUrl);
+    String url = "https://jsonmock.hackerrank.com/api/transactions";
+    int pages = getPages(url);
 
-    double maxCredit = -1.0;
-    double maxDebit = -1.0;
-    String creditStr = "$0.00";
-    String debitStr = "$0.00";
+    double maxCredit = -1.0, maxDebit = -1.0;
+    String credit = "$0.00", debit = "$0.00";
 
-    for (int page = 1; page &lt;= totalPages; page++) {
-        List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "?page=" + page);
-        for (Map&lt;String, Object&gt; record : records) {
+    for (int page = 1; page &lt;= pages; page++) {
+        for (Map&lt;String, Object&gt; record : getData(url + "?page=" + page)) {
             String userName = record.get("userName").toString();
-            Map&lt;String, Object&gt; location = (Map&lt;String, Object&gt;) record.get("location");
-            String userCity = location.get("city").toString();
+            Map&lt;String, Object&gt; loc = (Map&lt;String, Object&gt;) record.get("location");
+            String userCity = loc.get("city").toString();
 
             if (userName.equalsIgnoreCase(name) &amp;&amp; userCity.equalsIgnoreCase(city)) {
-                String txnType = record.get("txnType").toString();
-                String rawAmount = record.get("amount").toString();
-                double numericValue = Double.parseDouble(rawAmount.replaceAll("[$,]", ""));
+                String type = record.get("txnType").toString();
+                String amount = record.get("amount").toString();
+                double val = Double.parseDouble(amount.replaceAll("[$,]", ""));
 
-                if ("credit".equalsIgnoreCase(txnType) &amp;&amp; numericValue &gt; maxCredit) {
-                    maxCredit = numericValue;
-                    creditStr = rawAmount;
-                } else if ("debit".equalsIgnoreCase(txnType) &amp;&amp; numericValue &gt; maxDebit) {
-                    maxDebit = numericValue;
-                    debitStr = rawAmount;
+                if (type.equalsIgnoreCase("credit") &amp;&amp; val &gt; maxCredit) {
+                    maxCredit = val;
+                    credit = amount;
+                } else if (type.equalsIgnoreCase("debit") &amp;&amp; val &gt; maxDebit) {
+                    maxDebit = val;
+                    debit = amount;
                 }
             }
         }
     }
-
-    return Arrays.asList(creditStr, debitStr);
+    return Arrays.asList(credit, debit);
 }</code></pre>
 
-                <div class="approach-title">Approach 2: Locale-Aware <code>NumberFormat.getCurrencyInstance(Locale.US)</code></div>
-                <pre><code>import java.text.NumberFormat;
-import java.util.Locale;
-
-// Inside the loop when parsing rawAmount (e.g. "$3,412.50"):
-NumberFormat currencyParser = NumberFormat.getCurrencyInstance(Locale.US);
-double numericValue = currencyParser.parse(rawAmount).doubleValue();</code></pre>
-
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Initialize Sentinel to <code>-1.0</code> (Not <code>Double.MIN_VALUE</code>):</strong> In Java, <code>Double.MIN_VALUE</code> is the smallest <em>positive</em> non-zero double ($4.9 	imes 10^{-324}$), not negative infinity! Initializing to <code>-1.0</code> safely handles <code>$0.00</code> transactions.</li>
-                        <li><strong>Preserve Original String Formatting:</strong> Return the exact raw string from JSON (e.g., <code>"$3,412.50"</code>) rather than reformatting the parsed <code>double</code>, which would drop commas and the <code>$</code> sign.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> Use <code>-1.0</code> instead of <code>Double.MIN_VALUE</code> (which is positive), and return the original formatted string (e.g. <code>"$3,412.50"</code>).
                 </div>
             </section>
         </div>
 
-        <!-- API PROBLEM 4: RELEVANT FOOD OUTLETS -->
+        <!-- API 4 -->
         <div class="api-page" id="api-page-4">
             <section class="problem-card">
-                <h2><span class="badge api">REST API Problem 4</span>Relevant Food Outlets (Paginated Cost Filter)</h2>
-                <p>
-                    Query a paginated food outlets REST endpoint for a given <code>city</code>, and return the names of all outlets whose <code>estimated_cost</code> is less than or equal to <code>maxCost</code>, preserving their API order across pages.
-                </p>
-
-                <div class="schema-box">
-                    <strong>Endpoint, Signature &amp; JSON Structure:</strong>
-                    <ul>
-                        <li><strong>Method Signature:</strong> <code>public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception</code></li>
-                        <li><strong>Base URL:</strong> <code>https://jsonmock.hackerrank.com/api/food_outlets?city={city}&amp;page={page}</code></li>
-                        <li><strong>JSON Record Fields:</strong> <code>{ "city": "Seattle", "name": "Cafe Nordo", "estimated_cost": 30, ... }</code></li>
-                    </ul>
+                <h2><span class="badge">API 4</span>Relevant Food Outlets</h2>
+                <p>Return outlet names in <code>city</code> with <code>estimated_cost &lt;= maxCost</code> across all pages.</p>
+                <div class="info-box">
+                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/food_outlets?city={city}&amp;page={page}</code><br>
+                    <strong>Note:</strong> Uses <code>&amp;page=</code> because <code>?city=</code> already starts the query string.
                 </div>
 
-                <h3>Hints</h3>
-                <div class="hint-box">
-                    <ul>
-                        <li>URL-encode <code>city</code> (e.g., <code>"New York"</code> &rarr; <code>"New+York"</code> or <code>"New%20York"</code>) before building the <code>URI</code>.</li>
-                        <li>In Gson, integer JSON fields like <code>"estimated_cost": 30</code> are deserialized into <code>Map&lt;String, Object&gt;</code> as <code>Double</code> (<code>30.0</code>). Cast via <code>((Number) r.get("estimated_cost")).intValue()</code> rather than direct <code>(Integer)</code> casting to avoid <code>ClassCastException</code>.</li>
-                    </ul>
-                </div>
+                <div class="approach-title">Java 21 Solution</div>
+                <pre><code>public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
+    String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city="
+            + URLEncoder.encode(city, StandardCharsets.UTF_8);
 
-                <h3>Different Ways to Solve in Java 21</h3>
-
-                <div class="approach-title">Approach 1: Reusable <code>HttpClient</code> + Gson Helper Pattern (Standard Template)</div>
-                <pre><code>import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-import java.lang.reflect.Type;
-
-class Result {
-    private static final HttpClient CLIENT = HttpClient.newHttpClient();
-    private static final Gson GSON = new Gson();
-    private static final Type MAP_TYPE = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
-
-    public static int getPages(String uri) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
-        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
-        Map&lt;String, Object&gt; map = GSON.fromJson(response.body(), MAP_TYPE);
-        return ((Number) map.get("total_pages")).intValue();
-    }
-
-    @SuppressWarnings("unchecked")
-    public static List&lt;Map&lt;String, Object&gt;&gt; getData(String uri) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).GET().build();
-        HttpResponse&lt;String&gt; response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
-        Map&lt;String, Object&gt; map = GSON.fromJson(response.body(), MAP_TYPE);
-        return (List&lt;Map&lt;String, Object&gt;&gt;) map.get("data");
-    }
-
-    public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
-        String encodedCity = URLEncoder.encode(city, StandardCharsets.UTF_8);
-        String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city=" + encodedCity;
-
-        int pages = getPages(baseUrl);
-        List&lt;String&gt; result = new ArrayList&lt;&gt;();
-
-        for (int i = 1; i &lt;= pages; i++) {
-            List&lt;Map&lt;String, Object&gt;&gt; records = getData(baseUrl + "&amp;page=" + i);
-            for (Map&lt;String, Object&gt; r : records) {
-                int estimatedCost = ((Number) r.get("estimated_cost")).intValue();
-                if (estimatedCost &lt;= maxCost) {
-                    result.add(r.get("name").toString());
-                }
-            }
-        }
-
-        return result;
-    }
-}</code></pre>
-
-                <div class="approach-title">Approach 2: Zero-External-Dependency <code>org.json.simple</code> Parser</div>
-                <pre><code>import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-
-public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
-    String encodedCity = URLEncoder.encode(city, StandardCharsets.UTF_8);
-    String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city=" + encodedCity;
-
-    HttpClient client = HttpClient.newHttpClient();
-    JSONParser parser = new JSONParser();
+    int pages = getPages(baseUrl);
     List&lt;String&gt; result = new ArrayList&lt;&gt;();
 
-    int page = 1;
-    long totalPages = 1;
-    while (page &lt;= totalPages) {
-        HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + "&amp;page=" + page)).GET().build();
-        String body = client.send(req, HttpResponse.BodyHandlers.ofString()).body();
-        JSONObject json = (JSONObject) parser.parse(body);
-
-        totalPages = (Long) json.get("total_pages");
-        JSONArray data = (JSONArray) json.get("data");
-        for (Object item : data) {
-            JSONObject outlet = (JSONObject) item;
-            long cost = (Long) outlet.get("estimated_cost");
+    for (int i = 1; i &lt;= pages; i++) {
+        for (Map&lt;String, Object&gt; r : getData(baseUrl + "&amp;page=" + i)) {
+            int cost = ((Number) r.get("estimated_cost")).intValue();
             if (cost &lt;= maxCost) {
-                result.add((String) outlet.get("name"));
+                result.add(r.get("name").toString());
             }
         }
-        page++;
     }
     return result;
 }</code></pre>
 
-                <h3>Important Points</h3>
-                <div class="points-box">
-                    <ul>
-                        <li><strong>Gson vs. <code>json-simple</code> Number Types:</strong> Gson parses untyped JSON numbers as <code>Double</code>, whereas <code>org.json.simple</code> parses integer JSON numbers as <code>Long</code>. Casting via <code>((Number) val).intValue()</code> works safely with both!</li>
-                        <li><strong>Single <code>HttpClient</code> Instance:</strong> Declare <code>HttpClient</code> as a <code>static final</code> field so HTTP/2 connection pooling is reused across all paginated requests.</li>
-                    </ul>
+                <div class="info-box muted-border">
+                    <strong>Key Notes:</strong> <code>?</code> starts the query string (first parameter); <code>&amp;</code> separates every subsequent parameter.
                 </div>
             </section>
         </div>
 
-        <!-- Bottom Pagination Bar -->
-        <div class="pagination-bar bottom" id="api-pagination-bottom">
+        <div class="pagination-bar bottom">
             <div class="page-numbers">
                 <button class="page-btn" id="api-prev-bottom" onclick="changePage('api', currentApiPage - 1)">&larr; Prev</button>
                 <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
@@ -1581,31 +931,30 @@ public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost
                 <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
                 <button class="page-btn" id="api-next-bottom" onclick="changePage('api', currentApiPage + 1)">Next &rarr;</button>
             </div>
-            <span class="page-status" id="api-status-bottom">Page 1 of 4</span>
+            <span class="page-status" id="api-status-bottom">1 / 4</span>
         </div>
     </div>
 </div>
 
 <script>
+    let currentSqlPage = 1;
     let currentJavaPage = 1;
-    const totalJavaPages = 5;
-
     let currentApiPage = 1;
-    const totalApiPages = 4;
+    const pageTotals = { sql: 5, java: 5, api: 4 };
 
     function switchTab(tabId) {
         document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-
         document.getElementById(tabId).classList.add('active');
         document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
     }
 
     function changePage(section, page) {
-        const total = section === 'java' ? totalJavaPages : totalApiPages;
+        const total = pageTotals[section];
         if (page < 1 || page > total) return;
 
-        if (section === 'java') currentJavaPage = page;
+        if (section === 'sql') currentSqlPage = page;
+        else if (section === 'java') currentJavaPage = page;
         else currentApiPage = page;
 
         document.querySelectorAll(`.${section}-page`).forEach(p => p.classList.remove('active'));
@@ -1620,11 +969,11 @@ public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost
         document.getElementById(`${section}-next-top`).disabled = (page === total);
         document.getElementById(`${section}-next-bottom`).disabled = (page === total);
 
-        document.getElementById(`${section}-status-top`).textContent = `Page ${page} of ${total}`;
-        document.getElementById(`${section}-status-bottom`).textContent = `Page ${page} of ${total}`;
+        document.getElementById(`${section}-status-top`).textContent = `${page} / ${total}`;
+        document.getElementById(`${section}-status-bottom`).textContent = `${page} / ${total}`;
     }
 
-    // Initialize button states on load
+    changePage('sql', 1);
     changePage('java', 1);
     changePage('api', 1);
 </script>
