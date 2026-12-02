@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,14 +23,24 @@
             --syn-type: #ffa657;
 
             /* Rainbow Depth Colors (Outer Shell -> Inner Shells) */
-            --depth-0: #e5c07b; /* Level 1 (Outermost): Gold */
-            --depth-1: #61afef; /* Level 2: Sky Blue */
-            --depth-2: #c678dd; /* Level 3: Purple */
-            --depth-3: #56b6c2; /* Level 4: Cyan */
-            --depth-4: #98c379; /* Level 5: Soft Green */
-            --depth-5: #e06c75; /* Level 6: Coral Red */
+            --depth-0: #e5c07b;
+            /* Level 1 (Outermost): Gold */
+            --depth-1: #61afef;
+            /* Level 2: Sky Blue */
+            --depth-2: #c678dd;
+            /* Level 3: Purple */
+            --depth-3: #56b6c2;
+            /* Level 4: Cyan */
+            --depth-4: #98c379;
+            /* Level 5: Soft Green */
+            --depth-5: #e06c75;
+            /* Level 6: Coral Red */
         }
-        * { box-sizing: border-box; }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
@@ -39,21 +50,25 @@
             padding: 1.25rem 0.85rem 3rem;
             -webkit-text-size-adjust: 100%;
         }
+
         .container {
             max-width: 920px;
             margin: 0 auto;
         }
+
         header {
             border-bottom: 1px solid var(--border);
             padding-bottom: 0.9rem;
             margin-bottom: 1.1rem;
         }
+
         h1 {
             margin: 0 0 0.25rem;
             font-size: 1.45rem;
             font-weight: 700;
             color: var(--text);
         }
+
         .subtitle {
             color: var(--muted);
             font-size: 0.88rem;
@@ -69,6 +84,7 @@
             font-size: 0.78rem;
             color: var(--muted);
         }
+
         .legend-item {
             display: inline-flex;
             align-items: center;
@@ -89,7 +105,11 @@
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
-        .tabs-bar::-webkit-scrollbar { display: none; }
+
+        .tabs-bar::-webkit-scrollbar {
+            display: none;
+        }
+
         .tab-btn {
             flex: 1 0 auto;
             background: var(--surface);
@@ -103,17 +123,25 @@
             text-align: center;
             transition: border-color 0.15s, color 0.15s, background 0.15s;
         }
+
         .tab-btn:hover {
             color: var(--text);
             border-color: var(--muted);
         }
+
         .tab-btn.active {
             background: rgba(88, 166, 255, 0.12);
             color: var(--accent);
             border-color: var(--accent);
         }
-        .tab-section { display: none; }
-        .tab-section.active { display: block; }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
 
         /* Pagination Bar */
         .pagination-bar {
@@ -127,10 +155,12 @@
             padding: 0.55rem 0.75rem;
             margin-bottom: 1rem;
         }
+
         .pagination-bar.bottom {
             margin-top: 1rem;
             margin-bottom: 0;
         }
+
         .page-numbers {
             display: flex;
             align-items: center;
@@ -139,7 +169,11 @@
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
-        .page-numbers::-webkit-scrollbar { display: none; }
+
+        .page-numbers::-webkit-scrollbar {
+            display: none;
+        }
+
         .page-btn {
             background: var(--bg);
             color: var(--muted);
@@ -153,19 +187,23 @@
             min-height: 34px;
             transition: border-color 0.15s, color 0.15s, background 0.15s;
         }
+
         .page-btn:hover:not(:disabled) {
             color: var(--text);
             border-color: var(--muted);
         }
+
         .page-btn.active {
             background: var(--accent);
             color: #0d1117;
             border-color: var(--accent);
         }
+
         .page-btn:disabled {
             opacity: 0.38;
             cursor: not-allowed;
         }
+
         .page-status {
             font-size: 0.8rem;
             color: var(--muted);
@@ -180,6 +218,7 @@
             border-radius: 10px;
             padding: 1.25rem;
         }
+
         .problem-card h2 {
             margin: 0 0 0.65rem;
             padding-bottom: 0.65rem;
@@ -188,6 +227,7 @@
             color: var(--text);
             line-height: 1.35;
         }
+
         .badge {
             display: inline-block;
             background: rgba(88, 166, 255, 0.14);
@@ -199,7 +239,12 @@
             margin-right: 0.45rem;
             vertical-align: middle;
         }
-        p { margin: 0 0 0.75rem; font-size: 0.94rem; }
+
+        p {
+            margin: 0 0 0.75rem;
+            font-size: 0.94rem;
+        }
+
         .info-box {
             background: var(--bg);
             border: 1px solid var(--border);
@@ -209,9 +254,11 @@
             margin: 0.65rem 0;
             font-size: 0.9rem;
         }
+
         .info-box.muted-border {
             border-left-color: var(--muted);
         }
+
         .approach-header {
             display: flex;
             flex-wrap: wrap;
@@ -220,18 +267,21 @@
             gap: 0.5rem;
             margin: 1rem 0 0.35rem;
         }
+
         .approach-title-wrap {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 0.45rem;
         }
+
         .approach-title {
             font-weight: 600;
             font-size: 0.9rem;
             color: var(--text);
             margin: 0;
         }
+
         .tag-pill {
             display: inline-block;
             background: rgba(139, 148, 158, 0.12);
@@ -243,10 +293,12 @@
             font-weight: 600;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
+
         .code-actions {
             display: flex;
             gap: 0.35rem;
         }
+
         .mini-btn {
             background: var(--bg);
             color: var(--muted);
@@ -259,14 +311,17 @@
             white-space: nowrap;
             transition: color 0.15s, border-color 0.15s;
         }
+
         .mini-btn:hover {
             color: var(--text);
             border-color: var(--muted);
         }
+
         .mini-btn.copied {
             color: #3fb950;
             border-color: #3fb950;
         }
+
         pre {
             position: relative;
             background: var(--code-bg);
@@ -276,24 +331,25 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             margin: 0.25rem 0 0.9rem;
-            /* Subtle 4-space vertical indentation guides */
-            background-image: repeating-linear-gradient(
-                to right,
-                transparent 0,
-                transparent calc(4ch - 1px),
-                rgba(48, 54, 61, 0.42) calc(4ch - 1px),
-                rgba(48, 54, 61, 0.42) 4ch
-            );
+            background-image: repeating-linear-gradient(to right,
+                    transparent 0,
+                    transparent calc(4ch - 1px),
+                    rgba(48, 54, 61, 0.42) calc(4ch - 1px),
+                    rgba(48, 54, 61, 0.42) 4ch);
             background-position: 0.85rem 0;
             background-origin: content-box;
         }
+
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.82rem;
             line-height: 1.54;
             color: #c9d1d9;
         }
-        p code, li code, .approach-title code {
+
+        p code,
+        li code,
+        .approach-title code {
             background: var(--bg);
             border: 1px solid var(--border);
             padding: 0.08rem 0.32rem;
@@ -303,19 +359,58 @@
         }
 
         /* Syntax Highlighting Classes */
-        .tok-kw   { color: var(--syn-kw); font-weight: 600; }
-        .tok-type { color: var(--syn-type); }
-        .tok-str  { color: var(--syn-str); }
-        .tok-num  { color: var(--syn-num); }
-        .tok-cmt  { color: var(--syn-cmt); font-style: italic; }
+        .tok-kw {
+            color: var(--syn-kw);
+            font-weight: 600;
+        }
+
+        .tok-type {
+            color: var(--syn-type);
+        }
+
+        .tok-str {
+            color: var(--syn-str);
+        }
+
+        .tok-num {
+            color: var(--syn-num);
+        }
+
+        .tok-cmt {
+            color: var(--syn-cmt);
+            font-style: italic;
+        }
 
         /* Rainbow Depth Bracket Coloring */
-        .brk-d0 { color: var(--depth-0); font-weight: 700; }
-        .brk-d1 { color: var(--depth-1); font-weight: 700; }
-        .brk-d2 { color: var(--depth-2); font-weight: 700; }
-        .brk-d3 { color: var(--depth-3); font-weight: 700; }
-        .brk-d4 { color: var(--depth-4); font-weight: 700; }
-        .brk-d5 { color: var(--depth-5); font-weight: 700; }
+        .brk-d0 {
+            color: var(--depth-0);
+            font-weight: 700;
+        }
+
+        .brk-d1 {
+            color: var(--depth-1);
+            font-weight: 700;
+        }
+
+        .brk-d2 {
+            color: var(--depth-2);
+            font-weight: 700;
+        }
+
+        .brk-d3 {
+            color: var(--depth-3);
+            font-weight: 700;
+        }
+
+        .brk-d4 {
+            color: var(--depth-4);
+            font-weight: 700;
+        }
+
+        .brk-d5 {
+            color: var(--depth-5);
+            font-weight: 700;
+        }
 
         .brk-toggle {
             cursor: pointer;
@@ -324,9 +419,11 @@
             transition: background 0.12s;
             user-select: none;
         }
+
         .brk-toggle:hover {
             background: rgba(255, 255, 255, 0.14);
         }
+
         .brk-placeholder {
             display: inline-block;
             background: rgba(88, 166, 255, 0.12);
@@ -339,98 +436,155 @@
             cursor: pointer;
             user-select: none;
         }
+
         .brk-placeholder:hover {
             color: var(--text);
             border-color: var(--accent);
         }
+
         .brk-hidden {
             display: none;
         }
+
         .brk-pair-hover {
             background: rgba(255, 255, 255, 0.2);
             outline: 1px solid currentColor;
             border-radius: 3px;
         }
 
-        .sql-page, .java-page, .api-page { display: none; }
-        .sql-page.active, .java-page.active, .api-page.active { display: block; }
+        .sql-page,
+        .java-page,
+        .api-page {
+            display: none;
+        }
+
+        .sql-page.active,
+        .java-page.active,
+        .api-page.active {
+            display: block;
+        }
 
         /* Mobile Adjustments */
         @media (max-width: 640px) {
-            body { padding: 0.85rem 0.6rem 2.25rem; }
-            h1 { font-size: 1.25rem; }
-            .subtitle { font-size: 0.82rem; }
-            .tab-btn { padding: 0.55rem 0.75rem; font-size: 0.84rem; }
-            .problem-card { padding: 0.95rem; }
-            .problem-card h2 { font-size: 1.05rem; }
-            .pagination-bar { padding: 0.5rem 0.6rem; }
-            .page-btn { padding: 0.45rem 0.7rem; font-size: 0.8rem; min-height: 36px; }
-            pre { padding: 0.7rem; background-position: 0.7rem 0; }
-            code { font-size: 0.78rem; }
+            body {
+                padding: 0.85rem 0.6rem 2.25rem;
+            }
+
+            h1 {
+                font-size: 1.25rem;
+            }
+
+            .subtitle {
+                font-size: 0.82rem;
+            }
+
+            .tab-btn {
+                padding: 0.55rem 0.75rem;
+                font-size: 0.84rem;
+            }
+
+            .problem-card {
+                padding: 0.95rem;
+            }
+
+            .problem-card h2 {
+                font-size: 1.05rem;
+            }
+
+            .pagination-bar {
+                padding: 0.5rem 0.6rem;
+            }
+
+            .page-btn {
+                padding: 0.45rem 0.7rem;
+                font-size: 0.8rem;
+                min-height: 36px;
+            }
+
+            pre {
+                padding: 0.7rem;
+                background-position: 0.7rem 0;
+            }
+
+            code {
+                font-size: 0.78rem;
+            }
         }
     </style>
 </head>
+
 <body>
-<div class="container" id="swipe-container">
-    <header>
-        <h1>Technical Assessment Study Guide</h1>
-        <p class="subtitle">Click any <code>{ }</code> or <code>( )</code> to fold blocks &middot; Use <code>&larr;</code>/<code>&rarr;</code> keys or swipe to flip pages.</p>
-        <div class="legend-bar" aria-label="Nesting Depth Color Legend">
-            <span class="legend-item">
-                <span class="brk-d0">(</span><span class="brk-d1">(</span><span class="brk-d2">(</span><span class="brk-d3">(</span><span class="brk-d4">(</span><span class="brk-d5">(</span>
-                &nbsp;Outer &rarr; Inner Depth&nbsp;
-                <span class="brk-d5">)</span><span class="brk-d4">)</span><span class="brk-d3">)</span><span class="brk-d2">)</span><span class="brk-d1">)</span><span class="brk-d0">)</span>
-            </span>
-            <span class="legend-item"><span class="brk-d0">L1</span> &rarr; <span class="brk-d1">L2</span> &rarr; <span class="brk-d2">L3</span> &rarr; <span class="brk-d3">L4</span> &rarr; <span class="brk-d4">L5</span> &rarr; <span class="brk-d5">L6</span></span>
-        </div>
-    </header>
-
-    <!-- Main Subject Tabs -->
-    <nav class="tabs-bar" aria-label="Subject Sections">
-        <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5)</button>
-        <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5)</button>
-        <button class="tab-btn" data-tab="api-tab" onclick="switchTab('api-tab')">Java REST APIs (4)</button>
-    </nav>
-
-    <!-- ========================================================= -->
-    <!-- TAB 1: POSTGRESQL SECTION                                 -->
-    <!-- ========================================================= -->
-    <div id="sql-tab" class="tab-section active">
-        <div class="pagination-bar">
-            <div class="page-numbers">
-                <button class="page-btn" id="sql-prev-top" onclick="changePage('sql', currentPages.sql - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
-                <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
-                <button class="page-btn" id="sql-next-top" onclick="changePage('sql', currentPages.sql + 1)">Next &rarr;</button>
+    <div class="container" id="swipe-container">
+        <header>
+            <h1>Technical Assessment Study Guide</h1>
+            <p class="subtitle">Click any <code>{ }</code> or <code>( )</code> to fold blocks &middot; Use
+                <code>&larr;</code>/<code>&rarr;</code> keys or swipe to flip pages.</p>
+            <div class="legend-bar" aria-label="Nesting Depth Color Legend">
+                <span class="legend-item">
+                    <span class="brk-d0">(</span><span class="brk-d1">(</span><span class="brk-d2">(</span><span
+                        class="brk-d3">(</span><span class="brk-d4">(</span><span class="brk-d5">(</span>
+                    &nbsp;Outer &rarr; Inner Depth&nbsp;
+                    <span class="brk-d5">)</span><span class="brk-d4">)</span><span class="brk-d3">)</span><span
+                        class="brk-d2">)</span><span class="brk-d1">)</span><span class="brk-d0">)</span>
+                </span>
+                <span class="legend-item"><span class="brk-d0">L1</span> &rarr; <span class="brk-d1">L2</span> &rarr;
+                    <span class="brk-d2">L3</span> &rarr; <span class="brk-d3">L4</span> &rarr; <span
+                        class="brk-d4">L5</span> &rarr; <span class="brk-d5">L6</span></span>
             </div>
-            <span class="page-status" id="sql-status-top">1 / 5</span>
-        </div>
+        </header>
 
-        <!-- SQL 1 -->
-        <div class="sql-page active" id="sql-page-1">
-            <section class="problem-card">
-                <h2><span class="badge">SQL 1</span>Debit &amp; Credit Report</h2>
-                <p>Sum positive (<code>credit</code>) and parenthesized negative (<code>debit</code>, e.g. <code>(8898.66)</code>) transactions per account.</p>
-                <div class="info-box">
-                    <strong>Tables:</strong> <code>accounts(id, iban)</code>, <code>transactions(account_id, amount)</code><br>
-                    <strong>Output:</strong> <code>iban | debit | credit</code> (2 decimals, no commas, <code>ORDER BY iban ASC</code>)
-                </div>
+        <!-- Main Subject Tabs -->
+        <nav class="tabs-bar" aria-label="Subject Sections">
+            <button class="tab-btn active" data-tab="sql-tab" onclick="switchTab('sql-tab')">PostgreSQL (5)</button>
+            <button class="tab-btn" data-tab="java-tab" onclick="switchTab('java-tab')">Java Algorithms (5)</button>
+            <button class="tab-btn" data-tab="api-tab" onclick="switchTab('api-tab')">Java REST APIs (4)</button>
+        </nav>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> + <code>TRIM()</code></span>
-                        <span class="tag-pill">PostgreSQL Idiomatic</span>
-                    </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
+        <!-- ========================================================= -->
+        <!-- TAB 1: POSTGRESQL SECTION                                 -->
+        <!-- ========================================================= -->
+        <div id="sql-tab" class="tab-section active">
+            <div class="pagination-bar">
+                <div class="page-numbers">
+                    <button class="page-btn" id="sql-prev-top" onclick="changePage('sql', currentPages.sql - 1)">&larr;
+                        Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
+                    <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
+                    <button class="page-btn" id="sql-next-top" onclick="changePage('sql', currentPages.sql + 1)">Next
+                        &rarr;</button>
                 </div>
-                <pre data-lang="sql"><code>SELECT 
+                <span class="page-status" id="sql-status-top">1 / 5</span>
+            </div>
+
+            <!-- SQL 1 -->
+            <div class="sql-page active" id="sql-page-1">
+                <section class="problem-card">
+                    <h2><span class="badge">SQL 1</span>Debit &amp; Credit Report</h2>
+                    <p>Sum positive (<code>credit</code>) and parenthesized negative (<code>debit</code>, e.g.
+                        <code>(8898.66)</code>) transactions per account.</p>
+                    <div class="info-box">
+                        <strong>Tables:</strong> <code>accounts(id, iban)</code>,
+                        <code>transactions(account_id, amount)</code><br>
+                        <strong>Output:</strong> <code>iban | debit | credit</code> (2 decimals, no commas,
+                        <code>ORDER BY iban ASC</code>)
+                    </div>
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: <code>FILTER (WHERE ...)</code> +
+                                <code>TRIM()</code></span>
+                            <span class="tag-pill">PostgreSQL Idiomatic</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="sql"><code>SELECT 
     a.iban,
     COALESCE(
         SUM(TRIM(BOTH '()' FROM t.amount)::NUMERIC(15,2))
@@ -447,18 +601,19 @@ LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Standard <code>CASE WHEN</code> + <code>REPLACE()</code></span>
-                        <span class="tag-pill">ANSI SQL</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Standard <code>CASE WHEN</code> +
+                                <code>REPLACE()</code></span>
+                            <span class="tag-pill">ANSI SQL</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="sql"><code>SELECT 
+                    <pre data-lang="sql"><code>SELECT 
     a.iban,
     COALESCE(
         SUM(
@@ -483,34 +638,38 @@ LEFT JOIN transactions t ON a.id = t.account_id
 GROUP BY a.id, a.iban
 ORDER BY a.iban ASC;</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Use <code>LEFT JOIN</code> + <code>COALESCE(..., 0.00)</code> for accounts with zero transactions, and cast to <code>NUMERIC(15,2)</code> instead of <code>TO_CHAR</code> to avoid thousands commas.
-                </div>
-            </section>
-        </div>
-
-        <!-- SQL 2 -->
-        <div class="sql-page" id="sql-page-2">
-            <section class="problem-card">
-                <h2><span class="badge">SQL 2</span>Warehouse Stock &amp; Returns</h2>
-                <p>Report total stock and July 2023 return count for every product.</p>
-                <div class="info-box">
-                    <strong>Tables:</strong> <code>products(id, title)</code>, <code>stocks(product_id, quantity)</code>, <code>returns(product_id, dt)</code><br>
-                    <strong>Output:</strong> <code>id | title | total_stock | total_returns</code> (<code>ORDER BY id ASC</code>)
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code></span>
-                        <span class="tag-pill">Pre-Aggregated CTE</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Use <code>LEFT JOIN</code> + <code>COALESCE(..., 0.00)</code> for
+                        accounts with zero transactions, and cast to <code>NUMERIC(15,2)</code> instead of
+                        <code>TO_CHAR</code> to avoid thousands commas.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- SQL 2 -->
+            <div class="sql-page" id="sql-page-2">
+                <section class="problem-card">
+                    <h2><span class="badge">SQL 2</span>Warehouse Stock &amp; Returns</h2>
+                    <p>Report total stock and July 2023 return count for every product.</p>
+                    <div class="info-box">
+                        <strong>Tables:</strong> <code>products(id, title)</code>,
+                        <code>stocks(product_id, quantity)</code>, <code>returns(product_id, dt)</code><br>
+                        <strong>Output:</strong> <code>id | title | total_stock | total_returns</code>
+                        (<code>ORDER BY id ASC</code>)
                     </div>
-                </div>
-                <pre data-lang="sql"><code>WITH stock_totals AS (
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Separate CTEs + <code>LEFT JOIN</code></span>
+                            <span class="tag-pill">Pre-Aggregated CTE</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="sql"><code>WITH stock_totals AS (
     SELECT product_id, SUM(quantity) AS total_stock
     FROM stocks
     GROUP BY product_id
@@ -529,18 +688,18 @@ LEFT JOIN stock_totals s ON p.id = s.product_id
 LEFT JOIN july_returns r ON p.id = r.product_id
 ORDER BY p.id ASC;</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: <code>LATERAL</code> Joins</span>
-                        <span class="tag-pill">Per-Row Subquery</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: <code>LATERAL</code> Joins</span>
+                            <span class="tag-pill">Per-Row Subquery</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="sql"><code>SELECT p.id, p.title,
+                    <pre data-lang="sql"><code>SELECT p.id, p.title,
     COALESCE(s.total_stock, 0) AS total_stock,
     COALESCE(r.total_returns, 0) AS total_returns
 FROM products p
@@ -556,34 +715,38 @@ LEFT JOIN LATERAL (
 ) r ON TRUE
 ORDER BY p.id ASC;</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Never join <code>stocks</code> and <code>returns</code> directly before aggregating—that creates a Cartesian product that inflates sums and counts.
-                </div>
-            </section>
-        </div>
-
-        <!-- SQL 3 -->
-        <div class="sql-page" id="sql-page-3">
-            <section class="problem-card">
-                <h2><span class="badge">SQL 3</span>Customer Ranking Report</h2>
-                <p>Top 3 merchants in <code>sell</code> and <code>buy</code> for June 2022 with at least 2 deals.</p>
-                <div class="info-box">
-                    <strong>Tables:</strong> <code>profiles(id, first_name, last_name, email)</code>, <code>deals(profile_id, type, dt, amount)</code><br>
-                    <strong>Output:</strong> <code>type | name | deals | total</code> (<code>First Last &lt;email&gt;</code>, <code>ORDER BY type DESC, total DESC</code>)
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: <code>ROW_NUMBER()</code> Window Function</span>
-                        <span class="tag-pill">Top-N Per Group</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Never join <code>stocks</code> and <code>returns</code> directly
+                        before aggregating—that creates a Cartesian product that inflates sums and counts.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- SQL 3 -->
+            <div class="sql-page" id="sql-page-3">
+                <section class="problem-card">
+                    <h2><span class="badge">SQL 3</span>Customer Ranking Report</h2>
+                    <p>Top 3 merchants in <code>sell</code> and <code>buy</code> for June 2022 with at least 2 deals.
+                    </p>
+                    <div class="info-box">
+                        <strong>Tables:</strong> <code>profiles(id, first_name, last_name, email)</code>,
+                        <code>deals(profile_id, type, dt, amount)</code><br>
+                        <strong>Output:</strong> <code>type | name | deals | total</code>
+                        (<code>First Last &lt;email&gt;</code>, <code>ORDER BY type DESC, total DESC</code>)
                     </div>
-                </div>
-                <pre data-lang="sql"><code>WITH ranked AS (
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: <code>ROW_NUMBER()</code> Window Function</span>
+                            <span class="tag-pill">Top-N Per Group</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="sql"><code>WITH ranked AS (
     SELECT d.type,
         CONCAT(p.first_name, ' ', p.last_name, ' &lt;', p.email, '&gt;') AS name,
         COUNT(*) AS deals,
@@ -603,18 +766,19 @@ FROM ranked
 WHERE rn &lt;= 3
 ORDER BY type DESC, total DESC;</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: <code>UNION ALL</code> + <code>LIMIT 3</code></span>
-                        <span class="tag-pill">Per-Category Limit</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: <code>UNION ALL</code> +
+                                <code>LIMIT 3</code></span>
+                            <span class="tag-pill">Per-Category Limit</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="sql"><code>(
+                    <pre data-lang="sql"><code>(
     SELECT d.type, CONCAT(p.first_name,' ',p.last_name,' &lt;',p.email,'&gt;') AS name,
         COUNT(*) AS deals, SUM(d.amount)::NUMERIC(15,2) AS total
     FROM profiles p JOIN deals d ON p.id = d.profile_id
@@ -635,34 +799,41 @@ UNION ALL
 )
 ORDER BY type DESC, total DESC;</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Use <code>ROW_NUMBER()</code> (not <code>RANK()</code>) to strictly cap each category at 3 rows, and include <code>p.id</code> in <code>GROUP BY</code> in case two profiles share a name.
-                </div>
-            </section>
-        </div>
-
-        <!-- SQL 4 -->
-        <div class="sql-page" id="sql-page-4">
-            <section class="problem-card">
-                <h2><span class="badge">SQL 4</span>E-commerce Sales &amp; Purchases</h2>
-                <p>Top 3 products by rounded average order price in February 2024 for both <code>Buy</code> and <code>Sell</code> orders.</p>
-                <div class="info-box">
-                    <strong>Tables:</strong> <code>buy_orders(product_name, dt, price)</code>, <code>sell_orders(product_name, dt, price)</code><br>
-                    <strong>Output:</strong> <code>order_type | product_name | total_orders | average_order_price</code> (<code>ORDER BY order_type ASC, average_order_price DESC</code>)
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: <code>UNION ALL</code> + <code>ROW_NUMBER()</code></span>
-                        <span class="tag-pill">Single Pass</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Use <code>ROW_NUMBER()</code> (not <code>RANK()</code>) to strictly
+                        cap each category at 3 rows, and include <code>p.id</code> in <code>GROUP BY</code> in case two
+                        profiles share a name.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- SQL 4 -->
+            <div class="sql-page" id="sql-page-4">
+                <section class="problem-card">
+                    <h2><span class="badge">SQL 4</span>E-commerce Sales &amp; Purchases</h2>
+                    <p>Top 3 products by rounded average order price in February 2024 for both <code>Buy</code> and
+                        <code>Sell</code> orders.</p>
+                    <div class="info-box">
+                        <strong>Tables:</strong> <code>buy_orders(product_name, dt, price)</code>,
+                        <code>sell_orders(product_name, dt, price)</code><br>
+                        <strong>Output:</strong>
+                        <code>order_type | product_name | total_orders | average_order_price</code>
+                        (<code>ORDER BY order_type ASC, average_order_price DESC</code>)
                     </div>
-                </div>
-                <pre data-lang="sql"><code>WITH all_orders AS (
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: <code>UNION ALL</code> +
+                                <code>ROW_NUMBER()</code></span>
+                            <span class="tag-pill">Single Pass</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="sql"><code>WITH all_orders AS (
     SELECT 'Buy' AS order_type, product_name, price
     FROM buy_orders WHERE dt LIKE '2024-02%'
     UNION ALL
@@ -684,18 +855,18 @@ FROM ranked
 WHERE rn &lt;= 3
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Separate <code>LIMIT 3</code> Queries</span>
-                        <span class="tag-pill">Independent Subqueries</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Separate <code>LIMIT 3</code> Queries</span>
+                            <span class="tag-pill">Independent Subqueries</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="sql"><code>(
+                    <pre data-lang="sql"><code>(
     SELECT 'Buy' AS order_type, product_name, COUNT(*) AS total_orders,
         ROUND(AVG(price),2)::NUMERIC(15,2) AS average_order_price
     FROM buy_orders WHERE dt LIKE '2024-02%'
@@ -710,34 +881,38 @@ UNION ALL
 )
 ORDER BY order_type ASC, average_order_price DESC;</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Always use <code>UNION ALL</code> instead of <code>UNION</code> so identical orders (same product and price) aren't deduplicated before counting.
-                </div>
-            </section>
-        </div>
-
-        <!-- SQL 5 -->
-        <div class="sql-page" id="sql-page-5">
-            <section class="problem-card">
-                <h2><span class="badge">SQL 5</span>Dialer Application Top Calls</h2>
-                <p>Return the 3 longest individual <code>incoming</code> and <code>outgoing</code> calls with name as <code>Last First</code> and duration as <code>HH:MM:SS</code>.</p>
-                <div class="info-box">
-                    <strong>Tables:</strong> <code>contacts(id, first_name, last_name, phone)</code>, <code>calls(contact_id, type, duration)</code><br>
-                    <strong>Output:</strong> <code>type | full_name | phone | duration</code> (<code>ORDER BY type ASC, duration DESC</code>)
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code></span>
-                        <span class="tag-pill">Supports 24h+</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Always use <code>UNION ALL</code> instead of <code>UNION</code> so
+                        identical orders (same product and price) aren't deduplicated before counting.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- SQL 5 -->
+            <div class="sql-page" id="sql-page-5">
+                <section class="problem-card">
+                    <h2><span class="badge">SQL 5</span>Dialer Application Top Calls</h2>
+                    <p>Return the 3 longest individual <code>incoming</code> and <code>outgoing</code> calls with name
+                        as <code>Last First</code> and duration as <code>HH:MM:SS</code>.</p>
+                    <div class="info-box">
+                        <strong>Tables:</strong> <code>contacts(id, first_name, last_name, phone)</code>,
+                        <code>calls(contact_id, type, duration)</code><br>
+                        <strong>Output:</strong> <code>type | full_name | phone | duration</code>
+                        (<code>ORDER BY type ASC, duration DESC</code>)
                     </div>
-                </div>
-                <pre data-lang="sql"><code>WITH ranked AS (
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Arithmetic Division + <code>LPAD()</code></span>
+                            <span class="tag-pill">Supports 24h+</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="sql"><code>WITH ranked AS (
     SELECT ca.type,
         CONCAT(co.last_name, ' ', co.first_name) AS full_name,
         co.phone,
@@ -759,18 +934,19 @@ FROM ranked
 WHERE rn &lt;= 3
 ORDER BY type ASC, raw_sec DESC;</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: <code>MAKE_INTERVAL()</code> + <code>TO_CHAR()</code></span>
-                        <span class="tag-pill">PostgreSQL Built-in</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: <code>MAKE_INTERVAL()</code> +
+                                <code>TO_CHAR()</code></span>
+                            <span class="tag-pill">PostgreSQL Built-in</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="sql"><code>WITH ranked AS (
+                    <pre data-lang="sql"><code>WITH ranked AS (
     SELECT ca.type,
         CONCAT(co.last_name, ' ', co.first_name) AS full_name,
         co.phone,
@@ -788,65 +964,73 @@ FROM ranked
 WHERE rn &lt;= 3
 ORDER BY type ASC, raw_sec DESC;</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Do not <code>GROUP BY</code> contact (one person can have multiple top calls), and note the name format is <code>Last First</code>.
-                </div>
-            </section>
-        </div>
-
-        <div class="pagination-bar bottom">
-            <div class="page-numbers">
-                <button class="page-btn" id="sql-prev-bottom" onclick="changePage('sql', currentPages.sql - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
-                <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
-                <button class="page-btn" id="sql-next-bottom" onclick="changePage('sql', currentPages.sql + 1)">Next &rarr;</button>
-            </div>
-            <span class="page-status" id="sql-status-bottom">1 / 5</span>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- TAB 2: JAVA ALGORITHMS SECTION                            -->
-    <!-- ========================================================= -->
-    <div id="java-tab" class="tab-section">
-        <div class="pagination-bar">
-            <div class="page-numbers">
-                <button class="page-btn" id="java-prev-top" onclick="changePage('java', currentPages.java - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
-                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
-                <button class="page-btn" id="java-next-top" onclick="changePage('java', currentPages.java + 1)">Next &rarr;</button>
-            </div>
-            <span class="page-status" id="java-status-top">1 / 5</span>
-        </div>
-
-        <!-- JAVA 1 -->
-        <div class="java-page active" id="java-page-1">
-            <section class="problem-card">
-                <h2><span class="badge">Java 1</span>Minimum Amount</h2>
-                <p>First item is full price; every subsequent item gets a discount equal to the lowest previous price (floored at <code>0</code>).</p>
-                <div class="info-box">
-                    <strong>Signature:</strong> <code>public static long calculateAmount(List&lt;Integer&gt; prices)</code><br>
-                    <strong>Example:</strong> <code>[2, 5, 1, 4]</code> &rarr; <code>2 + (5-2) + 0 + (4-1) = 8</code>
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Single-Pass Running Minimum</span>
-                        <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Do not <code>GROUP BY</code> contact (one person can have multiple
+                        top calls), and note the name format is <code>Last First</code>.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
+                </section>
+            </div>
+
+            <div class="pagination-bar bottom">
+                <div class="page-numbers">
+                    <button class="page-btn" id="sql-prev-bottom"
+                        onclick="changePage('sql', currentPages.sql - 1)">&larr; Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('sql', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('sql', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('sql', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('sql', 4)">4</button>
+                    <button class="page-btn" data-page="5" onclick="changePage('sql', 5)">5</button>
+                    <button class="page-btn" id="sql-next-bottom" onclick="changePage('sql', currentPages.sql + 1)">Next
+                        &rarr;</button>
                 </div>
-                <pre data-lang="java"><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
+                <span class="page-status" id="sql-status-bottom">1 / 5</span>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: JAVA ALGORITHMS SECTION                            -->
+        <!-- ========================================================= -->
+        <div id="java-tab" class="tab-section">
+            <div class="pagination-bar">
+                <div class="page-numbers">
+                    <button class="page-btn" id="java-prev-top"
+                        onclick="changePage('java', currentPages.java - 1)">&larr; Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
+                    <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
+                    <button class="page-btn" id="java-next-top" onclick="changePage('java', currentPages.java + 1)">Next
+                        &rarr;</button>
+                </div>
+                <span class="page-status" id="java-status-top">1 / 5</span>
+            </div>
+
+            <!-- JAVA 1 -->
+            <div class="java-page active" id="java-page-1">
+                <section class="problem-card">
+                    <h2><span class="badge">Java 1</span>Minimum Amount</h2>
+                    <p>First item is full price; every subsequent item gets a discount equal to the lowest previous
+                        price (floored at <code>0</code>).</p>
+                    <div class="info-box">
+                        <strong>Signature:</strong>
+                        <code>public static long calculateAmount(List&lt;Integer&gt; prices)</code><br>
+                        <strong>Example:</strong> <code>[2, 5, 1, 4]</code> &rarr;
+                        <code>2 + (5-2) + 0 + (4-1) = 8</code>
+                    </div>
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Single-Pass Running Minimum</span>
+                            <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
     long totalAmount = 0;
     long minPrice = 0;
 
@@ -864,18 +1048,18 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return totalAmount;
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Explicit <code>Math.max(0L, ...)</code></span>
-                        <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Explicit <code>Math.max(0L, ...)</code></span>
+                            <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
+                    <pre data-lang="java"><code>public static long calculateAmount(List&lt;Integer&gt; prices) {
     long total = prices.get(0);
     long minSoFar = prices.get(0);
     for (int i = 1; i &lt; prices.size(); i++) {
@@ -886,34 +1070,38 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return total;
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Use <code>prices.get(i)</code> (Java <code>List</code> doesn't support <code>[]</code>) and accumulate in <code>long</code> to prevent overflow.
-                </div>
-            </section>
-        </div>
-
-        <!-- JAVA 2 -->
-        <div class="java-page" id="java-page-2">
-            <section class="problem-card">
-                <h2><span class="badge">Java 2</span>Count Binary Substrings</h2>
-                <p>Count contiguous substrings with equal <code>'0'</code>s and <code>'1'</code>s where all <code>'0'</code>s and <code>'1'</code>s are grouped consecutively.</p>
-                <div class="info-box">
-                    <strong>Signature:</strong> <code>public static int getSubstringCount(String s)</code> (1 &le; |s| &le; 10^5)<br>
-                    <strong>Example:</strong> <code>"011001"</code> &rarr; <code>4</code> (<code>"01"</code>, <code>"10"</code>, <code>"1100"</code>, <code>"01"</code>)
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Two-Pointer Run-Length Tracking</span>
-                        <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Use <code>prices.get(i)</code> (Java <code>List</code> doesn't
+                        support <code>[]</code>) and accumulate in <code>long</code> to prevent overflow.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- JAVA 2 -->
+            <div class="java-page" id="java-page-2">
+                <section class="problem-card">
+                    <h2><span class="badge">Java 2</span>Count Binary Substrings</h2>
+                    <p>Count contiguous substrings with equal <code>'0'</code>s and <code>'1'</code>s where all
+                        <code>'0'</code>s and <code>'1'</code>s are grouped consecutively.</p>
+                    <div class="info-box">
+                        <strong>Signature:</strong> <code>public static int getSubstringCount(String s)</code> (1 &le;
+                        |s| &le; 10^5)<br>
+                        <strong>Example:</strong> <code>"011001"</code> &rarr; <code>4</code> (<code>"01"</code>,
+                        <code>"10"</code>, <code>"1100"</code>, <code>"01"</code>)
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static int getSubstringCount(String s) {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Two-Pointer Run-Length Tracking</span>
+                            <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static int getSubstringCount(String s) {
     int ans = 0, previous = 0, current = 1;
 
     for (int i = 1; i &lt; s.length(); i++) {
@@ -929,18 +1117,18 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return ans;
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Group Lengths Array</span>
-                        <span class="tag-pill">O(n) Time &middot; O(n) Space</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Group Lengths Array</span>
+                            <span class="tag-pill">O(n) Time &middot; O(n) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static int getSubstringCount(String s) {
+                    <pre data-lang="java"><code>public static int getSubstringCount(String s) {
     int[] groups = new int[s.length()];
     int idx = 0;
     groups[0] = 1;
@@ -958,34 +1146,37 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return ans;
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Start <code>current = 1</code> because index <code>0</code> is already part of the first run, and use <code>s.charAt(i)</code> instead of <code>s[i]</code>.
-                </div>
-            </section>
-        </div>
-
-        <!-- JAVA 3 -->
-        <div class="java-page" id="java-page-3">
-            <section class="problem-card">
-                <h2><span class="badge">Java 3</span>Subarray Sum</h2>
-                <p>Compute the total sum of elements across every contiguous subarray of <code>arr</code>.</p>
-                <div class="info-box">
-                    <strong>Signature:</strong> <code>public static long subarraySum(List&lt;Integer&gt; arr)</code> (n &le; 2 &times; 10^5)<br>
-                    <strong>Formula:</strong> Each <code>arr[i]</code> appears in <code>(i + 1) * (n - i)</code> subarrays.
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Combinatorial Contribution</span>
-                        <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Start <code>current = 1</code> because index <code>0</code> is
+                        already part of the first run, and use <code>s.charAt(i)</code> instead of <code>s[i]</code>.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- JAVA 3 -->
+            <div class="java-page" id="java-page-3">
+                <section class="problem-card">
+                    <h2><span class="badge">Java 3</span>Subarray Sum</h2>
+                    <p>Compute the total sum of elements across every contiguous subarray of <code>arr</code>.</p>
+                    <div class="info-box">
+                        <strong>Signature:</strong> <code>public static long subarraySum(List&lt;Integer&gt; arr)</code>
+                        (n &le; 2 &times; 10^5)<br>
+                        <strong>Formula:</strong> Each <code>arr[i]</code> appears in <code>(i + 1) * (n - i)</code>
+                        subarrays.
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static long subarraySum(List&lt;Integer&gt; arr) {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Combinatorial Contribution</span>
+                            <span class="tag-pill">O(n) Time &middot; O(1) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static long subarraySum(List&lt;Integer&gt; arr) {
     long totalSum = 0;
     long n = arr.size();
 
@@ -996,52 +1187,56 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return totalSum;
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: <code>IntStream</code></span>
-                        <span class="tag-pill">Functional Style</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: <code>IntStream</code></span>
+                            <span class="tag-pill">Functional Style</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static long subarraySum(List&lt;Integer&gt; arr) {
+                    <pre data-lang="java"><code>public static long subarraySum(List&lt;Integer&gt; arr) {
     long n = arr.size();
     return java.util.stream.IntStream.range(0, arr.size())
             .mapToLong(i -&gt; (long) arr.get(i) * (i + 1) * (n - i))
             .sum();
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Cast <code>(long) arr.get(i)</code> <em>first</em> so <code>(i + 1) * (n - i)</code> evaluates in 64-bit arithmetic without overflowing <code>int</code>.
-                </div>
-            </section>
-        </div>
-
-        <!-- JAVA 4 -->
-        <div class="java-page" id="java-page-4">
-            <section class="problem-card">
-                <h2><span class="badge">Java 4</span>Group Anagrams</h2>
-                <p>Return the number of distinct anagram groups in a list of lowercase words.</p>
-                <div class="info-box">
-                    <strong>Signature:</strong> <code>public static int getGroupedAnagrams(List&lt;String&gt; words)</code><br>
-                    <strong>Example:</strong> <code>["cat", "listen", "silent", "kitten", "salient"]</code> &rarr; <code>4</code>
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Sorted Character Key + <code>HashSet</code></span>
-                        <span class="tag-pill">O(n &middot; K log K)</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Cast <code>(long) arr.get(i)</code> <em>first</em> so
+                        <code>(i + 1) * (n - i)</code> evaluates in 64-bit arithmetic without overflowing
+                        <code>int</code>.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- JAVA 4 -->
+            <div class="java-page" id="java-page-4">
+                <section class="problem-card">
+                    <h2><span class="badge">Java 4</span>Group Anagrams</h2>
+                    <p>Return the number of distinct anagram groups in a list of lowercase words.</p>
+                    <div class="info-box">
+                        <strong>Signature:</strong>
+                        <code>public static int getGroupedAnagrams(List&lt;String&gt; words)</code><br>
+                        <strong>Example:</strong> <code>["cat", "listen", "silent", "kitten", "salient"]</code> &rarr;
+                        <code>4</code>
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Sorted Character Key + <code>HashSet</code></span>
+                            <span class="tag-pill">O(n &middot; K log K)</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
     Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
     for (String word : words) {
         char[] chars = word.toCharArray();
@@ -1051,18 +1246,18 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return uniqueGroups.size();
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Linear Frequency Signature</span>
-                        <span class="tag-pill">O(n &middot; K) Optimal</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Linear Frequency Signature</span>
+                            <span class="tag-pill">O(n &middot; K) Optimal</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
+                    <pre data-lang="java"><code>public static int getGroupedAnagrams(List&lt;String&gt; words) {
     Set&lt;String&gt; uniqueGroups = new HashSet&lt;&gt;();
     for (String word : words) {
         char[] freq = new char[26];
@@ -1074,64 +1269,67 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return uniqueGroups.size();
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Avoid prime multiplication (overflows <code>long</code> at word length 50); sorted strings or <code>char[26]</code> keys have zero collision risk.
-                </div>
-            </section>
-        </div>
-
-        <!-- JAVA 5 -->
-        <div class="java-page" id="java-page-5">
-            <section class="problem-card">
-                <h2><span class="badge">Java 5</span>Diverse Groups (Combinatorics)</h2>
-                <p>Count distinct 3-person groups from <code>m</code> men and <code>w</code> women containing at least 1 man and 1 woman.</p>
-                <div class="info-box">
-                    <strong>Signature:</strong> <code>public static int diverseGroups(int m, int w)</code> (0 &le; m, w &le; 1000)<br>
-                    <strong>Formula:</strong> <code>C(m,2)*C(w,1) + C(m,1)*C(w,2) = (m * w * (m + w - 2)) / 2</code>
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 1: Direct Case Addition</span>
-                        <span class="tag-pill">O(1) Time &middot; O(1) Space</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Avoid prime multiplication (overflows <code>long</code> at word
+                        length 50); sorted strings or <code>char[26]</code> keys have zero collision risk.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- JAVA 5 -->
+            <div class="java-page" id="java-page-5">
+                <section class="problem-card">
+                    <h2><span class="badge">Java 5</span>Diverse Groups (Combinatorics)</h2>
+                    <p>Count distinct 3-person groups from <code>m</code> men and <code>w</code> women containing at
+                        least 1 man and 1 woman.</p>
+                    <div class="info-box">
+                        <strong>Signature:</strong> <code>public static int diverseGroups(int m, int w)</code> (0 &le;
+                        m, w &le; 1000)<br>
+                        <strong>Formula:</strong> <code>C(m,2)*C(w,1) + C(m,1)*C(w,2) = (m * w * (m + w - 2)) / 2</code>
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 1: Direct Case Addition</span>
+                            <span class="tag-pill">O(1) Time &middot; O(1) Space</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
     return ((m * (m - 1) / 2) * w) + (m * (w * (w - 1) / 2));
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 2: Factored Form with Bit-Shift</span>
-                        <span class="tag-pill">O(1) &middot; Minimal Ops</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 2: Factored Form with Bit-Shift</span>
+                            <span class="tag-pill">O(1) &middot; Minimal Ops</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
+                    <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
     return (int) (((long) m * w * (m + w - 2)) &gt;&gt; 1);
 }</code></pre>
 
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Approach 3: Complement Principle</span>
-                        <span class="tag-pill">C(m+w,3) - C(m,3) - C(w,3)</span>
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Approach 3: Complement Principle</span>
+                            <span class="tag-pill">C(m+w,3) - C(m,3) - C(w,3)</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
-                </div>
-                <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
+                    <pre data-lang="java"><code>public static int diverseGroups(int m, int w) {
     long t = (long) m + w;
     long total = t * (t - 1) * (t - 2) / 6;
     long men = (long) m * (m - 1) * (m - 2) / 6;
@@ -1139,64 +1337,74 @@ ORDER BY type ASC, raw_sec DESC;</code></pre>
     return (int) (total - men - women);
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Order doesn't matter (combination), and no <code>if (m &gt;= 2)</code> check is needed because <code>m * (m - 1)</code> automatically evaluates to <code>0</code> when <code>m &lt; 2</code>.
-                </div>
-            </section>
-        </div>
-
-        <div class="pagination-bar bottom">
-            <div class="page-numbers">
-                <button class="page-btn" id="java-prev-bottom" onclick="changePage('java', currentPages.java - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
-                <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
-                <button class="page-btn" id="java-next-bottom" onclick="changePage('java', currentPages.java + 1)">Next &rarr;</button>
-            </div>
-            <span class="page-status" id="java-status-bottom">1 / 5</span>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- TAB 3: JAVA REST API SECTION                            -->
-    <!-- ========================================================= -->
-    <div id="api-tab" class="tab-section">
-        <div class="pagination-bar">
-            <div class="page-numbers">
-                <button class="page-btn" id="api-prev-top" onclick="changePage('api', currentPages.api - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
-                <button class="page-btn" id="api-next-top" onclick="changePage('api', currentPages.api + 1)">Next &rarr;</button>
-            </div>
-            <span class="page-status" id="api-status-top">1 / 4</span>
-        </div>
-
-        <!-- API 1 -->
-        <div class="api-page active" id="api-page-1">
-            <section class="problem-card">
-                <h2><span class="badge">API 1</span>Find Country</h2>
-                <p>Fetch all pages matching <code>region</code> and <code>keyword</code>, sort by <code>population ASC</code> then <code>name ASC</code>, and return <code>"name,population"</code>.</p>
-                <div class="info-box">
-                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/countries/search?region={region}&amp;name={keyword}&amp;page={page}</code><br>
-                    <strong>Note:</strong> Base URL already has <code>?</code>, so append pagination with <code>&amp;page=</code>.
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Java 21 Solution (<code>HttpClient</code> + Gson)</span>
-                        <span class="tag-pill">Multi-Key Comparator</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Order doesn't matter (combination), and no
+                        <code>if (m &gt;= 2)</code> check is needed because <code>m * (m - 1)</code> automatically
+                        evaluates to <code>0</code> when <code>m &lt; 2</code>.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
-                    </div>
+                </section>
+            </div>
+
+            <div class="pagination-bar bottom">
+                <div class="page-numbers">
+                    <button class="page-btn" id="java-prev-bottom"
+                        onclick="changePage('java', currentPages.java - 1)">&larr; Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('java', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('java', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('java', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('java', 4)">4</button>
+                    <button class="page-btn" data-page="5" onclick="changePage('java', 5)">5</button>
+                    <button class="page-btn" id="java-next-bottom"
+                        onclick="changePage('java', currentPages.java + 1)">Next &rarr;</button>
                 </div>
-                <pre data-lang="java"><code>static HttpClient client = HttpClient.newHttpClient();
+                <span class="page-status" id="java-status-bottom">1 / 5</span>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: JAVA REST API SECTION                            -->
+        <!-- ========================================================= -->
+        <div id="api-tab" class="tab-section">
+            <div class="pagination-bar">
+                <div class="page-numbers">
+                    <button class="page-btn" id="api-prev-top" onclick="changePage('api', currentPages.api - 1)">&larr;
+                        Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
+                    <button class="page-btn" id="api-next-top" onclick="changePage('api', currentPages.api + 1)">Next
+                        &rarr;</button>
+                </div>
+                <span class="page-status" id="api-status-top">1 / 4</span>
+            </div>
+
+            <!-- API 1 -->
+            <div class="api-page active" id="api-page-1">
+                <section class="problem-card">
+                    <h2><span class="badge">API 1</span>Find Country</h2>
+                    <p>Fetch all pages matching <code>region</code> and <code>keyword</code>, sort by
+                        <code>population ASC</code> then <code>name ASC</code>, and return
+                        <code>"name,population"</code>.</p>
+                    <div class="info-box">
+                        <strong>URL:</strong>
+                        <code>https://jsonmock.hackerrank.com/api/countries/search?region={region}&amp;name={keyword}&amp;page={page}</code><br>
+                        <strong>Note:</strong> Base URL already has <code>?</code>, so append pagination with
+                        <code>&amp;page=</code>.
+                    </div>
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Java 21 Solution (<code>HttpClient</code> + Gson)</span>
+                            <span class="tag-pill">Multi-Key Comparator</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>static HttpClient client = HttpClient.newHttpClient();
 static Gson gson = new Gson();
 static Type mapType = new TypeToken&lt;Map&lt;String, Object&gt;&gt;() {}.getType();
 
@@ -1238,34 +1446,38 @@ public static List&lt;String&gt; findCountry(String region, String keyword) thro
     return result;
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Cast numbers via <code>((Number) val).longValue()</code> so Gson <code>Double</code> values don't print in scientific notation.
-                </div>
-            </section>
-        </div>
-
-        <!-- API 2 -->
-        <div class="api-page" id="api-page-2">
-            <section class="problem-card">
-                <h2><span class="badge">API 2</span>Future Events</h2>
-                <p>Find the earliest and latest event names in <code>country</code> occurring strictly after <code>plannedDate</code> (epoch ms).</p>
-                <div class="info-box">
-                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/events?country={country}&amp;page={page}</code><br>
-                    <strong>Output:</strong> <code>[earliestFutureEventName, latestFutureEventName]</code>
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Java 21 Solution (<code>Instant.parse</code> + Min/Max Scan)</span>
-                        <span class="tag-pill">java.time.Instant</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Cast numbers via <code>((Number) val).longValue()</code> so Gson
+                        <code>Double</code> values don't print in scientific notation.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- API 2 -->
+            <div class="api-page" id="api-page-2">
+                <section class="problem-card">
+                    <h2><span class="badge">API 2</span>Future Events</h2>
+                    <p>Find the earliest and latest event names in <code>country</code> occurring strictly after
+                        <code>plannedDate</code> (epoch ms).</p>
+                    <div class="info-box">
+                        <strong>URL:</strong>
+                        <code>https://jsonmock.hackerrank.com/api/events?country={country}&amp;page={page}</code><br>
+                        <strong>Output:</strong> <code>[earliestFutureEventName, latestFutureEventName]</code>
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Java 21 Solution (<code>Instant.parse</code> + Min/Max
+                                Scan)</span>
+                            <span class="tag-pill">java.time.Instant</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static List&lt;String&gt; futureEvents(String country, long plannedDate) throws Exception {
     String url = "https://jsonmock.hackerrank.com/api/events?country="
             + URLEncoder.encode(country, StandardCharsets.UTF_8);
 
@@ -1292,34 +1504,39 @@ public static List&lt;String&gt; findCountry(String region, String keyword) thro
     return Arrays.asList(first, last);
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Keep the two inner <code>if</code> blocks separate (not <code>else if</code>) so a single matching event sets both <code>first</code> and <code>last</code>.
-                </div>
-            </section>
-        </div>
-
-        <!-- API 3 -->
-        <div class="api-page" id="api-page-3">
-            <section class="problem-card">
-                <h2><span class="badge">API 3</span>Maximum Transfer</h2>
-                <p>Find the highest <code>credit</code> and highest <code>debit</code> currency strings for a matching <code>userName</code> and <code>location.city</code>.</p>
-                <div class="info-box">
-                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/transactions?page={page}</code><br>
-                    <strong>Note:</strong> Base URL has <em>no</em> query parameters yet, so start pagination with <code>?page=</code>.
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Java 21 Solution (Nested Map + Currency Cleanup)</span>
-                        <span class="tag-pill">Nested JSON</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Keep the two inner <code>if</code> blocks separate (not
+                        <code>else if</code>) so a single matching event sets both <code>first</code> and
+                        <code>last</code>.
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- API 3 -->
+            <div class="api-page" id="api-page-3">
+                <section class="problem-card">
+                    <h2><span class="badge">API 3</span>Maximum Transfer</h2>
+                    <p>Find the highest <code>credit</code> and highest <code>debit</code> currency strings for a
+                        matching <code>userName</code> and <code>location.city</code>.</p>
+                    <div class="info-box">
+                        <strong>URL:</strong>
+                        <code>https://jsonmock.hackerrank.com/api/transactions?page={page}</code><br>
+                        <strong>Note:</strong> Base URL has <em>no</em> query parameters yet, so start pagination with
+                        <code>?page=</code>.
                     </div>
-                </div>
-                <pre data-lang="java"><code>@SuppressWarnings("unchecked")
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Java 21 Solution (Nested Map + Currency Cleanup)</span>
+                            <span class="tag-pill">Nested JSON</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>@SuppressWarnings("unchecked")
 public static List&lt;String&gt; maximumTransfer(String name, String city) throws Exception {
     String url = "https://jsonmock.hackerrank.com/api/transactions";
     int pages = getPages(url);
@@ -1351,34 +1568,38 @@ public static List&lt;String&gt; maximumTransfer(String name, String city) throw
     return Arrays.asList(credit, debit);
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> Use <code>-1.0</code> instead of <code>Double.MIN_VALUE</code> (which is positive), and return the original formatted string (e.g. <code>"$3,412.50"</code>).
-                </div>
-            </section>
-        </div>
-
-        <!-- API 4 -->
-        <div class="api-page" id="api-page-4">
-            <section class="problem-card">
-                <h2><span class="badge">API 4</span>Relevant Food Outlets</h2>
-                <p>Return outlet names in <code>city</code> with <code>estimated_cost &lt;= maxCost</code> across all pages.</p>
-                <div class="info-box">
-                    <strong>URL:</strong> <code>https://jsonmock.hackerrank.com/api/food_outlets?city={city}&amp;page={page}</code><br>
-                    <strong>Note:</strong> Uses <code>&amp;page=</code> because <code>?city=</code> already starts the query string.
-                </div>
-
-                <div class="approach-header">
-                    <div class="approach-title-wrap">
-                        <span class="approach-title">Java 21 Solution</span>
-                        <span class="tag-pill">Paginated Filter</span>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> Use <code>-1.0</code> instead of <code>Double.MIN_VALUE</code>
+                        (which is positive), and return the original formatted string (e.g. <code>"$3,412.50"</code>).
                     </div>
-                    <div class="code-actions">
-                        <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
-                        <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
-                        <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                </section>
+            </div>
+
+            <!-- API 4 -->
+            <div class="api-page" id="api-page-4">
+                <section class="problem-card">
+                    <h2><span class="badge">API 4</span>Relevant Food Outlets</h2>
+                    <p>Return outlet names in <code>city</code> with <code>estimated_cost &lt;= maxCost</code> across
+                        all pages.</p>
+                    <div class="info-box">
+                        <strong>URL:</strong>
+                        <code>https://jsonmock.hackerrank.com/api/food_outlets?city={city}&amp;page={page}</code><br>
+                        <strong>Note:</strong> Uses <code>&amp;page=</code> because <code>?city=</code> already starts
+                        the query string.
                     </div>
-                </div>
-                <pre data-lang="java"><code>public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
+
+                    <div class="approach-header">
+                        <div class="approach-title-wrap">
+                            <span class="approach-title">Java 21 Solution</span>
+                            <span class="tag-pill">Paginated Filter</span>
+                        </div>
+                        <div class="code-actions">
+                            <button class="mini-btn" onclick="foldAllInNextPre(this)">Fold All</button>
+                            <button class="mini-btn" onclick="expandAllInNextPre(this)">Expand</button>
+                            <button class="mini-btn" onclick="copyNextPre(this)">Copy</button>
+                        </div>
+                    </div>
+                    <pre data-lang="java"><code>public static List&lt;String&gt; getRelevantFoodOutlets(String city, int maxCost) throws Exception {
     String baseUrl = "https://jsonmock.hackerrank.com/api/food_outlets?city="
             + URLEncoder.encode(city, StandardCharsets.UTF_8);
 
@@ -1396,360 +1617,360 @@ public static List&lt;String&gt; maximumTransfer(String name, String city) throw
     return result;
 }</code></pre>
 
-                <div class="info-box muted-border">
-                    <strong>Key Notes:</strong> <code>?</code> starts the query string (first parameter); <code>&amp;</code> separates every subsequent parameter.
-                </div>
-            </section>
-        </div>
-
-        <div class="pagination-bar bottom">
-            <div class="page-numbers">
-                <button class="page-btn" id="api-prev-bottom" onclick="changePage('api', currentPages.api - 1)">&larr; Prev</button>
-                <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
-                <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
-                <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
-                <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
-                <button class="page-btn" id="api-next-bottom" onclick="changePage('api', currentPages.api + 1)">Next &rarr;</button>
+                    <div class="info-box muted-border">
+                        <strong>Key Notes:</strong> <code>?</code> starts the query string (first parameter);
+                        <code>&amp;</code> separates every subsequent parameter.
+                    </div>
+                </section>
             </div>
-            <span class="page-status" id="api-status-bottom">1 / 4</span>
+
+            <div class="pagination-bar bottom">
+                <div class="page-numbers">
+                    <button class="page-btn" id="api-prev-bottom"
+                        onclick="changePage('api', currentPages.api - 1)">&larr; Prev</button>
+                    <button class="page-btn active" data-page="1" onclick="changePage('api', 1)">1</button>
+                    <button class="page-btn" data-page="2" onclick="changePage('api', 2)">2</button>
+                    <button class="page-btn" data-page="3" onclick="changePage('api', 3)">3</button>
+                    <button class="page-btn" data-page="4" onclick="changePage('api', 4)">4</button>
+                    <button class="page-btn" id="api-next-bottom" onclick="changePage('api', currentPages.api + 1)">Next
+                        &rarr;</button>
+                </div>
+                <span class="page-status" id="api-status-bottom">1 / 4</span>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    const pageTotals = { sql: 5, java: 5, api: 4 };
-    const currentPages = { sql: 1, java: 1, api: 1 };
-    let activeTab = 'sql-tab';
+    <script>
+        const pageTotals = { sql: 5, java: 5, api: 4 };
+        const currentPages = { sql: 1, java: 1, api: 1 };
+        let activeTab = 'sql-tab';
 
-    function saveState() {
-        try {
-            localStorage.setItem('studyGuideState', JSON.stringify({ activeTab, currentPages }));
-        } catch (e) {}
-    }
+        function saveState() {
+            try {
+                localStorage.setItem('studyGuideState', JSON.stringify({ activeTab, currentPages }));
+            } catch (e) { }
+        }
 
-    function loadState() {
-        try {
-            const saved = JSON.parse(localStorage.getItem('studyGuideState'));
-            if (saved && saved.currentPages) {
-                Object.assign(currentPages, saved.currentPages);
-                if (saved.activeTab && document.getElementById(saved.activeTab)) {
-                    activeTab = saved.activeTab;
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('studyGuideState'));
+                if (saved && saved.currentPages) {
+                    Object.assign(currentPages, saved.currentPages);
+                    if (saved.activeTab && document.getElementById(saved.activeTab)) {
+                        activeTab = saved.activeTab;
+                    }
                 }
-            }
-        } catch (e) {}
-    }
+            } catch (e) { }
+        }
 
-    function switchTab(tabId) {
-        activeTab = tabId;
-        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
-        saveState();
-    }
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+            saveState();
+        }
 
-    function changePage(section, page) {
-        const total = pageTotals[section];
-        if (page < 1 || page > total) return;
-        currentPages[section] = page;
+        function changePage(section, page) {
+            const total = pageTotals[section];
+            if (page < 1 || page > total) return;
+            currentPages[section] = page;
 
-        document.querySelectorAll(`.${section}-page`).forEach(p => p.classList.remove('active'));
-        document.getElementById(`${section}-page-${page}`).classList.add('active');
+            document.querySelectorAll(`.${section}-page`).forEach(p => p.classList.remove('active'));
+            document.getElementById(`${section}-page-${page}`).classList.add('active');
 
-        document.querySelectorAll(`#${section}-tab .page-btn[data-page]`).forEach(btn => {
-            btn.classList.toggle('active', Number(btn.dataset.page) === page);
+            document.querySelectorAll(`#${section}-tab .page-btn[data-page]`).forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.page) === page);
+            });
+
+            document.getElementById(`${section}-prev-top`).disabled = (page === 1);
+            document.getElementById(`${section}-prev-bottom`).disabled = (page === 1);
+            document.getElementById(`${section}-next-top`).disabled = (page === total);
+            document.getElementById(`${section}-next-bottom`).disabled = (page === total);
+
+            document.getElementById(`${section}-status-top`).textContent = `${page} / ${total}`;
+            document.getElementById(`${section}-status-bottom`).textContent = `${page} / ${total}`;
+            saveState();
+        }
+
+        // Keyboard Left/Right Arrow Navigation
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const sec = activeTab.replace('-tab', '');
+            if (e.key === 'ArrowLeft') changePage(sec, currentPages[sec] - 1);
+            else if (e.key === 'ArrowRight') changePage(sec, currentPages[sec] + 1);
         });
 
-        document.getElementById(`${section}-prev-top`).disabled = (page === 1);
-        document.getElementById(`${section}-prev-bottom`).disabled = (page === 1);
-        document.getElementById(`${section}-next-top`).disabled = (page === total);
-        document.getElementById(`${section}-next-bottom`).disabled = (page === total);
+        // Touch Swipe Navigation (ignoring horizontal scrolls inside <pre>)
+        let touchStartX = 0, touchStartY = 0, touchInsidePre = false;
+        document.addEventListener('touchstart', e => {
+            touchInsidePre = !!e.target.closest('pre');
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
 
-        document.getElementById(`${section}-status-top`).textContent = `${page} / ${total}`;
-        document.getElementById(`${section}-status-bottom`).textContent = `${page} / ${total}`;
-        saveState();
-    }
-
-    // Keyboard Left/Right Arrow Navigation
-    document.addEventListener('keydown', e => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        const sec = activeTab.replace('-tab', '');
-        if (e.key === 'ArrowLeft') changePage(sec, currentPages[sec] - 1);
-        else if (e.key === 'ArrowRight') changePage(sec, currentPages[sec] + 1);
-    });
-
-    // Touch Swipe Navigation (ignoring horizontal scrolls inside <pre>)
-    let touchStartX = 0, touchStartY = 0, touchInsidePre = false;
-    document.addEventListener('touchstart', e => {
-        touchInsidePre = !!e.target.closest('pre');
-        touchStartX = e.changedTouches[0].screenX;
-        touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    document.addEventListener('touchend', e => {
-        if (touchInsidePre) return;
-        const dx = e.changedTouches[0].screenX - touchStartX;
-        const dy = e.changedTouches[0].screenY - touchStartY;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-            const sec = activeTab.replace('-tab', '');
-            if (dx < 0) changePage(sec, currentPages[sec] + 1);
-            else changePage(sec, currentPages[sec] - 1);
-        }
-    }, { passive: true });
-
-    // =========================================================
-    // SYNTAX HIGHLIGHTER + RAINBOW BRACKETS + LINE-COUNT FOLDING
-    // =========================================================
-    function escapeHtml(str) {
-        return str
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
-
-    const SQL_KEYWORDS = new Set([
-        'SELECT','FROM','WHERE','JOIN','LEFT','RIGHT','INNER','OUTER','ON','AS','AND','OR','NOT',
-        'GROUP','BY','ORDER','ASC','DESC','HAVING','LIMIT','UNION','ALL','WITH','CASE','WHEN',
-        'THEN','ELSE','END','FILTER','LIKE','BOTH','OVER','PARTITION','LATERAL','TRUE','FALSE',
-        'COALESCE','SUM','COUNT','AVG','ROUND','TRIM','REPLACE','CONCAT','LPAD','ROW_NUMBER',
-        'MAKE_INTERVAL','TO_CHAR'
-    ]);
-
-    const SQL_TYPES = new Set(['NUMERIC','DECIMAL','INT','INTEGER','SMALLINT','VARCHAR','TEXT','ENUM']);
-
-    const JAVA_KEYWORDS = new Set([
-        'public','private','protected','static','final','class','return','new','for','if','else',
-        'while','throws','void','true','false','null','import'
-    ]);
-
-    const JAVA_TYPES = new Set([
-        'int','long','double','boolean','char','String','List','ArrayList','Map','HashMap','Set',
-        'HashSet','HttpClient','HttpRequest','HttpResponse','URI','URLEncoder','StandardCharsets',
-        'Gson','Type','TypeToken','Comparator','Arrays','Math','Number','Object','Exception','Instant'
-    ]);
-
-    function highlightSegment(text, lang) {
-        if (!text) return '';
-        const kwSet = lang === 'sql' ? SQL_KEYWORDS : JAVA_KEYWORDS;
-        const typeSet = lang === 'sql' ? SQL_TYPES : JAVA_TYPES;
-        // Tokenize comments, strings, numbers, and identifiers
-        const tokenRegex = /(\/\/[^
-]*|--[^
-]*|'(?:\.|[^'\])*'|"(?:\.|[^"\])*"| \d+(?:\.\d+)?L? | [A-Za-z_][A-Za-z0-9_]* )/g;
-        let out = '';
-        let lastIdx = 0;
-        let match;
-
-        while ((match = tokenRegex.exec(text)) !== null) {
-            out += escapeHtml(text.slice(lastIdx, match.index));
-            const tok = match[0];
-
-            if (tok.startsWith('//') || tok.startsWith('--')) {
-                out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
-            } else if (tok.startsWith("'") || tok.startsWith('"')) {
-                out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
-            } else if (/^\d/.test(tok)) {
-                out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
-            } else {
-                const lookup = lang === 'sql' ? tok.toUpperCase() : tok;
-                if (kwSet.has(lookup)) {
-                    out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
-                } else if (typeSet.has(lookup)) {
-                    out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
-                } else {
-                    out += escapeHtml(tok);
-                }
+        document.addEventListener('touchend', e => {
+            if (touchInsidePre) return;
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                const sec = activeTab.replace('-tab', '');
+                if (dx < 0) changePage(sec, currentPages[sec] + 1);
+                else changePage(sec, currentPages[sec] - 1);
             }
-            lastIdx = match.index + tok.length;
+        }, { passive: true });
+
+        // =========================================================
+        // SYNTAX HIGHLIGHTER + RAINBOW BRACKETS + LINE-COUNT FOLDING
+        // =========================================================
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
-        out += escapeHtml(text.slice(lastIdx));
-        return out;
-    }
 
-    function enhanceCodeBlocks() {
-        let blockSeq = 0;
-        const DEPTH_CLASSES = 6;
+        const SQL_KEYWORDS = new Set([
+            'SELECT', 'FROM', 'WHERE', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER', 'ON', 'AS', 'AND', 'OR', 'NOT',
+            'GROUP', 'BY', 'ORDER', 'ASC', 'DESC', 'HAVING', 'LIMIT', 'UNION', 'ALL', 'WITH', 'CASE', 'WHEN',
+            'THEN', 'ELSE', 'END', 'FILTER', 'LIKE', 'BOTH', 'OVER', 'PARTITION', 'LATERAL', 'TRUE', 'FALSE',
+            'COALESCE', 'SUM', 'COUNT', 'AVG', 'ROUND', 'TRIM', 'REPLACE', 'CONCAT', 'LPAD', 'ROW_NUMBER',
+            'MAKE_INTERVAL', 'TO_CHAR'
+        ]);
 
-        document.querySelectorAll('pre').forEach(preEl => {
-            const codeEl = preEl.querySelector('code');
-            if (!codeEl) return;
-            const lang = preEl.dataset.lang || 'java';
-            const raw = codeEl.textContent;
-            preEl.dataset.rawCode = raw; // Store clean raw text for Copy button
+        const SQL_TYPES = new Set(['NUMERIC', 'DECIMAL', 'INT', 'INTEGER', 'SMALLINT', 'VARCHAR', 'TEXT', 'ENUM']);
 
-            const len = raw.length;
-            const matchMap = new Map();
-            const stack = [];
-            let inSingleQuote = false;
-            let inDoubleQuote = false;
-            let inLineComment = false;
+        const JAVA_KEYWORDS = new Set([
+            'public', 'private', 'protected', 'static', 'final', 'class', 'return', 'new', 'for', 'if', 'else',
+            'while', 'throws', 'void', 'true', 'false', 'null', 'import'
+        ]);
 
-            for (let i = 0; i < len; i++) {
-                const ch = raw[i];
-                const prev = i > 0 ? raw[i - 1] : '';
-                const next = i + 1 < len ? raw[i + 1] : '';
+        const JAVA_TYPES = new Set([
+            'int', 'long', 'double', 'boolean', 'char', 'String', 'List', 'ArrayList', 'Map', 'HashMap', 'Set',
+            'HashSet', 'HttpClient', 'HttpRequest', 'HttpResponse', 'URI', 'URLEncoder', 'StandardCharsets',
+            'Gson', 'Type', 'TypeToken', 'Comparator', 'Arrays', 'Math', 'Number', 'Object', 'Exception', 'Instant'
+        ]);
 
-                if (ch === '
-') {
-                    inLineComment = false;
-                    continue;
+        function highlightSegment(text, lang) {
+            if (!text) return '';
+            const kwSet = lang === 'sql' ? SQL_KEYWORDS : JAVA_KEYWORDS;
+            const typeSet = lang === 'sql' ? SQL_TYPES : JAVA_TYPES;
+            // Tokenize comments, strings, numbers, and identifiers
+            const tokenRegex = /(\/\/[^\n]*|--[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?L?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+            let out = '';
+            let lastIdx = 0;
+            let match;
+
+            while ((match = tokenRegex.exec(text)) !== null) {
+                out += escapeHtml(text.slice(lastIdx, match.index));
+                const tok = match[0];
+
+                if (tok.startsWith('//') || tok.startsWith('--')) {
+                    out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+                } else if (tok.startsWith("'") || tok.startsWith('"')) {
+                    out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+                } else if (/^\d/.test(tok)) {
+                    out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+                } else {
+                    const lookup = lang === 'sql' ? tok.toUpperCase() : tok;
+                    if (kwSet.has(lookup)) {
+                        out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+                    } else if (typeSet.has(lookup)) {
+                        out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
+                    } else {
+                        out += escapeHtml(tok);
+                    }
                 }
-                if (inLineComment) continue;
+                lastIdx = match.index + tok.length;
+            }
+            out += escapeHtml(text.slice(lastIdx));
+            return out;
+        }
 
-                if (!inSingleQuote && !inDoubleQuote) {
-                    if ((ch === '/' && next === '/') || (ch === '-' && next === '-')) {
-                        inLineComment = true;
+        function enhanceCodeBlocks() {
+            let blockSeq = 0;
+            const DEPTH_CLASSES = 6;
+
+            document.querySelectorAll('pre').forEach(preEl => {
+                const codeEl = preEl.querySelector('code');
+                if (!codeEl) return;
+                const lang = preEl.dataset.lang || 'java';
+                const raw = codeEl.textContent;
+                preEl.dataset.rawCode = raw;
+
+                const len = raw.length;
+                const matchMap = new Map();
+                const stack = [];
+                let inSingleQuote = false;
+                let inDoubleQuote = false;
+                let inLineComment = false;
+
+                for (let i = 0; i < len; i++) {
+                    const ch = raw[i];
+                    const prev = i > 0 ? raw[i - 1] : '';
+                    const next = i + 1 < len ? raw[i + 1] : '';
+
+                    if (ch === '\n') {
+                        inLineComment = false;
                         continue;
                     }
-                }
+                    if (inLineComment) continue;
 
-                if (ch === "'" && !inDoubleQuote && prev !== '\\') {
-                    inSingleQuote = !inSingleQuote;
-                    continue;
-                }
-                if (ch === '"' && !inSingleQuote && prev !== '\\') {
-                    inDoubleQuote = !inDoubleQuote;
-                    continue;
-                }
-                if (inSingleQuote || inDoubleQuote) continue;
-
-                if (ch === '{' || ch === '(' || ch === '<' || ch === '[') {
-                    if (ch === '<' && (next === '=' || next === '<')) continue;
-                    stack.push({ ch, idx: i, depth: stack.length });
-                } else if (ch === '}' || ch === ')' || ch === '>' || ch === ']') {
-                    if (ch === '>' && (prev === '-' || prev === '=' || next === '>' || prev === '>')) {
-                        if (!stack.length || stack[stack.length - 1].ch !== '<') continue;
+                    if (!inSingleQuote && !inDoubleQuote) {
+                        if ((ch === '/' && next === '/') || (ch === '-' && next === '-')) {
+                            inLineComment = true;
+                            continue;
+                        }
                     }
-                    const expectedOpen = { '}': '{', ')': '(', '>': '<', ']': '[' }[ch];
-                    for (let s = stack.length - 1; s >= 0; s--) {
-                        if (stack[s].ch === expectedOpen) {
-                            const openItem = stack[s];
-                            stack.length = s;
-                            const innerSlice = raw.slice(openItem.idx + 1, i);
-                            const hasContent = innerSlice.trim().length > 0;
-                            const lineCount = (innerSlice.match(/
-/g) || []).length;
-                            const collapsible = (ch === '}' || ch === ')') && hasContent;
-                            const pairId = collapsible ? `brk-${++blockSeq}` : null;
-                            const depth = openItem.depth;
-                            matchMap.set(openItem.idx, { type: 'open', ch: openItem.ch, pairId, depth, lineCount });
-                            matchMap.set(i, { type: 'close', ch, pairId, depth });
-                            break;
+
+                    if (ch === "'" && !inDoubleQuote && prev !== '\\') {
+                        inSingleQuote = !inSingleQuote;
+                        continue;
+                    }
+                    if (ch === '"' && !inSingleQuote && prev !== '\\') {
+                        inDoubleQuote = !inDoubleQuote;
+                        continue;
+                    }
+                    if (inSingleQuote || inDoubleQuote) continue;
+
+                    if (ch === '{' || ch === '(' || ch === '<' || ch === '[') {
+                        if (ch === '<' && (next === '=' || next === '<')) continue;
+                        stack.push({ ch, idx: i, depth: stack.length });
+                    } else if (ch === '}' || ch === ')' || ch === '>' || ch === ']') {
+                        if (ch === '>' && (prev === '-' || prev === '=' || next === '>' || prev === '>')) {
+                            if (!stack.length || stack[stack.length - 1].ch !== '<') continue;
+                        }
+                        const expectedOpen = { '}': '{', ')': '(', '>': '<', ']': '[' }[ch];
+                        for (let s = stack.length - 1; s >= 0; s--) {
+                            if (stack[s].ch === expectedOpen) {
+                                const openItem = stack[s];
+                                stack.length = s;
+                                const innerSlice = raw.slice(openItem.idx + 1, i);
+                                const hasContent = innerSlice.trim().length > 0;
+                                const lineCount = (innerSlice.match(/\n/g) || []).length;
+                                const collapsible = (ch === '}' || ch === ')') && hasContent;
+                                const pairId = collapsible ? `brk-${++blockSeq}` : null;
+                                const depth = openItem.depth;
+                                matchMap.set(openItem.idx, { type: 'open', ch: openItem.ch, pairId, depth, lineCount });
+                                matchMap.set(i, { type: 'close', ch, pairId, depth });
+                                break;
+                            }
                         }
                     }
                 }
-            }
 
-            let html = '';
-            let segStart = 0;
+                let html = '';
+                let segStart = 0;
 
-            for (let i = 0; i < len; i++) {
-                const info = matchMap.get(i);
-                if (!info) continue;
+                for (let i = 0; i < len; i++) {
+                    const info = matchMap.get(i);
+                    if (!info) continue;
 
-                if (i > segStart) {
-                    html += highlightSegment(raw.slice(segStart, i), lang);
-                }
-
-                const ch = raw[i];
-                const depthClass = `brk-d${info.depth % DEPTH_CLASSES}`;
-
-                if (info.pairId) {
-                    if (info.type === 'open') {
-                        const foldLabel = info.lineCount > 0 ? `... ${info.lineCount} lines` : '...';
-                        html += `<span class="${depthClass} brk-toggle" data-pair="${info.pairId}" title="Depth ${info.depth + 1} — click to fold/unfold">${escapeHtml(ch)}</span>`;
-                        html += `<span class="brk-placeholder brk-hidden" data-placeholder="${info.pairId}">${foldLabel}</span>`;
-                        html += `<span class="brk-body" data-body="${info.pairId}">`;
-                    } else {
-                        html += `</span>`;
-                        html += `<span class="${depthClass} brk-toggle" data-pair="${info.pairId}" title="Depth ${info.depth + 1} — click to fold/unfold">${escapeHtml(ch)}</span>`;
+                    if (i > segStart) {
+                        html += highlightSegment(raw.slice(segStart, i), lang);
                     }
-                } else {
-                    html += `<span class="${depthClass}">${escapeHtml(ch)}</span>`;
+
+                    const ch = raw[i];
+                    const depthClass = `brk-d${info.depth % DEPTH_CLASSES}`;
+
+                    if (info.pairId) {
+                        if (info.type === 'open') {
+                            const foldLabel = info.lineCount > 0 ? `... ${info.lineCount} lines` : '...';
+                            html += `<span class="${depthClass} brk-toggle" data-pair="${info.pairId}" title="Depth ${info.depth + 1} — click to fold/unfold">${escapeHtml(ch)}</span>`;
+                            html += `<span class="brk-placeholder brk-hidden" data-placeholder="${info.pairId}">${foldLabel}</span>`;
+                            html += `<span class="brk-body" data-body="${info.pairId}">`;
+                        } else {
+                            html += `</span>`;
+                            html += `<span class="${depthClass} brk-toggle" data-pair="${info.pairId}" title="Depth ${info.depth + 1} — click to fold/unfold">${escapeHtml(ch)}</span>`;
+                        }
+                    } else {
+                        html += `<span class="${depthClass}">${escapeHtml(ch)}</span>`;
+                    }
+
+                    segStart = i + 1;
                 }
 
-                segStart = i + 1;
-            }
+                if (segStart < len) {
+                    html += highlightSegment(raw.slice(segStart), lang);
+                }
 
-            if (segStart < len) {
-                html += highlightSegment(raw.slice(segStart), lang);
-            }
+                codeEl.innerHTML = html;
+            });
 
-            codeEl.innerHTML = html;
-        });
+            document.addEventListener('click', e => {
+                const trigger = e.target.closest('.brk-toggle, .brk-placeholder');
+                if (!trigger) return;
+                const pairId = trigger.dataset.pair || trigger.dataset.placeholder;
+                if (!pairId) return;
+                toggleBracketPair(pairId);
+            });
 
-        document.addEventListener('click', e => {
-            const trigger = e.target.closest('.brk-toggle, .brk-placeholder');
-            if (!trigger) return;
-            const pairId = trigger.dataset.pair || trigger.dataset.placeholder;
-            if (!pairId) return;
-            toggleBracketPair(pairId);
-        });
+            document.addEventListener('mouseover', e => {
+                const toggle = e.target.closest('.brk-toggle');
+                if (!toggle) return;
+                document.querySelectorAll(`.brk-toggle[data-pair="${toggle.dataset.pair}"]`)
+                    .forEach(el => el.classList.add('brk-pair-hover'));
+            });
+            document.addEventListener('mouseout', e => {
+                const toggle = e.target.closest('.brk-toggle');
+                if (!toggle) return;
+                document.querySelectorAll(`.brk-toggle[data-pair="${toggle.dataset.pair}"]`)
+                    .forEach(el => el.classList.remove('brk-pair-hover'));
+            });
+        }
 
-        document.addEventListener('mouseover', e => {
-            const toggle = e.target.closest('.brk-toggle');
-            if (!toggle) return;
-            document.querySelectorAll(`.brk-toggle[data-pair="${toggle.dataset.pair}"]`)
-                .forEach(el => el.classList.add('brk-pair-hover'));
-        });
-        document.addEventListener('mouseout', e => {
-            const toggle = e.target.closest('.brk-toggle');
-            if (!toggle) return;
-            document.querySelectorAll(`.brk-toggle[data-pair="${toggle.dataset.pair}"]`)
-                .forEach(el => el.classList.remove('brk-pair-hover'));
-        });
-    }
+        function toggleBracketPair(pairId, forceExpand = null) {
+            const body = document.querySelector(`.brk-body[data-body="${pairId}"]`);
+            const placeholder = document.querySelector(`.brk-placeholder[data-placeholder="${pairId}"]`);
+            if (!body || !placeholder) return;
 
-    function toggleBracketPair(pairId, forceExpand = null) {
-        const body = document.querySelector(`.brk-body[data-body="${pairId}"]`);
-        const placeholder = document.querySelector(`.brk-placeholder[data-placeholder="${pairId}"]`);
-        if (!body || !placeholder) return;
+            const shouldCollapse = forceExpand === null ? !body.classList.contains('brk-hidden') : !forceExpand;
+            body.classList.toggle('brk-hidden', shouldCollapse);
+            placeholder.classList.toggle('brk-hidden', !shouldCollapse);
+        }
 
-        const shouldCollapse = forceExpand === null ? !body.classList.contains('brk-hidden') : !forceExpand;
-        body.classList.toggle('brk-hidden', shouldCollapse);
-        placeholder.classList.toggle('brk-hidden', !shouldCollapse);
-    }
+        function expandAllInNextPre(btn) {
+            const header = btn.closest('.approach-header');
+            const pre = header ? header.nextElementSibling : null;
+            if (!pre) return;
+            pre.querySelectorAll('.brk-body.brk-hidden').forEach(body => {
+                toggleBracketPair(body.dataset.body, true);
+            });
+        }
 
-    function expandAllInNextPre(btn) {
-        const header = btn.closest('.approach-header');
-        const pre = header ? header.nextElementSibling : null;
-        if (!pre) return;
-        pre.querySelectorAll('.brk-body.brk-hidden').forEach(body => {
-            toggleBracketPair(body.dataset.body, true);
-        });
-    }
+        function foldAllInNextPre(btn) {
+            const header = btn.closest('.approach-header');
+            const pre = header ? header.nextElementSibling : null;
+            if (!pre) return;
+            pre.querySelectorAll('.brk-body').forEach(body => {
+                toggleBracketPair(body.dataset.body, false);
+            });
+        }
 
-    function foldAllInNextPre(btn) {
-        const header = btn.closest('.approach-header');
-        const pre = header ? header.nextElementSibling : null;
-        if (!pre) return;
-        pre.querySelectorAll('.brk-body').forEach(body => {
-            toggleBracketPair(body.dataset.body, false);
-        });
-    }
+        function copyNextPre(btn) {
+            const header = btn.closest('.approach-header');
+            const pre = header ? header.nextElementSibling : null;
+            if (!pre) return;
+            const cleanText = pre.dataset.rawCode || pre.textContent;
+            navigator.clipboard.writeText(cleanText).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.classList.remove('copied');
+                }, 1400);
+            });
+        }
 
-    function copyNextPre(btn) {
-        const header = btn.closest('.approach-header');
-        const pre = header ? header.nextElementSibling : null;
-        if (!pre) return;
-        const cleanText = pre.dataset.rawCode || pre.textContent;
-        navigator.clipboard.writeText(cleanText).then(() => {
-            const orig = btn.textContent;
-            btn.textContent = 'Copied!';
-            btn.classList.add('copied');
-            setTimeout(() => {
-                btn.textContent = orig;
-                btn.classList.remove('copied');
-            }, 1400);
-        });
-    }
-
-    enhanceCodeBlocks();
-    loadState();
-    switchTab(activeTab);
-    changePage('sql', currentPages.sql);
-    changePage('java', currentPages.java);
-    changePage('api', currentPages.api);
-</script>
+        enhanceCodeBlocks();
+        loadState();
+        switchTab(activeTab);
+        changePage('sql', currentPages.sql);
+        changePage('java', currentPages.java);
+        changePage('api', currentPages.api);
+    </script>
 </body>
+
 </html>
